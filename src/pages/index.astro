@@ -387,6 +387,20 @@ const schema = {
         </div>
       </section>
 
+      <section id="kyberturvalisus" class="white">
+        <div class="section-inner">
+          <div class="section-head">
+            <span class="kicker">Küberturvalisuse seadus</span>
+            <h2>Kas teie ettevõte kuulub küberturvalisuse seaduse alla?</h2>
+            <p>
+              Kui ettevõttes on 50 kuni 250 töötajat ja te ei tea oma seisu, saate tasuta eelkontrolli.
+              Vastame 2 tööpäevaga.
+            </p>
+            <a class="btn btn-light" href="/kuberturvalisuse-seadus/" data-track-event="cta_click" data-track-label="home_kyber_eelkontroll">Vaata eelkontrolli</a>
+          </div>
+        </div>
+      </section>
+
       <section id="kontakt" class="lead-section">
         <div class="section-inner lead-grid">
           <div>
@@ -470,6 +484,7 @@ const schema = {
 
     <script is:inline define:vars={{ emailHref }}>
       const form = document.querySelector("#lead-form");
+      const formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
 
       const getAttribution = () => {
@@ -682,7 +697,9 @@ const schema = {
                 payload.problem && `Probleem: ${payload.problem}`,
                 payload.goal && `Eesmärk: ${payload.goal}`,
               ].filter(Boolean).join(" · ").slice(0, 600),
-              source_site: "funnel_teekaart"
+              source_site: "funnel_teekaart",
+              website: String(formData.get("website") || ""),
+              form_ts: formLoadedAt
             })
           });
           const responseBody = await response.json().catch(() => null);

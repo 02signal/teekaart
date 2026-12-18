@@ -135,8 +135,12 @@ const brand = "teekaart";
     captureAttribution();
 
     const track = (eventName, params = {}) => {
+      // Optional page code (body[data-leht-kood]) so one landing page can be
+      // told apart from the rest in every event row.
+      const lehtKood = document.body ? document.body.getAttribute("data-leht-kood") || "" : "";
       const detail = {
         source_path: window.location.pathname,
+        ...(lehtKood ? { leht_kood: lehtKood } : {}),
         ...compactAttribution(),
         ...params,
         // Last on purpose: a caller must not be able to mislabel the brand.
@@ -238,7 +242,7 @@ const brand = "teekaart";
       if (!form || startedForms.has(form)) return;
       startedForms.add(form);
       track("lead_form_start", {
-        form_name: "teekaart_suunav_paring",
+        form_name: form.getAttribute("data-form-name") || "teekaart_suunav_paring",
         source_site: form.getAttribute("data-source-site") || "teekaart.ee"
       });
     });
