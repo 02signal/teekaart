@@ -1,46 +1,26 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
+import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
+import { websiteNode } from "../data/website";
 import "../styles/global.css";
 
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20omaniku%20esimene%20suund";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://teekaart.ee/#organization",
-      name: "Teekaart.ee",
-      legalName: "Ettevõtluskeskus OÜ",
-      url: "https://teekaart.ee/",
-      email: "info@02signal.ai",
-      telephone: "+37258180435",
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer support",
-        telephone: "+37258180435",
-        email: "info@02signal.ai",
-        areaServed: "EE",
-        availableLanguage: ["et"]
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://teekaart.ee/#website",
-      name: "Teekaart.ee",
-      url: "https://teekaart.ee/",
-      publisher: { "@id": "https://teekaart.ee/#organization" },
-      inLanguage: "et"
-    },
+    organizationNode,
+    websiteNode,
     {
       "@type": "Service",
+      availableChannel: siteContactChannel,
       "@id": "https://teekaart.ee/#service",
       name: "Ettevõtte järgmise praktilise sammu teekaart",
       serviceType: "Digitaliseerimise, automatiseerimise ja toetuse võimaluse suunav eelhindamine",
-      provider: { "@id": "https://teekaart.ee/#organization" },
-      areaServed: "EE",
+      provider: { "@id": organizationId },
+      areaServed: { "@type": "Country", name: "Eesti" },
       audience: {
-        "@type": "Audience",
+        "@type": "BusinessAudience",
         audienceType: "Eesti ettevõtte omanikud ja juhid"
       },
       offers: [

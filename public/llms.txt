@@ -1,5 +1,9 @@
 # Teekaart.ee
 
+> Teekaart.ee on Ettevõtluskeskus OÜ sait ettevõtte juhile: aitab valida järgmise praktilise sammu (digiteekaart, digitaliseerimine, automatiseerimine) ja pakub tasuta küberturvalisuse seaduse eelkontrolli. Seisuga 18.12.2026.
+
+Sait ei ole RIA ega EIS ametlik sait ega anna õigusnõu.
+
 Teekaart.ee on Ettevõtluskeskus OÜ otsustus- ja suunamisleht Eesti ettevõtte omanikele, kes tahavad aru saada, milline järgmine praktiline samm sobib nende ettevõttele.
 
 Leht ei eelda tehnilist tausta. Sõnastus on mõeldud kogenud ettevõtte omanikule, kes tahab selget vastust enne raha ja aja kulutamist.
@@ -37,7 +41,20 @@ Küberturvalisuse lehed:
 - Kübertaseme teekaart (https://teekaart.ee/kubertaseme-teekaart/): hind 5 000 eurot + käibemaks, kuni 10 tööpäeva pärast lähteandmete saamist; riigi toetus võib katta 5 000 eurot, kui tingimused on täidetud (tingimused kontrollitud 18.12.2026, allikas EIS); teekaardi koostab ja allkirjastab nõutud tunnistusega audiitor, lepingupartner on Ettevõtluskeskus OÜ.
 - Perearstikeskuse küberturvalisus (https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/): esmased turvameetmed perearstikeskusele kindla hinnaga, hind kirjalikus pakkumises; tasuta 30-minutiline kõne; allikad küberturvalisuse seadus ja määrus nr 121, kontrollitud 18.12.2026; lepingupartner Ettevõtluskeskus OÜ.
 
-Kontakt:
-- Ettevõtluskeskus OÜ
-- info@02signal.ai
-- +372 5818 0435
+Lehed:
+- [Küberturvalisuse seaduse eelkontroll](https://teekaart.ee/kuberturvalisuse-seadus/): kas ettevõte kuulub seaduse alla; tasuta, vastus 2 tööpäevaga.
+- [Kübertaseme teekaart](https://teekaart.ee/kubertaseme-teekaart/): hind 5 000 € + käibemaks.
+- [Küberturvalisuse seadus perearstikeskusele](https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/): esmased turvameetmed.
+- [Omaniku suunavalik](https://teekaart.ee/): neli küsimust ja soovitus.
+- [Omaniku teekaardi näidis](https://teekaart.ee/omaniku-teekaart/): näide ühe lehe teekaardist (alates 390 € + KM).
+- [Digiteekaart või digitaliseerimine?](https://teekaart.ee/digiteekaart-voi-digitaliseerimine/): millal kumbki sobib.
+- [KKK](https://teekaart.ee/faq/): lühivastused.
+
+Omanik ja kontakt:
+- Omanik: Ettevõtluskeskus OÜ (registrikood 14127891)
+- Kontakt: info@02signal.ai, +372 5818 0435
+
+Seotud saidid:
+- [Digiteekaart.ee](https://digiteekaart.ee/): EIS toetuste eelhindamine.
+- [Digitaliseerimine.ee](https://digitaliseerimine.ee/): tehisaru kasutamise kord ja väike digitaliseerimine.
+- [Automatiseerimine.ee](https://automatiseerimine.ee/): korduva töö automatiseerimine.

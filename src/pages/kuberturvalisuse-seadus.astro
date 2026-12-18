@@ -1,19 +1,54 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
+import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
+import { websiteId, websiteNode } from "../data/website";
 import "../styles/global.css";
 
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturvalisuse%20seaduse%20eelkontroll";
 const pageUrl = "https://teekaart.ee/kuberturvalisuse-seadus/";
 const schema = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": `${pageUrl}#webpage`,
-  url: pageUrl,
-  name: "Kas teie ettevõte kuulub küberturvalisuse seaduse alla?",
-  inLanguage: "et",
-  isPartOf: { "@id": "https://teekaart.ee/#website" },
-  publisher: { "@id": "https://teekaart.ee/#organization" }
+  "@graph": [
+    organizationNode,
+    websiteNode,
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Kas teie ettevõte kuulub küberturvalisuse seaduse alla?",
+      inLanguage: "et",
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Avaleht", item: "https://teekaart.ee/" },
+        { "@type": "ListItem", position: 2, name: "Küberturvalisuse seadus", item: pageUrl }
+      ]
+    },
+    {
+      "@type": "Service",
+      availableChannel: siteContactChannel,
+      "@id": `${pageUrl}#service`,
+      name: "Küberturvalisuse seaduse eelkontroll",
+      serviceType: "Küberturvalisuse seaduse eelkontroll",
+      description: "Tasuta eelkontroll 50–250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus 2 tööpäevaga. Ei ole õigusnõu ega ametlik otsus.",
+      provider: { "@id": organizationId },
+      areaServed: { "@type": "Country", name: "Eesti" },
+      audience: { "@type": "BusinessAudience", audienceType: "Ettevõtte juht või juhatuse liige" },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "EUR",
+        description: "Tasuta eelkontroll, vastus 2 tööpäevaga"
+      },
+      url: pageUrl
+    }
+  ]
 };
 ---
 
@@ -22,10 +57,10 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kas teie ettevõte kuulub küberturvalisuse seaduse alla? | Teekaart.ee</title>
+    <title>Kas ettevõte kuulub küberturvalisuse seaduse alla?</title>
     <meta
       name="description"
-      content="Tasuta eelkontroll 50-250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus 2 tööpäevaga, lihtsas keeles."
+      content="Tasuta eelkontroll 50-250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus 2 tööpäevaga."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Kas teie ettevõte kuulub küberturvalisuse seaduse alla?" />
@@ -103,6 +138,17 @@ const schema = {
           <p>
             Eelkontrolli teeb meie tiim. See ei ole õigusnõu ega ametlik otsus.
             Ametliku kübertaseme teekaardi koostab vastava tunnistusega audiitor. See on eraldi samm.
+          </p>
+
+          <h2>Seotud teenused</h2>
+          <p>
+            Kui töötajad kasutavad ChatGPT-d ja teisi tehisaru tööriistu, aitab
+            <a href="https://digitaliseerimine.ee/tehisaru-kasutamise-kord/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=tehisaru-kord&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_tehisaru_kord">tehisaru kasutamise kord ja tööriistade register</a>
+            kokku leppida, mida tohib kasutada ja mida mitte. See ei ole küberturvalisuse seaduse nõue.
+          </p>
+          <p>
+            Ettevõtluskeskuse kataloogis on koolitused turbe ja vastavuse valdkonna inimesele:
+            <a href="https://www.ettevotluskeskus.ee/koolitused/kellele-turve-vastavus/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_koolitused">turvalisuse ja vastavuse koolitused</a>.
           </p>
         </div>
       </section>

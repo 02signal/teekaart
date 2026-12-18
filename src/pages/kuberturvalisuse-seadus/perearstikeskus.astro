@@ -1,6 +1,8 @@
 ---
 import Analytics from "../../components/Analytics.astro";
 import Footer from "../../components/Footer.astro";
+import { organizationId, organizationNode, siteContactChannel } from "../../data/organization";
+import { websiteId, websiteNode } from "../../data/website";
 import "../../styles/global.css";
 
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20perearstikeskuse%20k%C3%BCberturvalisus";
@@ -41,14 +43,16 @@ const faq = [
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    organizationNode,
+    websiteNode,
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: title,
       inLanguage: "et",
-      isPartOf: { "@id": "https://teekaart.ee/#website" },
-      publisher: { "@id": "https://teekaart.ee/#organization" },
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
     },
     {
@@ -62,12 +66,13 @@ const schema = {
     },
     {
       "@type": "Service",
+      availableChannel: siteContactChannel,
       "@id": `${pageUrl}#service`,
       name: "Esmased turvameetmed perearstikeskusele",
       serviceType: "Küberturvalisuse esmaste turvameetmete dokumendid, riskide hindamine ja koolitus",
       description: "Perearstikeskuse esmased turvameetmed kindla hinnaga: süsteemide ja riskide ülevaade, kirjalikud reeglid, intsidendi plaan, koolitus ja tegevuskava. Hind kirjalikus pakkumises.",
-      areaServed: "EE",
-      provider: { "@id": "https://teekaart.ee/#organization" },
+      areaServed: { "@type": "Country", name: "Eesti" },
+      provider: { "@id": organizationId },
       audience: { "@type": "BusinessAudience", audienceType: "Perearstiabi osutaja (perearstikeskus) juht või omanik" },
       url: pageUrl
     },
@@ -88,10 +93,10 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Perearstikeskus: küberturvalisuse seadus | Teekaart.ee</title>
+    <title>Küberturvalisuse seadus perearstile: mida teha</title>
     <meta
       name="description"
-      content="Perearstikeskuse esmased turvameetmed küberturvalisuse seaduse järgi kindla hinnaga. Tasuta 30-minutiline kõne ja kirjalik pakkumine."
+      content="Perearstiabi osutaja on küberturvalisuse seaduse alusel oluline üksus, suuruse piirita. Teavitus RIA-le, esmased turvameetmed, 24 h intsidendi teade."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Perearstikeskus: küberturvalisuse seadus" />
@@ -214,6 +219,13 @@ const schema = {
           <p>
             <strong>Ei sobi</strong> haiglale ega üksusele, kellel on kohustus teha E-ITS audit. See on suurem üksus.
             Sellele võib esimese üldise sammuna sobida <a href="/kubertaseme-teekaart/" data-track-event="cta_click" data-track-label="kyber_perearst_teekaart">kübertaseme teekaart</a>.
+          </p>
+
+          <h2>Seotud teenused</h2>
+          <p>
+            Kui töötajad kasutavad tehisaru tööriistu, tasub reeglid kirja panna:
+            <a href="https://digitaliseerimine.ee/tehisaru-kasutamise-kord/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=tehisaru-kord&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_perearst_tehisaru_kord">tehisaru kasutamise kord ja tööriistade register</a>.
+            See ei ole küberturvalisuse seaduse nõue.
           </p>
 
           <h2>Korduma kippuvad küsimused</h2>
