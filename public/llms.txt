@@ -29,7 +29,12 @@ Interaktiivne tööriist:
 Teenused:
 - esmane suunav vastus: 0 eurot;
 - omaniku ühe lehe teekaart: alates 390 eurot + KM;
-- tööde ja toetuse võimaluse ülevaatus: alates 1200 eurot + KM.
+- tööde ja toetuse võimaluse ülevaatus: alates 1200 eurot + KM;
+- kübertaseme teekaart: 5000 eurot + KM.
+
+Küberturvalisuse lehed:
+- Küberturvalisuse seaduse eelkontroll (https://teekaart.ee/kuberturvalisuse-seadus/): tasuta, vastus 2 tööpäevaga, sektori ja suuruse kontroll, märge teatise ja toetuse sobivuse kohta;
+- Kübertaseme teekaart (https://teekaart.ee/kubertaseme-teekaart/): hind 5 000 eurot + käibemaks, kuni 10 tööpäeva pärast lähteandmete saamist; riigi toetus võib katta 5 000 eurot, kui tingimused on täidetud (tingimused kontrollitud 18.12.2026, allikas EIS); teekaardi koostab ja allkirjastab nõutud tunnistusega audiitor, lepingupartner on Ettevõtluskeskus OÜ.
 
 Kontakt:
 - Ettevõtluskeskus OÜ
