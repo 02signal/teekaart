@@ -1,6 +1,8 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
+import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
+import { websiteId, websiteNode } from "../data/website";
 import "../styles/global.css";
 
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbertaseme%20teekaart";
@@ -34,28 +36,48 @@ const faq = [
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
+    organizationNode,
+    websiteNode,
     {
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
       name: title,
       inLanguage: "et",
-      isPartOf: { "@id": "https://teekaart.ee/#website" },
-      publisher: { "@id": "https://teekaart.ee/#organization" }
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Avaleht", item: "https://teekaart.ee/" },
+        { "@type": "ListItem", position: 2, name: "Küberturvalisuse seadus", item: "https://teekaart.ee/kuberturvalisuse-seadus/" },
+        { "@type": "ListItem", position: 3, name: "Kübertaseme teekaart", item: pageUrl }
+      ]
     },
     {
       "@type": "Service",
+      availableChannel: siteContactChannel,
       "@id": `${pageUrl}#service`,
       name: title,
       serviceType: "Küberturbe taseme tõstmise teekaart",
       description: "Kübertaseme teekaart kindla hinnaga: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Hind 5 000 € + käibemaks.",
-      areaServed: "EE",
-      provider: { "@id": "https://teekaart.ee/#organization" },
+      areaServed: { "@type": "Country", name: "Eesti" },
+      provider: { "@id": organizationId },
+      audience: { "@type": "BusinessAudience", audienceType: "Küberturvalisuse seaduse alusel teatise esitanud ettevõte" },
       offers: {
         "@type": "Offer",
         price: "5000",
         priceCurrency: "EUR",
         description: "Hind ilma käibemaksuta",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "5000",
+          priceCurrency: "EUR",
+          valueAddedTaxIncluded: false
+        },
         url: pageUrl
       }
     },
@@ -79,7 +101,7 @@ const schema = {
     <title>Kübertaseme teekaart kindla hinnaga | Teekaart.ee</title>
     <meta
       name="description"
-      content="Kübertaseme teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Meie töö kuni 10 tööpäeva pärast lähteandmete saamist."
+      content="Kübertaseme teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Töö kuni 10 tööpäeva pärast lähteandmeid."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Kübertaseme teekaart kindla hinnaga" />
