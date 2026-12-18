@@ -1,0 +1,305 @@
+---
+import Analytics from "../components/Analytics.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturvalisuse%20seaduse%20eelkontroll";
+const pageUrl = "https://teekaart.ee/kuberturvalisuse-seadus/";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: "Kas teie ettevõte kuulub küberturvalisuse seaduse alla?",
+  inLanguage: "et",
+  isPartOf: { "@id": "https://teekaart.ee/#website" },
+  publisher: { "@id": "https://teekaart.ee/#organization" }
+};
+---
+
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kas teie ettevõte kuulub küberturvalisuse seaduse alla? | Teekaart.ee</title>
+    <meta
+      name="description"
+      content="Tasuta eelkontroll 50-250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus 2 tööpäevaga, lihtsas keeles."
+    />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:title" content="Kas teie ettevõte kuulub küberturvalisuse seaduse alla?" />
+    <meta property="og:description" content="Tasuta eelkontroll lihtsas keeles. Vastus 2 tööpäevaga." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
+  </head>
+  <body data-leht-kood="kyber_eelkontroll">
+    <header class="topbar">
+      <nav class="nav" aria-label="Põhinavigeerimine">
+        <a class="brand" href="/">Teekaart.ee</a>
+        <div class="navlinks">
+          <a href="/">Avaleht</a>
+          <a href="/faq/">FAQ</a>
+          <a href="#vorm">Küsi eelkontrolli</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="white small-page">
+        <div class="section-inner article">
+          <span class="kicker">Küberturvalisuse seadus</span>
+          <h1>Kas teie ettevõte kuulub küberturvalisuse seaduse alla?</h1>
+          <p class="lead">Vastus 2 tööpäevaga. Tasuta. Lihtsas keeles.</p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_hero_eelkontroll">Küsi eelkontrolli</a>
+          </div>
+
+          <h2>Mida saate</h2>
+          <ul class="check">
+            <li>sektori ja suuruse kontroll;</li>
+            <li>märge, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
+            <li>märge, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
+            <li>kolm järgmist sammu.</li>
+          </ul>
+
+          <h2>Mida seadus ütleb</h2>
+          <ul>
+            <li>Küberturvalisuse seadus laienes 01.01.2026 paljudele uutele ettevõtetele.</li>
+            <li>Lävi on vähemalt 50 töötajat ja aastakäive või bilansimaht üle 10 miljoni euro. Mõlemad tingimused peavad täidetud olema.</li>
+            <li>
+              Sektori näited: tootmine (elektroonika, elektriseadmed, masinad, sõidukid, ravimid, toit, kemikaalid),
+              jäätmed, post, energia, vesi, transport, side ja IT-haldusteenus.
+            </li>
+            <li>Perearstid kuuluvad seaduse alla ettevõtte suurusest sõltumata.</li>
+            <li>Nõuded peavad olema täidetud 01.01.2029.</li>
+            <li>Vastutab juhatuse liige.</li>
+            <li>Seadus näeb ette ka trahvi: olulisel üksusel kuni 7 miljonit eurot või 1,4% käibest.</li>
+          </ul>
+          <p>
+            See on üldine info. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.
+            Ametlik info:
+            <a href="https://www.ria.ee/uudised/uuest-aastast-laienes-kuberturvalisuse-seadus" rel="noopener" data-track-event="cta_click" data-track-label="kyber_link_ria">Riigi Infosüsteemi Amet</a>
+            ja
+            <a href="https://eis.ee/teenused/kuberturbe-tostmine-nis2/" rel="noopener" data-track-event="cta_click" data-track-label="kyber_link_eis">EIS: küberturbe toetus</a>.
+            Toetuse üle otsustab EIS.
+          </p>
+
+          <h2>Kellele see sobib</h2>
+          <p>
+            <strong>Sobib</strong> ettevõttele, kes ei tea oma seisu ja tahab lühikest, selget märget.
+            <strong>Ei sobi</strong> sellele, kes ootab õigusnõu või ametlikku otsust.
+          </p>
+
+          <h2>Kes eelkontrolli teeb</h2>
+          <p>
+            Eelkontrolli teeb meie tiim. See ei ole õigusnõu ega ametlik otsus.
+            Ametliku kübertaseme teekaardi koostab vastava tunnistusega audiitor. See on eraldi samm.
+          </p>
+        </div>
+      </section>
+
+      <section id="vorm" class="lead-section">
+        <div class="section-inner lead-grid">
+          <div>
+            <span class="kicker">Eelkontroll</span>
+            <h2>Küsi eelkontrolli</h2>
+            <p>Täitmine võtab umbes 5 minutit. Vastame 2 tööpäeva jooksul.</p>
+            <ul class="check">
+              <li>vastus on lühike ja lihtsas keeles</li>
+              <li>eelkontroll on tasuta</li>
+              <li>me ei anna ametlikku otsust</li>
+            </ul>
+          </div>
+
+          <div class="lead-card">
+            <form id="lead-form" data-site-lead-form data-form-name="teekaart_kyber_eelkontroll" data-source-site="teekaart.ee">
+              <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="company">Ettevõtte nimi *</label>
+                  <input id="company" name="company" autocomplete="organization" required />
+                </div>
+                <div class="field">
+                  <label for="regcode">Registrikood *</label>
+                  <input id="regcode" name="regcode" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required placeholder="8 numbrit" />
+                </div>
+                <div class="field">
+                  <label for="employees">Töötajate arv *</label>
+                  <select id="employees" name="employees" required>
+                    <option value="">Valige</option>
+                    <option>alla 50</option>
+                    <option>50-99</option>
+                    <option>100-249</option>
+                    <option>250 või rohkem</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="activity">Tegevusala *</label>
+                  <input id="activity" name="activity" list="activity-list" required placeholder="Näiteks: masinatööstus" />
+                  <datalist id="activity-list">
+                    <option value="Tootmine"></option>
+                    <option value="Toidutööstus"></option>
+                    <option value="Transport ja logistika"></option>
+                    <option value="Energia ja vesi"></option>
+                    <option value="Jäätmed"></option>
+                    <option value="Post ja side"></option>
+                    <option value="IT-teenus"></option>
+                    <option value="Tervishoid"></option>
+                    <option value="Muu"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="role">Roll ettevõttes *</label>
+                  <select id="role" name="role" required>
+                    <option value="">Valige</option>
+                    <option>Juhatuse liige</option>
+                    <option>Omanik</option>
+                    <option>IT-juht</option>
+                    <option>Finantsjuht</option>
+                    <option>Muu</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="email">E-post *</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="teie@ettevote.ee" />
+                </div>
+                <div class="field full">
+                  <label for="notified">Kas teatis Riigi Infosüsteemi Ametile on esitatud?</label>
+                  <select id="notified" name="notified">
+                    <option value="">Valige</option>
+                    <option>Jah</option>
+                    <option>Ei</option>
+                    <option>Ei tea</option>
+                  </select>
+                </div>
+              </div>
+              <label class="consent">
+                <input type="checkbox" name="consent" required />
+                <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks.</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Saada eelkontrolli päring</button>
+              <p class="form-note">
+                Vastame 2 tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
+                Vaata ka <a href="/privaatsus/">privaatsust</a>.
+              </p>
+              <p class="status-text" id="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer label="küberturvalisuse seaduse eelkontroll" />
+
+    <script is:inline define:vars={{ emailHref }}>
+      const form = document.querySelector("#lead-form");
+      const formLoadedAt = Date.now();
+      const statusEl = document.querySelector("#form-status");
+      const FORM_NAME = "teekaart_kyber_eelkontroll";
+      const PAGE_TAG = "kuberturvalisuse-seadus";
+
+      const track = (eventName, params = {}) => {
+        if (typeof window.teekaartTrack === "function") {
+          window.teekaartTrack(eventName, { form_name: FORM_NAME, ...params });
+        }
+      };
+
+      // utm_campaign goes into the request text only as a short, plain token
+      // (no personal data; letters, digits, dash, underscore, dot).
+      const campaignTag = () => {
+        const attribution = typeof window.teekaartGetAttribution === "function" ? window.teekaartGetAttribution() : {};
+        return String(attribution.utm_campaign || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 60);
+      };
+
+      const buildSummary = (data) => {
+        const tail = [`Leht: ${PAGE_TAG}`, campaignTag() && `Kampaania: ${campaignTag()}`]
+          .filter(Boolean)
+          .join(" · ");
+        const head = [
+          "Eelkontroll",
+          `Registrikood: ${data.regcode}`,
+          `Töötajaid: ${data.employees}`,
+          `Tegevusala: ${data.activity}`,
+          `Roll: ${data.role}`,
+          data.notified && `Teatis esitatud: ${data.notified}`
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        // The tail is short and must survive the 600-character cap.
+        return `${head.slice(0, 600 - tail.length - 3)} · ${tail}`;
+      };
+
+      const mailFallback = (data) => {
+        const body = encodeURIComponent(
+          [
+            "Teekaart.ee küberturvalisuse seaduse eelkontroll",
+            "",
+            `Ettevõte: ${data.company}`,
+            `Registrikood: ${data.regcode}`,
+            `Töötajaid: ${data.employees}`,
+            `Tegevusala: ${data.activity}`,
+            `Roll: ${data.role}`,
+            `E-post: ${data.email}`,
+            `Teatis esitatud: ${data.notified || "-"}`,
+            `Leht: ${PAGE_TAG}`
+          ].join("\n")
+        );
+        window.location.href = `${emailHref}&body=${body}`;
+      };
+
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        if (formData.get("website")) return;
+
+        const get = (key) => String(formData.get(key) || "").trim();
+        const data = {
+          company: get("company"),
+          regcode: get("regcode"),
+          employees: get("employees"),
+          activity: get("activity"),
+          role: get("role"),
+          email: get("email"),
+          notified: get("notified")
+        };
+
+        track("lead_form_submit_attempt", { company_size: data.employees });
+        statusEl.textContent = "Saadan...";
+
+        try {
+          const response = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              kind: "b2b_inquiry",
+              email: data.email,
+              topic: "projekt",
+              company_name: data.company,
+              request_summary: buildSummary(data),
+              source_site: "funnel_teekaart",
+              website: String(formData.get("website") || ""),
+              form_ts: formLoadedAt
+            })
+          });
+          const responseBody = await response.json().catch(() => null);
+          if (response.status === 429) {
+            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
+            return;
+          }
+          if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
+
+          track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
+          form.reset();
+          statusEl.textContent = "Aitäh. Päring on käes. Vastame 2 tööpäeva jooksul.";
+        } catch {
+          // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
+          statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
+          mailFallback(data);
+        }
+      });
+    </script>
+  </body>
+</html>
