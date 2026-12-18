@@ -364,6 +364,11 @@ section {
   font-size: 2rem;
 }
 
+.stat small {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
 .pain-list {
   display: grid;
   gap: 10px;
