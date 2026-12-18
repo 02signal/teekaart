@@ -26,6 +26,17 @@
       "vat": "not included"
     },
     {
+      "name": "Kübertaseme teekaart",
+      "price_eur": 5000,
+      "vat": "not included",
+      "delivery": "kuni 10 tööpäeva pärast lähteandmete saamist"
+    },
+    {
+      "name": "Perearstikeskuse küberturvalisuse esmased turvameetmed",
+      "pricing": "kindel hind kirjalikus pakkumises, hinda lehel ei ole",
+      "url": "https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/"
+    },
+    {
       "name": "Tööde ja toetuse võimaluse ülevaatus",
       "from_price_eur": 1200,
       "vat": "not included"

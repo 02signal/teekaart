@@ -1,0 +1,426 @@
+---
+import Analytics from "../../components/Analytics.astro";
+import Footer from "../../components/Footer.astro";
+import "../../styles/global.css";
+
+const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20perearstikeskuse%20k%C3%BCberturvalisus";
+const pageUrl = "https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/";
+const lawUrl = "https://www.riigiteataja.ee/akt/130122025004";
+const lawCurrentUrl = "https://www.riigiteataja.ee/akt/106102026002";
+const decreeUrl = "https://www.riigiteataja.ee/akt/110122026011";
+const annexUrl = "https://www.riigiteataja.ee/aktilisa/1101/2202/6011/VV_31082026_79mlisa1.pdf";
+const title = "Küberturvalisuse nõuded perearstikeskusele: esmased turvameetmed kindla hinnaga";
+
+const faq = [
+  {
+    q: "Kas see käib ka meie kohta, kui meil on 6 töötajat?",
+    a: "Jah. Perearstiabi osutaja on küberturvalisuse seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4 punkt 5). Erand on elutähtsa teenuse osutaja, kellele kehtivad eraldi nõuded. Töötajate arv mõjutab seda, millised nõuded teile kehtivad. Alla 50 töötajaga ja kuni 10 miljoni euro käibe või bilansiga üksusele kehtivad esmased turvameetmed (määrus nr 121 § 3 lõige 2¹ punkt 1 ja § 5¹)."
+  },
+  {
+    q: "Kas peame tegema auditi?",
+    a: "Alla 50 töötajaga ja kuni 10 miljoni euro käibe või bilansiga üksusele ei kohaldu Eesti infoturbe standard (E-ITS). Selle standardi täitmise auditit nõuab määrus nr 121 § 4 lõige 1 neilt, kellele standard kohaldub. Kui teil on 50 või rohkem töötajat või käive või bilanss on üle 10 miljoni euro, kehtib teie kohta teine ja suurem nõue ning see pakett ei sobi. Töötajate ja käibe arvutamisel on erisused, kui teil on partner- või sidusettevõtjaid (määrus nr 121 § 3 lõiked 2² ja 2³)."
+  },
+  {
+    q: "Kas saame toetust?",
+    a: "Teekaardi toetus on mõeldud ettevõttele, kellel varem kohustust ei olnud. Perearstidel oli kohustus juba varem, seega toetus tõenäoliselt ei laiene. Lõpliku vastuse annab EIS."
+  },
+  {
+    q: "Kui palju meie aega kulub?",
+    a: "Meie küsime ja kirjutame. Teie aega kulub kokku umbes pool tööpäeva: tasuta kõne, vastused meie küsimustele ja üleandmise koolitus. Täpse aja kirjutame pakkumisse."
+  },
+  {
+    q: "Mis saab, kui juhtub intsident?",
+    a: "Olulise mõjuga küberintsidendist tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist (küberturvalisuse seadus § 8 lõige 1). Meie koostame intsidendi plaani: kes teatab, kellele ja millist kanalit kasutatakse, kui tavaline side ei tööta. Intsidendi enda lahendamine ei kuulu meie töö hulka, seda teeb teie IT-partner."
+  },
+  {
+    q: "Mida teeb meie IT-partner ja mida teie?",
+    a: "Teie IT-partner ja tarkvara pakkuja jäävad samaks. Nemad hoiavad süsteemid töös ja teevad tehnilised muudatused. Meie hindame riskid, kirjutame reeglid ja plaani ning koolitame inimesi. Kui süsteemi haldab teine isik, vastutab keskus selle eest, et ta teavitab keskust intsidendist 24 tunni jooksul (seaduse § 8 lõige 1¹). Turvanõuded tarnijatega tuleb kokku leppida kirjalikult (määruse lisa punkt 4.2). Aitame need nõuded lepingusse sõnastada."
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      inLanguage: "et",
+      isPartOf: { "@id": "https://teekaart.ee/#website" },
+      publisher: { "@id": "https://teekaart.ee/#organization" },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Avaleht", item: "https://teekaart.ee/" },
+        { "@type": "ListItem", position: 2, name: "Küberturvalisuse seadus", item: "https://teekaart.ee/kuberturvalisuse-seadus/" },
+        { "@type": "ListItem", position: 3, name: "Perearstikeskus", item: pageUrl }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": `${pageUrl}#service`,
+      name: "Esmased turvameetmed perearstikeskusele",
+      serviceType: "Küberturvalisuse esmaste turvameetmete dokumendid, riskide hindamine ja koolitus",
+      description: "Perearstikeskuse esmased turvameetmed kindla hinnaga: süsteemide ja riskide ülevaade, kirjalikud reeglid, intsidendi plaan, koolitus ja tegevuskava. Hind kirjalikus pakkumises.",
+      areaServed: "EE",
+      provider: { "@id": "https://teekaart.ee/#organization" },
+      audience: { "@type": "BusinessAudience", audienceType: "Perearstiabi osutaja (perearstikeskus) juht või omanik" },
+      url: pageUrl
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a }
+      }))
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perearstikeskus: küberturvalisuse seadus | Teekaart.ee</title>
+    <meta
+      name="description"
+      content="Perearstikeskuse esmased turvameetmed küberturvalisuse seaduse järgi kindla hinnaga. Tasuta 30-minutiline kõne ja kirjalik pakkumine."
+    />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:title" content="Perearstikeskus: küberturvalisuse seadus" />
+    <meta property="og:description" content="Esmased turvameetmed perearstikeskusele kindla hinnaga. Tasuta 30-minutiline kõne." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
+  </head>
+  <body data-leht-kood="kyber_perearst">
+    <header class="topbar">
+      <nav class="nav" aria-label="Põhinavigeerimine">
+        <a class="brand" href="/">Teekaart.ee</a>
+        <div class="navlinks">
+          <a href="/">Avaleht</a>
+          <a href="/faq/">FAQ</a>
+          <a href="#vorm">Küsi pakkumist</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="white small-page">
+        <div class="section-inner article">
+          <span class="kicker">Perearstikeskus</span>
+          <h1>{title}</h1>
+          <p class="lead">
+            Mida seadus teie keskuselt nõuab ja kuidas see ära teha nii, et arstide ja õdede aeg jääb patsientidele.
+          </p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_perearst_hero">Küsi pakkumist</a>
+          </div>
+
+          <h2>Mure</h2>
+          <p>
+            Perearstikeskuses on meeskond väike ja sageli ei ole oma IT-inimest.
+            Tarkvara tuleb mitmelt pakkujalt ning nõuded on kirjas juristi keeles.
+            Aega neid lugeda ja kokku võtta on vähe, sest patsiendid ootavad.
+          </p>
+
+          <h2>Mida seadus nõuab</h2>
+          <ul>
+            <li>Perearstiabi osutaja on küberturvalisuse seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4 punkt 5). Erand on elutähtsa teenuse osutaja.</li>
+            <li>
+              Alla 50 töötajaga ja kuni 10 miljoni euro käibe või bilansiga üksusele ei kohaldu Eesti infoturbe standard (E-ITS) ega selle audit,
+              vaid määruse esmased turvameetmed (Vabariigi Valitsuse määrus nr 121 § 3 lõige 2¹ punkt 1 ja § 5¹).
+              Määruse lisa ütleb, et meedet, mis ei ole asjakohane või rakendatav, ei pea rakendama, kui teadvustate sellega kaasnevad riskid.
+            </li>
+            <li>Üksus peab riigile oma andmed teatama (seaduse § 3¹ lõige 1). Kui teatis on esitamata, tuleb see esitada. Andmete muudatusest tuleb teatada hiljemalt kahe nädala jooksul (§ 3¹ lõige 4).</li>
+            <li>Juhatus määrab vähemalt ühe liikme, kes kiidab turvameetmed heaks, jälgib nende rakendamist ja vastutab selle eest. Ta läbib korrapäraselt koolitusi (§ 6¹ lõiked 1 ja 2).</li>
+            <li>Olulise mõjuga küberintsidendist tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist (§ 8 lõige 1).</li>
+            <li>Süsteemid ja teenused tuleb kaardistada ning turvameetmed ja riskianalüüs dokumenteerida. Dokumente säilitatakse vähemalt seitse aastat (määrus nr 121 § 5 lõiked 1 ja 2).</li>
+            <li>Olulise üksuse juriidilisele isikule on trahvi ülemmäär kuni 7 000 000 € või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb summa on suurem (§ 18³ lõige 2).</li>
+          </ul>
+          <p>
+            Allikad:
+            <a href={lawCurrentUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_seadus_tervik">küberturvalisuse seaduse kehtiv terviktekst</a>,
+            <a href={lawUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_seadus">seaduse muutmise seadus (2025)</a>,
+            <a href={decreeUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_maarus">määrus nr 121</a>
+            ja <a href={annexUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_lisa">määruse lisa „Esmased turvameetmed“</a>.
+            Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.
+          </p>
+          <p>
+            Ei ole kindel, kas see puudutab teid? Alustage tasuta
+            <a href="/kuberturvalisuse-seadus/" data-track-event="cta_click" data-track-label="kyber_perearst_eelkontroll">eelkontrollist</a>.
+          </p>
+
+          <h2>Mida saate</h2>
+          <ul class="check">
+            <li>
+              Nimekiri süsteemidest ja teenustest ning riskide hindamine lihtsas keeles. See vastab määruse § 5 lõigetele 1 ja 1¹
+              (riskide loetelu, mõju kirjeldus, riskihaldusmeetmed) ning lisa punktidele 1.4 ja 6.6 (varade arvestus, pilveteenuste nimekiri).
+            </li>
+            <li>
+              Kirjalikud reeglid ainult nendest teemadest, mis on määruse lisas: turvareeglid (punkt 1.2), isiklikud pääsuõigused ja mitmeastmeline autentimine (punktid 2.3 kuni 2.6),
+              varundus ja taastamise proov (punkt 3.6), tarkvara uuendamine (punkt 7.2).
+            </li>
+            <li>
+              Intsidendi plaan: kes on kontaktisik, kellele ja mis aja jooksul teatada (seaduse § 8 lõige 1) ja millist kanalit kasutada, kui tavaline side ei tööta (lisa punktid 5.2 ja 5.3).
+            </li>
+            <li>
+              Vastutava juhatuse liikme ja töötajate lühikoolitus (seaduse § 6¹ lõige 2, lisa punktid 2.1 ja 5.1).
+            </li>
+            <li>
+              Tehisaru kasutamise kord ja tööriistade register. Register jätkab lisa punkti 6.6 nimekirja, kui tööriist on pilveteenus.
+              Meie soovitus reeglites: terviseandmeid tehisaru tööriista ei panda.
+            </li>
+            <li>
+              Tegevuskava: mis on tegemata, mis tähtajaks ja kes teeb. Kui meedet ei saa teie keskuses rakendada, kirjutame üles, millise riski te sellega teadvustate (lisa sissejuhatus).
+            </li>
+          </ul>
+
+          <h2>Kuidas töö käib</h2>
+          <ol>
+            <li><strong>Tasuta 30-minutiline kõne.</strong> Vaatame koos, mis teil on ja mida seadus nõuab.</li>
+            <li><strong>Kirjalik pakkumine kindla hinnaga.</strong> Näete enne töö algust, mis tehakse ja mis see maksab.</li>
+            <li><strong>Töö.</strong> Meie küsime ja kirjutame. Teie aega kulub kokku umbes pool tööpäeva.</li>
+            <li><strong>Üleandmine ja koolitus.</strong> Käime dokumendid ja tegevuskava läbi ning koolitame juhatuse liiget ja töötajaid.</li>
+          </ol>
+          <p>Töö on valmis, kui olete tulemuse vastu võtnud. 14 päeva jooksul parandame tasuta, mis ei vasta kokkulepitule.</p>
+
+          <h2>Mida me ei tee</h2>
+          <ul>
+            <li>tehniline läbistustest;</li>
+            <li>IT-hooldus;</li>
+            <li>õigusnõu;</li>
+            <li>tarkvara vahetus.</li>
+          </ul>
+          <p>Teie IT-partner ja tarkvara pakkuja jäävad samaks.</p>
+
+          <h2>Kes teeb ja vastutab</h2>
+          <p>
+            Lepingupartner on Ettevõtluskeskus OÜ. Vastutame selle eest, et töö vastab kokkulepitule.
+          </p>
+
+          <h2>Kellele see sobib</h2>
+          <p>
+            <strong>Sobib</strong> perearstikeskusele (osaühing, täisühing, FIE), kus ei ole oma IT-inimest.
+          </p>
+          <p>
+            <strong>Ei sobi</strong> haiglale ega üksusele, kellel on kohustus teha E-ITS audit. See on suurem üksus.
+            Sellele võib esimese üldise sammuna sobida <a href="/kubertaseme-teekaart/" data-track-event="cta_click" data-track-label="kyber_perearst_teekaart">kübertaseme teekaart</a>.
+          </p>
+
+          <h2>Korduma kippuvad küsimused</h2>
+          {faq.map((item) => (
+            <details>
+              <summary><strong>{item.q}</strong></summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="vorm" class="lead-section">
+        <div class="section-inner lead-grid">
+          <div>
+            <span class="kicker">Pakkumine</span>
+            <h2>Küsi pakkumist</h2>
+            <p>Täitmine võtab umbes 3 minutit. Vastame 2 tööpäeva jooksul.</p>
+            <ul class="check">
+              <li>päring ei kohusta teid midagi tellima</li>
+              <li>esimene kõne on tasuta</li>
+              <li>patsientide kohta me midagi ei küsi</li>
+            </ul>
+          </div>
+
+          <div class="lead-card">
+            <form id="lead-form" data-site-lead-form data-form-name="teekaart_kyber_perearst" data-source-site="teekaart.ee">
+              <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="company">Keskuse (ettevõtte) nimi *</label>
+                  <input id="company" name="company" autocomplete="organization" required />
+                </div>
+                <div class="field">
+                  <label for="regcode">Registrikood</label>
+                  <input id="regcode" name="regcode" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Valikuline, 8 numbrit" />
+                </div>
+                <div class="field">
+                  <label for="employees">Töötajate arv *</label>
+                  <select id="employees" name="employees" required>
+                    <option value="">Valige</option>
+                    <option>kuni 5</option>
+                    <option>6-15</option>
+                    <option>16-49</option>
+                    <option>50 või rohkem</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lists">Nimistute arv</label>
+                  <input id="lists" name="lists" type="number" inputmode="numeric" min="1" max="99" placeholder="Valikuline" />
+                </div>
+                <div class="field">
+                  <label for="role">Roll keskuses *</label>
+                  <select id="role" name="role" required>
+                    <option value="">Valige</option>
+                    <option>Perearst-omanik</option>
+                    <option>Juhataja</option>
+                    <option>Õendusjuht</option>
+                    <option>Muu</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="email">E-post *</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="teie@keskus.ee" />
+                </div>
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Valikuline" />
+                </div>
+                <div class="field full">
+                  <label for="notified">Kas teatis Riigi Infosüsteemi Ametile on esitatud?</label>
+                  <select id="notified" name="notified">
+                    <option value="">Valige</option>
+                    <option>Jah</option>
+                    <option>Ei</option>
+                    <option>Ei tea</option>
+                  </select>
+                </div>
+              </div>
+              <label class="consent">
+                <input type="checkbox" name="consent" required />
+                <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks ja pakkumise tegemiseks.</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Saada pakkumise päring</button>
+              <p class="form-note">
+                Ärge kirjutage vormi patsientide andmeid. Vastame 2 tööpäeva jooksul.
+                Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
+                Vaata ka <a href="/privaatsus/">privaatsust</a>.
+              </p>
+              <p class="status-text" id="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer label="perearstikeskuse küberturvalisus" />
+
+    <script is:inline define:vars={{ emailHref }}>
+      const form = document.querySelector("#lead-form");
+      const formLoadedAt = Date.now();
+      const statusEl = document.querySelector("#form-status");
+      const FORM_NAME = "teekaart_kyber_perearst";
+      const PAGE_TAG = "perearstikeskuse-kuberturvalisus";
+
+      const track = (eventName, params = {}) => {
+        if (typeof window.teekaartTrack === "function") {
+          window.teekaartTrack(eventName, { form_name: FORM_NAME, ...params });
+        }
+      };
+
+      // utm_campaign goes into the request text only as a short, plain token
+      // (no personal data; letters, digits, dash, underscore, dot).
+      const campaignTag = () => {
+        const attribution = typeof window.teekaartGetAttribution === "function" ? window.teekaartGetAttribution() : {};
+        return String(attribution.utm_campaign || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 60);
+      };
+
+      const buildSummary = (data) => {
+        const tail = [`Leht: ${PAGE_TAG}`, campaignTag() && `Kampaania: ${campaignTag()}`]
+          .filter(Boolean)
+          .join(" · ");
+        const head = [
+          "Perearstikeskuse küberturvalisus",
+          data.regcode && `Registrikood: ${data.regcode}`,
+          `Töötajaid: ${data.employees}`,
+          data.lists && `Nimistuid: ${data.lists}`,
+          `Roll: ${data.role}`,
+          data.phone && `Telefon: ${data.phone}`,
+          data.notified && `Teatis esitatud: ${data.notified}`
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        // The tail is short and must survive the 600-character cap.
+        return `${head.slice(0, 600 - tail.length - 3)} · ${tail}`;
+      };
+
+      const mailFallback = (data) => {
+        const body = encodeURIComponent(
+          [
+            "Teekaart.ee perearstikeskuse küberturvalisus",
+            "",
+            `Keskus: ${data.company}`,
+            `Registrikood: ${data.regcode || "-"}`,
+            `Töötajaid: ${data.employees}`,
+            `Nimistuid: ${data.lists || "-"}`,
+            `Roll: ${data.role}`,
+            `E-post: ${data.email}`,
+            `Telefon: ${data.phone || "-"}`,
+            `Teatis esitatud: ${data.notified || "-"}`,
+            `Leht: ${PAGE_TAG}`
+          ].join("\n")
+        );
+        window.location.href = `${emailHref}&body=${body}`;
+      };
+
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        if (formData.get("website")) return;
+
+        const get = (key) => String(formData.get(key) || "").trim();
+        const data = {
+          company: get("company"),
+          regcode: get("regcode"),
+          employees: get("employees"),
+          lists: get("lists"),
+          role: get("role"),
+          email: get("email"),
+          phone: get("phone"),
+          notified: get("notified")
+        };
+
+        track("lead_form_submit_attempt", { company_size: data.employees });
+        statusEl.textContent = "Saadan...";
+
+        try {
+          const response = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              kind: "b2b_inquiry",
+              email: data.email,
+              topic: "projekt",
+              company_name: data.company,
+              request_summary: buildSummary(data),
+              source_site: "funnel_teekaart",
+              website: String(formData.get("website") || ""),
+              form_ts: formLoadedAt
+            })
+          });
+          const responseBody = await response.json().catch(() => null);
+          if (response.status === 429) {
+            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
+            return;
+          }
+          if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
+
+          track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
+          form.reset();
+          statusEl.textContent = "Aitäh. Päring on käes. Vastame 2 tööpäeva jooksul.";
+        } catch {
+          // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
+          statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
+          mailFallback(data);
+        }
+      });
+    </script>
+  </body>
+</html>
