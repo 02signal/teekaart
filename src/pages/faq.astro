@@ -29,6 +29,10 @@ const faq = [
     a: "Esmase suunava vastuse anname ühe tööpäeva jooksul pärast vormi saatmist."
   },
   {
+    q: "Mis on KüTS?",
+    a: "KüTS on küberturvalisuse seaduse lühend. Lühike selgitus on lehel Teekaart.ee/kuts/."
+  },
+  {
     q: "Kas see maksab kohe midagi?",
     a: "Esmane suunav vastus käib ilma kohustuseta. Kui soovite ühe lehe omaniku teekaarti või tööde võrdlust, lepime hinna ja mahu enne alustamist kokku."
   }
@@ -80,6 +84,7 @@ const schema = {
           <section class="card" style="margin-top:16px;padding:22px 22px;">
             <h2 style="margin-top:0;font-size:1.35rem;">{item.q}</h2>
             <p>{item.a}</p>
+            {item.q === "Mis on KüTS?" && <p><a href="/kuts/" data-track-event="cta_click" data-track-label="faq_kuts">Loe lähemalt: mis on KüTS?</a></p>}
           </section>
         ))}
         <div class="inline-actions">

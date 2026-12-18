@@ -1,0 +1,207 @@
+---
+import Analytics from "../components/Analytics.astro";
+import Footer from "../components/Footer.astro";
+import { organizationId, organizationNode } from "../data/organization";
+import { websiteId, websiteNode } from "../data/website";
+import "../styles/global.css";
+
+const pageUrl = "https://teekaart.ee/kuts/";
+const lawCurrentUrl = "https://www.riigiteataja.ee/akt/106102026002";
+const riaUrl = "https://www.ria.ee/uudised/uuest-aastast-laienes-kuberturvalisuse-seadus";
+const eisUrl = "https://eis.ee/teenused/kuberturbe-tostmine-nis2/";
+const title = "KüTS: küberturvalisuse seadus lihtsalt | Teekaart.ee";
+const description =
+  "KüTS on küberturvalisuse seadus. Lühike selgitus ettevõtte juhile: kellele see kehtib, mida teha ja kuidas tasuta eelkontrolli teha.";
+const h1 = "KüTS ehk küberturvalisuse seadus lihtsas keeles";
+const intro =
+  "KüTS on küberturvalisuse seadus. See paneb teatud tegevusalade ettevõtetele turvameetmete ja teavitamise kohustused. Seadus laienes 01.01.2026 paljudele uutele ettevõtetele.";
+
+// Iga vastus on ka nähtav tekst sõna-sõnalt (FAQPage). Lingid on vastuse järel eraldi.
+type FaqLink = { href: string; text: string; label: string; cls?: string; external?: boolean };
+type FaqItem = { q: string; a: string; links: FaqLink[] };
+const faq: FaqItem[] = [
+  {
+    q: "Mida tähendab KüTS?",
+    a: "KüTS on küberturvalisuse seaduse lühend. Lühendit kirjutatakse KüTS, otsingus ka küts või kuts. Seaduse tekst on Riigi Teatajas.",
+    links: []
+  },
+  {
+    q: "Kellele KüTS kehtib?",
+    a: "Seadus kehtib ettevõttele, kelle tegevusala on seaduses nimetatud. Seaduse sõnastuse järgi on üks tingimus „50 või rohkem töötajat ja kelle aastabilansimaht või aastakäive ületab 10 miljonit eurot“ (§ 3). Mõne tegevusala puhul suuruse tingimust ei ole. Kontserni andmed võivad arvesse minna. Tegevusala näited: tootmine (elektroonika, elektriseadmed, masinad, sõidukid, ravimid, toit, kemikaalid), jäätmed, post, energia, vesi, transport, side ja IT-haldusteenus.",
+    links: []
+  },
+  {
+    q: "Mida peab ettevõte KüTS-i järgi tegema?",
+    a: "Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kes vastas tunnustele juba enne 01.01.2026, loetakse aega sellest kuupäevast. Ettevõte määrab vastutava juhatuse liikme, kes läbib korrapäraselt koolitusi. Olulise mõjuga küberintsidendist tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist. Seadus näeb ette ka trahvi: olulisel üksusel kuni 7 000 000 eurot või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb on suurem.",
+    links: []
+  },
+  {
+    q: "Kuidas teada saada, kas minu ettevõte kuulub KüTS-i alla?",
+    a: "Seda ei saa ühe lausega öelda, sest vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontroll vaatab teie sektori ja suuruse ning annab märke, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb 2 tööpäevaga. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
+    links: [
+      {
+        href: "/kuberturvalisuse-seadus/#vorm",
+        text: "Tee eelkontroll",
+        label: "kuts_eelkontroll_kkk",
+        cls: "btn btn-primary"
+      }
+    ]
+  },
+  {
+    q: "Mis on kübertaseme teekaart ja kuidas see KüTS-iga seotud on?",
+    a: "Kübertaseme teekaart on plaan: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Meie hind on 5 000 € + käibemaks ja töö võtab kuni 10 tööpäeva pärast lähteandmete saamist. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Toetuse üle otsustab EIS. Teekaardi koostab ja allkirjastab nõutud tunnistusega audiitor.",
+    links: [{ href: "/kubertaseme-teekaart/", text: "Vaata kübertaseme teekaarti", label: "kuts_teekaart" }]
+  },
+  {
+    q: "Kas KüTS kehtib perearstikeskusele?",
+    a: "Jah. Perearstiabi osutaja on seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4 punkt 5). Erand on elutähtsa teenuse osutaja, kellele kehtivad eraldi nõuded. Perearstikeskusele on eraldi leht, kus on seaduse nõuded ja esmased turvameetmed.",
+    links: [{ href: "/kuberturvalisuse-seadus/perearstikeskus/", text: "Perearstikeskuse leht", label: "kuts_perearst" }]
+  },
+  {
+    q: "Kust lugeda KüTS-i teksti?",
+    a: "Seaduse kehtiv terviktekst on Riigi Teatajas. Ametlikku infot annab Riigi Infosüsteemi Amet ja toetuse kohta EIS. See leht on üldine info, mitte õigusnõu. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.",
+    links: [
+      { href: lawCurrentUrl, text: "Seaduse tekst Riigi Teatajas", label: "kuts_seaduse_tekst", external: true },
+      { href: riaUrl, text: "Riigi Infosüsteemi Amet", label: "kuts_ria", external: true },
+      { href: eisUrl, text: "EIS: küberturbe toetus", label: "kuts_eis", external: true }
+    ]
+  }
+];
+
+const termId = `${pageUrl}#kuts`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode,
+    websiteNode,
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "et",
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId },
+      about: { "@id": termId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Avaleht", item: "https://teekaart.ee/" },
+        { "@type": "ListItem", position: 2, name: "KüTS", item: pageUrl }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": termId,
+      name: "KüTS",
+      alternateName: ["küts", "kuts"],
+      description: "KüTS on küberturvalisuse seaduse lühend.",
+      url: pageUrl
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a }
+      }))
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
+  </head>
+  <body data-leht-kood="kyber_kuts">
+    <header class="topbar">
+      <nav class="nav" aria-label="Põhinavigeerimine">
+        <a class="brand" href="/">Teekaart.ee</a>
+        <div class="navlinks">
+          <a href="/">Avaleht</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/kuberturvalisuse-seadus/">Eelkontroll</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="white small-page">
+        <div class="section-inner article">
+          <span class="kicker">Küberturvalisuse seadus</span>
+          <h1>{h1}</h1>
+          <p class="lead">{intro}</p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tee eelkontroll</a>
+            <a class="btn btn-secondary" href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kuts_perearst_hero">Perearstikeskuse leht</a>
+          </div>
+
+          {faq.map((item) => (
+            <Fragment>
+            <h2>{item.q}</h2>
+            <p>{item.a}</p>
+            {item.links.length > 0 && (
+              <p class="inline-actions">
+                {item.links.map((link) => (
+                  <a
+                    class={link.cls ?? ""}
+                    href={link.href}
+                    rel={link.external ? "noopener" : undefined}
+                    data-track-event="cta_click"
+                    data-track-label={link.label}
+                  >{link.text}</a>
+                ))}
+              </p>
+            )}
+            </Fragment>
+          ))}
+
+          <h2>Mida eelkontroll annab</h2>
+          <ul class="check">
+            <li>sektori ja suuruse kontroll;</li>
+            <li>märge, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
+            <li>märge, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
+            <li>kolm järgmist sammu.</li>
+          </ul>
+          <p>
+            Eelkontroll on tasuta. Sobib ettevõttele, kes ei tea oma seisu ja tahab lühikest, selget märget.
+            Ei sobi sellele, kes ootab õigusnõu või ametlikku otsust.
+          </p>
+
+          <h2>Järgmine samm</h2>
+          <p>
+            Eelkontrolli vastus ei ole ametlik otsus. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet. Kui kohustus
+            on teile selge, on järgmine samm kübertaseme teekaart. Kui tegevusala on tervishoid, vaadake perearstikeskuse lehte.
+          </p>
+          <p>
+            Kui te ei ole kindel, kas KüTS teid puudutab, alustage tasuta eelkontrollist. Kui küsimus on kiireloomuline,
+            helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
+          </p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tee eelkontroll</a>
+          </div>
+          <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
+        </div>
+      </section>
+    </main>
+
+    <Footer label="küberturvalisuse seadus (KüTS)" />
+  </body>
+</html>
