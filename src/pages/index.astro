@@ -36,7 +36,8 @@ const schema = {
           priceSpecification: {
             "@type": "PriceSpecification",
             minPrice: "390",
-            priceCurrency: "EUR"
+            priceCurrency: "EUR",
+            valueAddedTaxIncluded: false
           }
         },
         {
@@ -45,7 +46,8 @@ const schema = {
           priceSpecification: {
             "@type": "PriceSpecification",
             minPrice: "1200",
-            priceCurrency: "EUR"
+            priceCurrency: "EUR",
+            valueAddedTaxIncluded: false
           }
         }
       ]
@@ -344,7 +346,7 @@ const schema = {
               </ul>
             </article>
             <article class="card">
-              <span class="stat">390 €</span>
+              <span class="stat">390 € <small>+ käibemaks</small></span>
               <h3>Omaniku ühe lehe teekaart</h3>
               <p>Paneme ühe mure lihtsaks pildiks: mis on probleem, mis on esimene samm ja mis võiks maksta.</p>
               <ul class="check">
@@ -354,7 +356,7 @@ const schema = {
               </ul>
             </article>
             <article class="card">
-              <span class="stat">1200 €</span>
+              <span class="stat">1200 € <small>+ käibemaks</small></span>
               <h3>Tööde ja toetuse ülevaatus</h3>
               <p>Kui ettevõttes on mitu mõtet korraga, aitame valida, millest alustada ja mida praegu mitte puutuda.</p>
               <ul class="check">
