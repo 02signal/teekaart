@@ -37,12 +37,14 @@ Teenused:
 - kübertaseme teekaart: 5000 eurot + KM.
 
 Küberturvalisuse lehed:
+- KüTS (https://teekaart.ee/kuts/): KüTS on küberturvalisuse seaduse lühend; otsingus ka küts või kuts;
 - Küberturvalisuse seaduse eelkontroll (https://teekaart.ee/kuberturvalisuse-seadus/): tasuta, vastus 2 tööpäevaga, sektori ja suuruse kontroll, märge teatise ja toetuse sobivuse kohta;
 - Kübertaseme teekaart (https://teekaart.ee/kubertaseme-teekaart/): hind 5 000 eurot + käibemaks, kuni 10 tööpäeva pärast lähteandmete saamist; riigi toetus võib katta 5 000 eurot, kui tingimused on täidetud (tingimused kontrollitud 18.12.2026, allikas EIS); teekaardi koostab ja allkirjastab nõutud tunnistusega audiitor, lepingupartner on Ettevõtluskeskus OÜ.
 - Perearstikeskuse küberturvalisus (https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/): esmased turvameetmed perearstikeskusele kindla hinnaga, hind kirjalikus pakkumises; tasuta 30-minutiline kõne; allikad küberturvalisuse seadus ja määrus nr 121, kontrollitud 18.12.2026; lepingupartner Ettevõtluskeskus OÜ.
 
 Lehed:
 - [Küberturvalisuse seaduse eelkontroll](https://teekaart.ee/kuberturvalisuse-seadus/): kas ettevõte kuulub seaduse alla; tasuta, vastus 2 tööpäevaga.
+- [Mis on KüTS?](https://teekaart.ee/kuts/): KüTS = küberturvalisuse seadus; lühike selgitus, kellele see kehtib ja kuidas eelkontrolli teha.
 - [Kübertaseme teekaart](https://teekaart.ee/kubertaseme-teekaart/): hind 5 000 € + käibemaks.
 - [Küberturvalisuse seadus perearstikeskusele](https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/): esmased turvameetmed.
 - [Omaniku suunavalik](https://teekaart.ee/): neli küsimust ja soovitus.
