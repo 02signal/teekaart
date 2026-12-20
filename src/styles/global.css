@@ -741,3 +741,81 @@ section {
     grid-column: auto;
   }
 }
+
+/* Eelkontrolli kast ja mobiili kleepuv nupp (KüTS ja NIS2 lehed) */
+.check-box {
+  margin: 28px 0 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f8f7;
+}
+
+.check-box h2 {
+  margin: 0 0 10px;
+}
+
+.check-box ul {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.check-box .inline-actions {
+  margin-top: 16px;
+}
+
+.btn-note {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+}
+
+.text-link-row {
+  margin: 12px 0 0;
+}
+
+.sticky-cta {
+  display: none;
+}
+
+.thanks-block {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f6f8f7;
+}
+
+.thanks-block:focus {
+  outline: none;
+}
+
+.thanks-block ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+  body.has-sticky-cta {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sticky-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .sticky-cta .btn {
+    width: 100%;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}

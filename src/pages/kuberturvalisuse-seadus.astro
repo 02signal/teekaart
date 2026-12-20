@@ -173,6 +173,16 @@ const schema = {
           </div>
 
           <div class="lead-card">
+            <div id="lead-thanks" class="thanks-block" tabindex="-1" hidden>
+              <h2>Aitäh, päring on käes.</h2>
+              <p>Vastame 2 tööpäeva jooksul.</p>
+              <p>Vahepeal võite lugeda:</p>
+              <ul>
+                <li><a href="/nis2/" data-track-event="cta_click" data-track-label="tanu_nis2">Mis on NIS2 Eestis</a></li>
+                <li><a href="/kuts/" data-track-event="cta_click" data-track-label="tanu_kuts">KüTS lihtsas keeles</a></li>
+                <li><a href="https://02ai.ee/tehisaru-kuberturve/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=tanu" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_tanu_02ai_kuberturve">Tehisaru kasutamise kord ja küberturve: 02ai.ee</a></li>
+              </ul>
+            </div>
             <form id="lead-form" data-site-lead-form data-form-name="teekaart_kyber_eelkontroll" data-source-site="teekaart.ee">
               <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
               <div class="form-grid">
@@ -181,8 +191,8 @@ const schema = {
                   <input id="company" name="company" autocomplete="organization" required />
                 </div>
                 <div class="field">
-                  <label for="regcode">Registrikood *</label>
-                  <input id="regcode" name="regcode" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required placeholder="8 numbrit" />
+                  <label for="regcode">Registrikood (kui teate)</label>
+                  <input id="regcode" name="regcode" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 numbrit" />
                 </div>
                 <div class="field">
                   <label for="employees">Töötajate arv *</label>
@@ -196,18 +206,18 @@ const schema = {
                 </div>
                 <div class="field">
                   <label for="activity">Tegevusala *</label>
-                  <input id="activity" name="activity" list="activity-list" required placeholder="Näiteks: masinatööstus" />
-                  <datalist id="activity-list">
-                    <option value="Tootmine"></option>
-                    <option value="Toidutööstus"></option>
-                    <option value="Transport ja logistika"></option>
-                    <option value="Energia ja vesi"></option>
-                    <option value="Jäätmed"></option>
-                    <option value="Post ja side"></option>
-                    <option value="IT-teenus"></option>
-                    <option value="Tervishoid"></option>
-                    <option value="Muu"></option>
-                  </datalist>
+                  <select id="activity" name="activity" required>
+                    <option value="">Valige</option>
+                    <option>Tootmine</option>
+                    <option>Toidutööstus</option>
+                    <option>Transport ja logistika</option>
+                    <option>Energia ja vesi</option>
+                    <option>Jäätmed</option>
+                    <option>Post ja side</option>
+                    <option>IT-teenus</option>
+                    <option>Tervishoid</option>
+                    <option>Muu</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label for="role">Roll ettevõttes *</label>
@@ -256,6 +266,7 @@ const schema = {
       const form = document.querySelector("#lead-form");
       const formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
+      const thanksEl = document.querySelector("#lead-thanks");
       const FORM_NAME = "teekaart_kyber_eelkontroll";
       const PAGE_TAG = "kuberturvalisuse-seadus";
 
@@ -278,7 +289,7 @@ const schema = {
           .join(" · ");
         const head = [
           "Eelkontroll",
-          `Registrikood: ${data.regcode}`,
+          data.regcode && `Registrikood: ${data.regcode}`,
           `Töötajaid: ${data.employees}`,
           `Tegevusala: ${data.activity}`,
           `Roll: ${data.role}`,
@@ -296,7 +307,7 @@ const schema = {
             "Teekaart.ee küberturvalisuse seaduse eelkontroll",
             "",
             `Ettevõte: ${data.company}`,
-            `Registrikood: ${data.regcode}`,
+            `Registrikood: ${data.regcode || "-"}`,
             `Töötajaid: ${data.employees}`,
             `Tegevusala: ${data.activity}`,
             `Roll: ${data.role}`,
@@ -351,7 +362,14 @@ const schema = {
 
           track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
           form.reset();
-          statusEl.textContent = "Aitäh. Päring on käes. Vastame 2 tööpäeva jooksul.";
+          statusEl.textContent = "";
+          form.hidden = true;
+          if (thanksEl) {
+            thanksEl.hidden = false;
+            thanksEl.scrollIntoView({ block: "center" });
+            thanksEl.focus({ preventScroll: true });
+          }
+          track("lead_form_thanks_view");
         } catch {
           // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
           statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";

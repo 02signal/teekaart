@@ -63,3 +63,15 @@ test('links, tracking, llms.txt, sitemap and sibling pages', () => {
   assert.ok(/<meta name="description" content="[^"]*NIS2/.test(law));
   assert.ok(law.match(/<meta name="description" content="([^"]*)"/)[1].length <= 155);
 });
+
+test('no roadmap purchase invitation, funnel box and sticky bar', () => {
+  const html = page();
+  const visible = text(html).toLowerCase();
+  for (const w of ['tellige', 'meie hind', 'hind on', 'käibemaks ja']) assert.ok(!visible.includes(w), w);
+  assert.ok(!html.match(/<main>([\s\S]*?)<\/main>/)[1].includes('href="/kubertaseme-teekaart/"'));
+  assert.ok(visible.includes('kas see puudutab teid?'));
+  assert.ok(visible.includes('umbes 5 minutit · vastus 2 tööpäeva jooksul'));
+  assert.ok(/data-track-event="cta_click"[^>]*data-track-label="nis2_eelkontroll_kast"/.test(html));
+  assert.ok(/data-track-event="cta_click"[^>]*data-track-label="nis2_sticky"/.test(html));
+  assert.ok(html.includes('class="sticky-cta"') && html.includes('has-sticky-cta'));
+});

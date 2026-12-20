@@ -55,3 +55,27 @@ test('sitemap, llms.txt and linking pages', () => {
     assert.ok(html.includes('KüTS') && html.includes('href="/kuts/"'), p);
   }
 });
+
+test('no roadmap sales: no price, no order CTA; info sentence and EIS link', () => {
+  const html = page();
+  const visible = text(html).toLowerCase();
+  for (const w of ['5 000 €', 'hind on', 'meie hind', 'tellige', 'käibemaks']) assert.ok(!visible.includes(w), w);
+  assert.ok(!html.match(/<main>([\s\S]*?)<\/main>/)[1].includes('href="/kubertaseme-teekaart/"'));
+  assert.ok(visible.includes('ametlik kübertaseme teekaart, mille koostab nõutud tunnistusega audiitor'));
+  assert.ok(html.includes('https://eis.ee/teenused/kuberturbe-tostmine-nis2/'));
+});
+
+test('conversion funnel: check box, hero CTA, sticky bar, nis2 link', () => {
+  const html = page();
+  const visible = text(html);
+  assert.ok(visible.includes('Kas see puudutab teid?'));
+  assert.ok(visible.includes('Vähemalt 50 töötajat.') && visible.includes('üle 10 mln €'));
+  assert.ok(visible.includes('Umbes 5 minutit · vastus 2 tööpäeva jooksul'));
+  assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_eelkontroll_kast"/.test(html));
+  assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_sticky"/.test(html));
+  assert.ok(html.includes('class="sticky-cta"') && html.includes('has-sticky-cta'));
+  assert.ok(html.includes('href="/kuberturvalisuse-seadus/#vorm"'));
+  assert.ok(!/class="btn btn-secondary"/.test(html), 'perearst is a text link, not a second hero button');
+  assert.ok(html.includes('data-track-label="kuts_perearst_hero"'));
+  assert.ok(html.includes('href="/nis2/"'));
+});
