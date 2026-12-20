@@ -49,8 +49,8 @@ const faq: FaqItem[] = [
   },
   {
     q: "Mis on kübertaseme teekaart ja kuidas see KüTS-iga seotud on?",
-    a: "Kübertaseme teekaart on plaan: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Meie hind on 5 000 € + käibemaks ja töö võtab kuni 10 tööpäeva pärast lähteandmete saamist. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Toetuse üle otsustab EIS. Teekaardi koostab ja allkirjastab nõutud tunnistusega audiitor.",
-    links: [{ href: "/kubertaseme-teekaart/", text: "Vaata kübertaseme teekaarti", label: "kuts_teekaart" }]
+    a: "Kübertaseme teekaart on plaan: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Kui kohustus on selge, võib järgmine samm olla ametlik kübertaseme teekaart, mille koostab nõutud tunnistusega audiitor. Toetuse tingimused vaadake EIS-i lehelt; toetuse üle otsustab EIS.",
+    links: [{ href: eisUrl, text: "EIS: küberturbe toetus", label: "kuts_teekaart_eis", external: true }]
   },
   {
     q: "Kas KüTS kehtib perearstikeskusele?",
@@ -130,7 +130,7 @@ const schema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
-  <body data-leht-kood="kyber_kuts">
+  <body class="has-sticky-cta" data-leht-kood="kyber_kuts">
     <header class="topbar">
       <nav class="nav" aria-label="Põhinavigeerimine">
         <a class="brand" href="/">Teekaart.ee</a>
@@ -149,8 +149,22 @@ const schema = {
           <h1>{h1}</h1>
           <p class="lead">{intro}</p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tee eelkontroll</a>
-            <a class="btn btn-secondary" href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kuts_perearst_hero">Perearstikeskuse leht</a>
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tee tasuta eelkontroll</a>
+          </div>
+          <p class="btn-note">Umbes 5 minutit · vastus 2 tööpäeva jooksul</p>
+          <p class="text-link-row">Perearstikeskus? <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kuts_perearst_hero">Perearstikeskuse leht</a></p>
+
+          <div class="check-box">
+            <h2>Kas see puudutab teid?</h2>
+            <ul>
+              <li>Tegevusala on seaduses nimetatud.</li>
+              <li>Vähemalt 50 töötajat.</li>
+              <li>Aastakäive või bilansimaht üle 10 mln €.</li>
+            </ul>
+            <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
+            <div class="inline-actions">
+              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tee tasuta eelkontroll</a>
+            </div>
           </div>
 
           {faq.map((item) => (
@@ -188,19 +202,25 @@ const schema = {
           <h2>Järgmine samm</h2>
           <p>
             Eelkontrolli vastus ei ole ametlik otsus. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet. Kui kohustus
-            on teile selge, on järgmine samm kübertaseme teekaart. Kui tegevusala on tervishoid, vaadake perearstikeskuse lehte.
+            on teile selge, võib järgmine samm olla ametlik kübertaseme teekaart, mille koostab nõutud tunnistusega audiitor.
+            Toetuse tingimused vaadake <a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kuts_eis_samm">EIS-i lehelt</a>. Kui tegevusala on tervishoid, vaadake perearstikeskuse lehte.
           </p>
           <p>
             Kui te ei ole kindel, kas KüTS teid puudutab, alustage tasuta eelkontrollist. Kui küsimus on kiireloomuline,
             helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tee eelkontroll</a>
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tee tasuta eelkontroll</a>
           </div>
+          <p>Direktiivi enda kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
           <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
         </div>
       </section>
     </main>
+
+    <div class="sticky-cta">
+      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tee tasuta eelkontroll</a>
+    </div>
 
     <Footer label="küberturvalisuse seadus (KüTS)" />
   </body>

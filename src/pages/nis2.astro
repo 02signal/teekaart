@@ -103,7 +103,7 @@ const schema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
-  <body data-leht-kood="kyber_nis2">
+  <body class="has-sticky-cta" data-leht-kood="kyber_nis2">
     <header class="topbar">
       <nav class="nav" aria-label="Põhinavigeerimine">
         <a class="brand" href="/">Teekaart.ee</a>
@@ -124,6 +124,20 @@ const schema = {
           <p class="lead">{lyhidalt}</p>
           <div class="inline-actions">
             <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_hero">Tee tasuta eelkontroll</a>
+          </div>
+          <p class="btn-note">Umbes 5 minutit · vastus 2 tööpäeva jooksul</p>
+
+          <div class="check-box">
+            <h2>Kas see puudutab teid?</h2>
+            <ul>
+              <li>Tegevusala on seaduses nimetatud.</li>
+              <li>Vähemalt 50 töötajat.</li>
+              <li>Aastakäive või bilansimaht üle 10 mln €.</li>
+            </ul>
+            <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
+            <div class="inline-actions">
+              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kast">Tee tasuta eelkontroll</a>
+            </div>
           </div>
 
           <h2>Mis on NIS2</h2>
@@ -215,6 +229,10 @@ const schema = {
         </div>
       </section>
     </main>
+
+    <div class="sticky-cta">
+      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_sticky">Tee tasuta eelkontroll</a>
+    </div>
 
     <Footer label="NIS2 Eestis" />
   </body>
