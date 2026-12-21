@@ -97,7 +97,7 @@ export function spamReason(body, now = Date.now()) {
 }
 
 // Cloudflare Turnstile server-side check. Runs only when TURNSTILE_SECRET_KEY
-// is set. Returns 'turnstile' (bot: missing/invalid token), 'unverified'
+// is set. Returns 'missing' (no token: visible 400, never a silent drop), 'turnstile' (invalid token), 'unverified'
 // (siteverify unreachable / timed out / bad reply: FAIL OPEN so real leads are
 // never lost) or null (verified, or check disabled).
 export const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -107,7 +107,8 @@ export async function turnstileReason(body, remoteip) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) return null;
   const token = body.cf_turnstile_response;
-  if (typeof token !== 'string' || token === '' || token.length > 2048) return 'turnstile';
+  if (typeof token !== 'string' || token === '') return 'missing';
+  if (token.length > 2048) return 'turnstile';
   try {
     const params = new URLSearchParams({ secret, response: token });
     if (remoteip) params.set('remoteip', remoteip);
@@ -236,6 +237,14 @@ export default async function handler(req, res) {
       return;
     }
     const tsReason = await turnstileReason(body, clientIp(req));
+    if (tsReason === 'missing') {
+      // No token: the widget did not load (blocked script, old cached page) or
+      // a non-browser caller. Never a silent drop - a real person would believe
+      // the inquiry was sent. Visible error; the page falls back to e-mail.
+      console.log(`subscribe: rejected reason=turnstile_missing site=${sourceSite}`);
+      res.status(400).json({ message: 'Robotikontroll ei laadinud. Palun proovi uuesti või saada päring e-postiga.' });
+      return;
+    }
     if (tsReason === 'turnstile') {
       console.log(`subscribe: dropped reason=turnstile site=${sourceSite}`);
       res.status(200).json({ ok: true });

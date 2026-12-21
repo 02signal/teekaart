@@ -100,12 +100,14 @@ test('turnstile: no secret -> passes through, siteverify not called', async () =
   assert.deepEqual([res.code, res.body], [200, { ok: true }]);
 });
 
-test('turnstile: secret + missing token -> dropped, same reply', () => withSecret(async () => {
+test('turnstile: secret + missing token -> visible 400 (never silent drop), no forward', () => withSecret(async () => {
   mockFetch(() => { throw new Error('must not be called'); });
   const res = await run(base());
   assert.equal(calls.length, 0);
-  assert.deepEqual([res.code, res.body], [200, { ok: true }]);
-  assert.deepEqual(logs, ['subscribe: dropped reason=turnstile site=funnel_teekaart']);
+  assert.equal(res.code, 400);
+  assert.notEqual(res.body.ok, true);
+  assert.match(res.body.message, /Robotikontroll ei laadinud/);
+  assert.deepEqual(logs, ['subscribe: rejected reason=turnstile_missing site=funnel_teekaart']);
 }));
 
 test('turnstile: siteverify success -> forwarded', () => withSecret(async () => {
