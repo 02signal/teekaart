@@ -24,5 +24,5 @@ npm run build
 
 ## Environment
 
-- `PUBLIC_GA_MEASUREMENT_ID` - GA4 measurement ID
+- `PUBLIC_UMAMI_WEBSITE_ID` - Umami website id (cookieless statistics)
 - `PUBLIC_SITE_LEAD_WEBHOOK_URL` - n8n/Supabase/Resend lead webhook
