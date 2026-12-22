@@ -244,7 +244,7 @@ const schema = {
           <div>
             <span class="kicker">Pakkumine</span>
             <h2>Küsi pakkumist</h2>
-            <p>Täitmine võtab umbes 3 minutit. Vastame 2 tööpäeva jooksul.</p>
+            <p>Täitmine võtab umbes 3 minutit. Vastame ühe tööpäeva jooksul.</p>
             <ul class="check">
               <li>päring ei kohusta teid midagi tellima</li>
               <li>esimene kõne on tasuta</li>
@@ -294,7 +294,7 @@ const schema = {
                   <input id="email" name="email" type="email" autocomplete="email" required placeholder="teie@keskus.ee" />
                 </div>
                 <div class="field">
-                  <label for="phone">Telefon</label>
+                  <label for="phone">Telefon, ainult kui soovite kõnet</label>
                   <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Valikuline" />
                 </div>
                 <div class="field full">
@@ -313,7 +313,7 @@ const schema = {
               </label>
               <button class="btn btn-primary" type="submit">Saada pakkumise päring</button>
               <p class="form-note">
-                Ärge kirjutage vormi patsientide andmeid. Vastame 2 tööpäeva jooksul.
+                Ärge kirjutage vormi patsientide andmeid. Vastame ühe tööpäeva jooksul.
                 Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
                 Vaata ka <a href="/privaatsus/">privaatsust</a>.
               </p>
@@ -328,7 +328,7 @@ const schema = {
 
     <script is:inline define:vars={{ emailHref }}>
       const form = document.querySelector("#lead-form");
-      const formLoadedAt = Date.now();
+      let formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
       const FORM_NAME = "teekaart_kyber_perearst";
       const PAGE_TAG = "perearstikeskuse-kuberturvalisus";
@@ -422,6 +422,13 @@ const schema = {
           });
           const responseBody = await response.json().catch(() => null);
           window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
+          if (response.status === 400 && responseBody?.code === "form_stale") {
+            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
+            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
+            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
+            formLoadedAt = Date.now() - 4000;
+            return;
+          }
           if (response.status === 429) {
             statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
             return;
@@ -430,7 +437,7 @@ const schema = {
 
           track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
           form.reset();
-          statusEl.textContent = "Aitäh. Päring on käes. Vastame 2 tööpäeva jooksul.";
+          statusEl.textContent = "Aitäh. Päring on käes. Vastame ühe tööpäeva jooksul.";
         } catch {
           // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
           statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
