@@ -37,7 +37,7 @@ const schema = {
       "@id": `${pageUrl}#service`,
       name: "Küberturvalisuse seaduse eelkontroll",
       serviceType: "Küberturvalisuse seaduse eelkontroll",
-      description: "Tasuta eelkontroll 50–250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus 2 tööpäevaga. Ei ole õigusnõu ega ametlik otsus.",
+      description: "Tasuta eelkontroll 50–250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus ühe tööpäeva jooksul. Ei ole õigusnõu ega ametlik otsus.",
       provider: { "@id": organizationId },
       areaServed: { "@type": "Country", name: "Eesti" },
       audience: { "@type": "BusinessAudience", audienceType: "Ettevõtte juht või juhatuse liige" },
@@ -45,7 +45,7 @@ const schema = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "EUR",
-        description: "Tasuta eelkontroll, vastus 2 tööpäevaga"
+        description: "Tasuta eelkontroll, vastus ühe tööpäeva jooksul"
       },
       url: pageUrl
     }
@@ -61,11 +61,11 @@ const schema = {
     <title>Kas ettevõte kuulub küberturvalisuse seaduse alla?</title>
     <meta
       name="description"
-      content="Tasuta NIS2 ja küberturvalisuse seaduse eelkontroll 50-250 töötajaga ettevõttele: sektori ja suuruse kontroll, märge teatise kohta. Vastus 2 tööpäevaga."
+      content="Tasuta NIS2 ja küberturvalisuse seaduse eelkontroll 50-250 töötajaga ettevõttele: sektori ja suuruse kontroll, teatise märge. Vastus ühe tööpäeva jooksul."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Kas teie ettevõte kuulub küberturvalisuse seaduse alla?" />
-    <meta property="og:description" content="Tasuta eelkontroll lihtsas keeles. Vastus 2 tööpäevaga." />
+    <meta property="og:description" content="Tasuta eelkontroll lihtsas keeles. Vastus ühe tööpäeva jooksul." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -88,7 +88,7 @@ const schema = {
         <div class="section-inner article">
           <span class="kicker">Küberturvalisuse seadus</span>
           <h1>Kas teie ettevõte kuulub küberturvalisuse seaduse alla?</h1>
-          <p class="lead">Vastus 2 tööpäevaga. Tasuta. Lihtsas keeles.</p>
+          <p class="lead">Vastus ühe tööpäeva jooksul. Tasuta. Lihtsas keeles.</p>
           <p>Küberturvalisuse seadust (NIS2 direktiivi Eesti versioon) nimetatakse lühidalt KüTS-iks. <a href="/kuts/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_kuts">Mis on KüTS?</a> Direktiivi enda kohta vaata lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_nis2">NIS2 Eestis</a>.</p>
           <div class="inline-actions">
             <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_hero_eelkontroll">Küsi eelkontrolli</a>
@@ -165,7 +165,7 @@ const schema = {
           <div>
             <span class="kicker">Eelkontroll</span>
             <h2>Küsi eelkontrolli</h2>
-            <p>Täitmine võtab umbes 5 minutit. Vastame 2 tööpäeva jooksul.</p>
+            <p>Täitmine võtab umbes 5 minutit. Vastame ühe tööpäeva jooksul.</p>
             <ul class="check">
               <li>vastus on lühike ja lihtsas keeles</li>
               <li>eelkontroll on tasuta</li>
@@ -176,7 +176,7 @@ const schema = {
           <div class="lead-card">
             <div id="lead-thanks" class="thanks-block" tabindex="-1" hidden>
               <h2>Aitäh, päring on käes.</h2>
-              <p>Vastame 2 tööpäeva jooksul.</p>
+              <p>Vastame ühe tööpäeva jooksul.</p>
               <p>Vahepeal võite lugeda:</p>
               <ul>
                 <li><a href="/nis2/" data-track-event="cta_click" data-track-label="tanu_nis2">Mis on NIS2 Eestis</a></li>
@@ -252,7 +252,7 @@ const schema = {
               </label>
               <button class="btn btn-primary" type="submit">Saada eelkontrolli päring</button>
               <p class="form-note">
-                Vastame 2 tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
+                Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
                 Vaata ka <a href="/privaatsus/">privaatsust</a>.
               </p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
@@ -266,7 +266,7 @@ const schema = {
 
     <script is:inline define:vars={{ emailHref }}>
       const form = document.querySelector("#lead-form");
-      const formLoadedAt = Date.now();
+      let formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
       const thanksEl = document.querySelector("#lead-thanks");
       const FORM_NAME = "teekaart_kyber_eelkontroll";
@@ -358,6 +358,13 @@ const schema = {
           });
           const responseBody = await response.json().catch(() => null);
           window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
+          if (response.status === 400 && responseBody?.code === "form_stale") {
+            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
+            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
+            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
+            formLoadedAt = Date.now() - 4000;
+            return;
+          }
           if (response.status === 429) {
             statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
             return;

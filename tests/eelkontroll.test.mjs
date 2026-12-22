@@ -22,7 +22,7 @@ test('summary builder skips empty registrikood and keeps activity', () => {
 
 test('thank-you block, tracking and unchanged mailto fallback', () => {
   assert.match(html, /id="lead-thanks"[^>]*hidden/);
-  assert.ok(html.includes('Aitäh, päring on käes.') && html.includes('Vastame 2 tööpäeva jooksul.'));
+  assert.ok(html.includes('Aitäh, päring on käes.') && html.includes('Vastame ühe tööpäeva jooksul.'));
   assert.ok(html.includes('href="/nis2/"') && html.includes('Mis on NIS2 Eestis'));
   assert.ok(html.includes('KüTS lihtsas keeles'));
   assert.match(html, /02ai\.ee\/tehisaru-kuberturve\/\?utm_source=teekaart\.ee&(amp;)?utm_medium=ristviide&(amp;)?utm_campaign=kuberturve&(amp;)?utm_content=tanu/);

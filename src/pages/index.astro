@@ -377,7 +377,7 @@ const schema = {
             <h2>Kas teie ettevõte kuulub küberturvalisuse seaduse alla?</h2>
             <p>
               Kui ettevõttes on 50 kuni 250 töötajat ja te ei tea oma seisu, saate tasuta eelkontrolli.
-              Vastame 2 tööpäevaga.
+              Vastame ühe tööpäeva jooksul.
             </p>
             <a class="btn btn-light" href="/kuberturvalisuse-seadus/" data-track-event="cta_click" data-track-label="home_kyber_eelkontroll">Vaata eelkontrolli</a>
           </div>
@@ -433,7 +433,7 @@ const schema = {
                   <input id="email" name="email" type="email" autocomplete="email" required placeholder="teie@ettevote.ee" />
                 </div>
                 <div class="field">
-                  <label for="phone">Telefon</label>
+                  <label for="phone">Telefon, ainult kui soovite kõnet</label>
                   <input id="phone" name="phone" autocomplete="tel" placeholder="+372 ..." />
                 </div>
                 <div class="field">
@@ -483,7 +483,7 @@ const schema = {
 
     <script is:inline define:vars={{ emailHref }}>
       const form = document.querySelector("#lead-form");
-      const formLoadedAt = Date.now();
+      let formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
 
       const getAttribution = () => {
@@ -691,6 +691,9 @@ const schema = {
               topic: "projekt",
               company_name: payload.company,
               request_summary: [
+                // Kontaktiread esimesena, et 600 märgi lõikamine neid ei lõikaks.
+                payload.name && `Nimi: ${payload.name.slice(0, 80)}`,
+                payload.phone && `Telefon: ${payload.phone.slice(0, 30)}`,
                 payload.mainPain && `Peamine mure: ${payload.mainPain}`,
                 payload.size && `Suurus: ${payload.size}`,
                 payload.problem && `Probleem: ${payload.problem}`,
@@ -704,6 +707,13 @@ const schema = {
           });
           const responseBody = await response.json().catch(() => null);
           window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
+          if (response.status === 400 && responseBody?.code === "form_stale") {
+            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
+            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
+            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
+            formLoadedAt = Date.now() - 4000;
+            return;
+          }
           if (response.status === 429) {
             // The rate limiter working as designed, not a failure - do not
             // fall into the catch/mailto path below (that would tell the
