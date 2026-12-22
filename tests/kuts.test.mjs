@@ -61,7 +61,7 @@ test('no roadmap sales: no price, no order CTA; info sentence and EIS link', () 
   const visible = text(html).toLowerCase();
   for (const w of ['5 000 €', 'hind on', 'meie hind', 'tellige', 'käibemaks']) assert.ok(!visible.includes(w), w);
   assert.ok(!html.match(/<main>([\s\S]*?)<\/main>/)[1].includes('href="/kubertaseme-teekaart/"'));
-  assert.ok(visible.includes('ametlik kübertaseme teekaart, mille koostab nõutud tunnistusega audiitor'));
+  assert.ok(visible.includes('ametlik kübertaseme teekaart, mille koostab määruses nõutud pädevusega ekspert'));
   assert.ok(html.includes('https://eis.ee/teenused/kuberturbe-tostmine-nis2/'));
 });
 
