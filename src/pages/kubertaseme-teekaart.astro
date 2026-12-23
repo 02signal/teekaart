@@ -15,7 +15,7 @@ const title = "Kübertaseme teekaart kindla hinnaga";
 const faq = [
   {
     q: "Kas toetus katab kogu hinna?",
-    a: "Toetus on 5 000 € ja meie hind on 5 000 € + käibemaks. Käibemaks lisandub hinnale. EIS ei anna toetust tagastatava käibemaksu tasumiseks. Kui te olete käibemaksukohustuslane, tasute käibemaksu ise. Kas toetus tuleb, otsustab EIS."
+    a: "Toetus on 5 000 € ja meie hind on 5 000 € + käibemaks. Käibemaks lisandub hinnale. EIS ei anna toetust tagastatava käibemaksu tasumiseks. Kui te olete käibemaksukohustuslane, tasute käibemaksu ise."
   },
   {
     q: "Millal raha laekub ja kes maksab enne?",
@@ -23,11 +23,11 @@ const faq = [
   },
   {
     q: "Mis saab, kui toetust ei tule?",
-    a: "Töö algab pärast toetuse otsust. Kui toetust ei tule, ei ole teil kohustust tööd tellida. Taotluse esitate teie ja otsuse teeb EIS."
+    a: "Töö algab pärast toetuse otsust. Kui toetust ei tule, ei ole teil kohustust tööd tellida. Taotluse esitate teie ja meie aitame selle vormistada."
   },
   {
     q: "Kui palju meie inimeste aega kulub?",
-    a: "Teie poolt kulub kokku umbes 6 kuni 8 tundi. IT-eest vastutav inimene vajab umbes 4 kuni 6 tundi, juhatuse liige umbes 1 kuni 2 tundi. Lisaks annate meile varade ja teenuste nimekirjad. Meie töö võtab kuni 10 tööpäeva pärast seda, kui olete lähteandmed andnud."
+    a: "Teie poolt kulub kokku umbes 6 kuni 8 tundi. IT-eest vastutav inimene vajab umbes 4 kuni 6 tundi, juhatuse liige umbes 1 kuni 2 tundi. Lisaks annate meile varade ja teenuste nimekirjad. Meie töö võtab kuni 10 tööpäeva pärast seda, kui olete meile vajalikud andmed andnud."
   },
   {
     q: "Mis tuleb pärast teekaarti?",
@@ -65,7 +65,7 @@ const schema = {
       "@id": `${pageUrl}#service`,
       name: title,
       serviceType: "Küberturbe taseme tõstmise teekaart",
-      description: "Kübertaseme teekaart kindla hinnaga: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Hind 5 000 € + käibemaks.",
+      description: "Kübertaseme teekaart kindla hinnaga: hetkeseis, puudused ja tegevuskava tähtaegade ja vastutajatega. Hind 5 000 € + käibemaks.",
       areaServed: { "@type": "Country", name: "Eesti" },
       provider: { "@id": organizationId },
       audience: { "@type": "BusinessAudience", audienceType: "Küberturvalisuse seaduse alusel teatise esitanud ettevõte" },
@@ -103,7 +103,7 @@ const schema = {
     <title>Kübertaseme teekaart kindla hinnaga | Teekaart.ee</title>
     <meta
       name="description"
-      content="Kübertaseme teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Töö kuni 10 tööpäeva pärast lähteandmeid."
+      content="Kübertaseme teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Töö kuni 10 tööpäeva pärast vajalike andmete saamist."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Kübertaseme teekaart kindla hinnaga" />
@@ -119,8 +119,8 @@ const schema = {
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
-          <a href="/faq/">FAQ</a>
-          <a href="#vorm">Küsi pakkumist</a>
+          <a href="/faq/">Korduvad küsimused</a>
+          <a href="#vorm">Küsige pakkumist</a>
         </div>
       </nav>
     </header>
@@ -132,25 +132,25 @@ const schema = {
           <h1>Kübertaseme teekaart kindla hinnaga</h1>
           <p class="lead">
             Hind 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud.
-            Meie töö võtab kuni 10 tööpäeva pärast lähteandmete saamist.
+            Meie töö võtab kuni 10 tööpäeva pärast seda, kui olete meile vajalikud andmed andnud.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_teekaart_hero">Küsi pakkumist</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_teekaart_hero">Küsige pakkumist</a>
           </div>
 
           <h2>Mure</h2>
           <p>
             Küberturvalisuse seadus laienes 01.01.2026 paljudele uutele ettevõtetele.
             Teatis Riigi Infosüsteemi Ametile on esitatud või tuleb see esitada.
-            Juht ei tea, mis seis ettevõttel on ja mida esimesena teha.
+            Te ei pruugi teada, millises seisus ettevõte on ja mida esimesena teha.
           </p>
 
           <h2>Mida saate</h2>
           <ul class="check">
-            <li>teekaart toetuse andja juhise järgi: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega;</li>
+            <li>teekaart toetuse andja juhise järgi: hetkeseis, puudused ja tegevuskava tähtaegade ja vastutajatega;</li>
             <li>juhtkonnale kahe lehekülje kokkuvõte lihtsas keeles;</li>
             <li>tehisaru kasutamise kord ja tööriistade register samas tegevuskavas;</li>
-            <li>abi toetuse taotluse vormistamisel. Taotluse esitate teie ja otsuse teeb EIS.</li>
+            <li>abi toetuse taotluse vormistamisel. Taotluse esitate teie EIS-ile (Ettevõtluse ja Innovatsiooni Sihtasutus).</li>
           </ul>
 
           <h2>Kuidas töö käib</h2>
@@ -163,21 +163,26 @@ const schema = {
               <strong>Kirjalik pakkumine ja taotluse vormistamine.</strong> Töö algab pärast toetuse otsust.
             </li>
             <li>
-              <strong>Töö.</strong> Intervjuud ja dokumentide ülevaatus. Teie aega kulub kokku umbes 6 kuni 8 tundi.
+              <strong>Töö.</strong> Räägime teie inimestega ja vaatame dokumendid üle. Teie aega kulub kokku umbes 6 kuni 8 tundi.
             </li>
             <li>
-              <strong>Teekaardi üleandmine</strong> ja arutelu juhtkonnaga.
+              <strong>Anname teekaardi üle</strong> ja arutame seda juhtkonnaga.
             </li>
           </ol>
 
-          <h2>Kes teeb ja vastutab</h2>
+          <h2>Kuidas me töötame</h2>
           <p>
-            Lepingupartner on Ettevõtluskeskus OÜ. Vastutame selle eest, et teekaart vastab toetuse andja nõuetele.
-            Teekaardi koostab ja allkirjastab määruses nõutud pädevusega ekspert. Tema pädevust tõendavad dokumendid lisatakse taotlusele.
+            Enne tellimist ütleme ausalt, kas teekaart ja toetus teie ettevõttele sobivad. Kui ei sobi, ütleme ka seda.
+            Teekaardi teeme nii, et saate selle järgi kohe tööle hakata, mitte ainult toetust taotleda.
+            Kui soovite tegevustele toetust, esitage enne taotlus. Alles siis alustage tööd või sõlmige leping.
           </p>
-
-          <h2>Tulemus</h2>
-          <p>Töö on valmis, kui olete tulemuse vastu võtnud. 14 päeva jooksul parandame tasuta, mis ei vasta kokkulepitule.</p>
+          <p>
+            Töö on valmis, kui olete tulemuse vastu võtnud. Kui midagi kokkulepitust on puudu, parandame selle 14 päeva jooksul tasuta.
+          </p>
+          <p>
+            Teekaardi koostab ja allkirjastab määruses nõutud pädevusega ekspert. Tema pädevust tõendavad dokumendid lisatakse taotlusele.
+            Lepingu sõlmite Ettevõtluskeskus OÜ-ga.
+          </p>
 
           <h2>Toetuse tingimused</h2>
           <p>Tingimused kontrollitud: 22.12.2026. Allikad: <a href="https://www.riigiteataja.ee/akt/102122026004" rel="noopener" data-track-event="cta_click" data-track-label="kyber_teekaart_maarus">toetuse määrus (RT I, 02.12.2026, 4)</a> ja <a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_teekaart_eis">EIS: küberturbe taseme tõstmise toetus</a>.</p>
@@ -190,7 +195,7 @@ const schema = {
             <li>Teekaardi koostajal peab olema kas kogemus või tunnistus. Kogemus tähendab, et ta on viimase viie aasta jooksul osalenud vähemalt kahes küberturbe taseme hindamise projektis või vähemalt ühes infoturbe auditi või turvastandardi (E-ITS, ISO 27001 või samaväärne) rakendamise projektis. Tunnistus tähendab kehtivat rahvusvaheliselt tunnustatud infosüsteemide audiitori kutsetunnistust või samaväärset dokumenti. Nõue kehtib alates 05.12.2026.</li>
             <li>Toetust ei anta tagastatava käibemaksu tasumiseks ja seda ei saa kasutada ettemaksuks.</li>
           </ul>
-          <p>Toetuse üle otsustab EIS. Meie ei saa selle tulemust lubada.</p>
+          <p>Aitame taotluse korralikult vormistada. Otsuse teeb EIS.</p>
 
           <h2>Kellele see sobib</h2>
           <p>
@@ -198,7 +203,7 @@ const schema = {
           </p>
           <p>
             <strong>Ei sobi</strong> ettevõttele, kes oli kohustatud juba varem, sest siis toetus ei laiene.
-            Ei sobi ka sellele, kes otsib tehnilist läbistustesti.
+            Ei sobi ka sellele, kes tahab testida, kas süsteemi saab sisse murda (läbistustest).
           </p>
 
           <KyberAbi leht="teekaart" hinnad />
@@ -222,12 +227,12 @@ const schema = {
         <div class="section-inner lead-grid">
           <div>
             <span class="kicker">Pakkumine</span>
-            <h2>Küsi pakkumist</h2>
+            <h2>Küsige pakkumist</h2>
             <p>Täitmine võtab umbes 5 minutit. Vastame ühe tööpäeva jooksul.</p>
             <ul class="check">
               <li>hind 5 000 € + käibemaks</li>
               <li>päring ei kohusta teid midagi tellima</li>
-              <li>toetuse üle otsustab EIS</li>
+              <li>aitame toetuse taotluse vormistada</li>
             </ul>
           </div>
 
@@ -305,7 +310,7 @@ const schema = {
               <button class="btn btn-primary" type="submit">Saada pakkumise päring</button>
               <p class="form-note">
                 Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
-                Vaata ka <a href="/privaatsus/">privaatsust</a>.
+                Vaadake ka <a href="/privaatsus/">privaatsust</a>.
               </p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
@@ -422,7 +427,7 @@ const schema = {
             return;
           }
           if (response.status === 429) {
-            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
+            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
           if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);

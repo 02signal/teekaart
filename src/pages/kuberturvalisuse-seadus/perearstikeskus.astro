@@ -30,11 +30,11 @@ const faq = [
   },
   {
     q: "Kui palju meie aega kulub?",
-    a: "Meie küsime ja kirjutame. Teie aega kulub kokku umbes pool tööpäeva: tasuta kõne, vastused meie küsimustele ja üleandmise koolitus. Täpse aja kirjutame pakkumisse."
+    a: "Meie küsime teilt ja kirjutame dokumendid. Teie aega kulub kokku umbes pool tööpäeva: tasuta kõne, vastused meie küsimustele ja üleandmise koolitus. Täpse aja kirjutame pakkumisse."
   },
   {
     q: "Mis saab, kui juhtub intsident?",
-    a: "Küberintsidendist, millel on oluline mõju või mille olulist mõju võib mõistlikult eeldada, tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist (küberturvalisuse seadus § 8 lõige 1). Meie koostame intsidendi plaani: kes teatab, kellele ja millist kanalit kasutatakse, kui tavaline side ei tööta. Intsidendi enda lahendamine ei kuulu meie töö hulka, seda teeb teie IT-partner."
+    a: "Küberintsident on sündmus, mis kahjustab andmeid või digiteenuse tööd, näiteks rünnak, andmeleke või rike. Küberintsidendist, millel on oluline mõju või mille olulist mõju võib mõistlikult eeldada, tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist (küberturvalisuse seadus § 8 lõige 1). Meie koostame intsidendi plaani: kes teatab, kellele ja millist kanalit kasutatakse, kui tavaline side ei tööta. Intsidendi enda lahendamine ei kuulu meie töö hulka, seda teeb teie IT-partner."
   },
   {
     q: "Mida teeb meie IT-partner ja mida teie?",
@@ -98,7 +98,7 @@ const schema = {
     <title>Küberturvalisuse seadus perearstile: mida teha</title>
     <meta
       name="description"
-      content="Perearstiabi osutaja on küberturvalisuse seaduse alusel oluline üksus, suuruse piirita. Teavitus RIA-le, esmased turvameetmed, olulise intsidendi teade 24 tunniga."
+      content="Perearstiabi osutaja on küberturvalisuse seaduse alusel oluline üksus, suuruse piirita. Teatis Riigi Infosüsteemi Ametile, esmased turvameetmed, olulise intsidendi teade 24 tunniga."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Perearstikeskus: küberturvalisuse seadus" />
@@ -114,8 +114,8 @@ const schema = {
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
-          <a href="/faq/">FAQ</a>
-          <a href="#vorm">Küsi pakkumist</a>
+          <a href="/faq/">Korduvad küsimused</a>
+          <a href="#vorm">Küsige pakkumist</a>
         </div>
       </nav>
     </header>
@@ -129,7 +129,7 @@ const schema = {
             Mida seadus teie keskuselt nõuab ja kuidas see ära teha nii, et arstide ja õdede aeg jääb patsientidele.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_perearst_hero">Küsi pakkumist</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_perearst_hero">Küsige pakkumist</a>
           </div>
 
           <h2>Mure</h2>
@@ -150,7 +150,7 @@ const schema = {
             <li>Üksus peab riigile oma andmed teatama (seaduse § 3¹ lõige 1). Kui teatis on esitamata, tuleb see esitada. Andmete muudatusest tuleb teatada hiljemalt kahe nädala jooksul (§ 3¹ lõige 4).</li>
             <li>Juhatus määrab vähemalt ühe liikme, kes kiidab turvameetmed heaks, jälgib nende rakendamist ja vastutab selle eest. Ta läbib korrapäraselt koolitusi (§ 6¹ lõiked 1 ja 2).</li>
             <li>Küberintsidendist, millel on oluline mõju või mille olulist mõju võib mõistlikult eeldada, tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist (§ 8 lõige 1).</li>
-            <li>Süsteemid ja teenused tuleb kaardistada ning turvameetmed ja riskianalüüs dokumenteerida. Dokumente säilitatakse vähemalt seitse aastat (määrus nr 121 § 5 lõiked 1 ja 2).</li>
+            <li>Süsteemid ja teenused tuleb kirja panna ning turvameetmed ja riskianalüüs dokumenteerida. Dokumente säilitatakse vähemalt seitse aastat (määrus nr 121 § 5 lõiked 1 ja 2).</li>
             <li>Olulise üksuse juriidilisele isikule on trahvi ülemmäär kuni 7 000 000 € või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb summa on suurem (§ 18³ lõige 2).</li>
           </ul>
           <p>
@@ -159,7 +159,7 @@ const schema = {
             <a href={lawUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_seadus">seaduse muutmise seadus (2025)</a>,
             <a href={decreeUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_maarus">määrus nr 121</a>
             ja <a href={annexUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_perearst_lisa">määruse lisa „Esmased turvameetmed“</a>.
-            Kontrollitud: 18.12.2026. Küberturvalisuse seadust nimetatakse lühidalt KüTS-iks, vaata <a href="/kuts/" data-track-event="cta_click" data-track-label="kyber_perearst_kuts">Mis on KüTS?</a> See on üldine info, mitte õigusnõu. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.
+            Kontrollitud: 18.12.2026. Küberturvalisuse seadust nimetatakse lühidalt KüTS-iks, vaadake <a href="/kuts/" data-track-event="cta_click" data-track-label="kyber_perearst_kuts">Mis on KüTS?</a> See on üldine info, mitte õigusnõu. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.
           </p>
           <p>
             Ei ole kindel, kas see puudutab teid? Alustage tasuta
@@ -173,21 +173,21 @@ const schema = {
               (riskide loetelu, mõju kirjeldus, riskihaldusmeetmed) ning lisa punktidele 1.4 ja 6.6 (varade arvestus, pilveteenuste nimekiri).
             </li>
             <li>
-              Kirjalikud reeglid ainult nendest teemadest, mis on määruse lisas: turvareeglid (punkt 1.2), isiklikud pääsuõigused ja mitmeastmeline autentimine (punktid 2.3 kuni 2.6),
+              Kirjalikud reeglid määruse lisas nimetatud teemadel: turvareeglid (punkt 1.2), isiklikud pääsuõigused ja mitmeastmeline autentimine, see tähendab sisselogimine mitme sammuga, näiteks parool ja kood telefonis (punktid 2.3 kuni 2.6),
               varundus ja taastamise proov (punkt 3.6), tarkvara uuendamine (punkt 7.2).
             </li>
             <li>
-              Intsidendi plaan: kes on kontaktisik, kellele ja mis aja jooksul teatada (seaduse § 8 lõige 1) ja millist kanalit kasutada, kui tavaline side ei tööta (lisa punktid 5.2 ja 5.3).
+              Intsidendi plaan (seaduse § 8 lõige 1, lisa punktid 5.2 ja 5.3). Selles on kirjas kontaktisik, kellele ja mis aja jooksul teatada ning kanal, mida kasutada, kui tavaline side ei tööta.
             </li>
             <li>
               Vastutava juhatuse liikme ja töötajate lühikoolitus (seaduse § 6¹ lõige 2, lisa punktid 2.1 ja 5.1).
             </li>
             <li>
-              Tehisaru kasutamise kord ja tööriistade register. Register jätkab lisa punkti 6.6 nimekirja, kui tööriist on pilveteenus.
-              Meie soovitus reeglites: terviseandmeid tehisaru tööriista ei panda.
+              Tehisaru kasutamise kord ja tööriistade register. Register täiendab lisa punkti 6.6 nimekirja, kui tööriist on pilveteenus.
+              Meie soovitus reeglitesse: ärge sisestage terviseandmeid tehisaru tööriista.
             </li>
             <li>
-              Tegevuskava: mis on tegemata, mis tähtajaks ja kes teeb. Kui meedet ei saa teie keskuses rakendada, kirjutame üles, millise riski te sellega teadvustate (lisa sissejuhatus).
+              Tegevuskava: mis on tegemata, mis tähtajaks ja kes teeb. Kui meedet teie keskuses ei rakendata, kirjutame üles, miks seda ei ole vaja ja millisest riskist olete teadlik (lisa sissejuhatus).
             </li>
           </ul>
 
@@ -195,23 +195,23 @@ const schema = {
           <ol>
             <li><strong>Tasuta 30-minutiline kõne.</strong> Vaatame koos, mis teil on ja mida seadus nõuab.</li>
             <li><strong>Kirjalik pakkumine kindla hinnaga.</strong> Näete enne töö algust, mis tehakse ja mis see maksab.</li>
-            <li><strong>Töö.</strong> Meie küsime ja kirjutame. Teie aega kulub kokku umbes pool tööpäeva.</li>
+            <li><strong>Töö.</strong> Meie küsime teilt ja kirjutame dokumendid. Teie aega kulub kokku umbes pool tööpäeva.</li>
             <li><strong>Üleandmine ja koolitus.</strong> Käime dokumendid ja tegevuskava läbi ning koolitame juhatuse liiget ja töötajaid.</li>
           </ol>
-          <p>Töö on valmis, kui olete tulemuse vastu võtnud. 14 päeva jooksul parandame tasuta, mis ei vasta kokkulepitule.</p>
+          <p>Töö on valmis, kui olete tulemuse vastu võtnud. Kui midagi kokkulepitust on puudu, parandame selle 14 päeva jooksul tasuta.</p>
 
-          <h2>Mida me ei tee</h2>
+          <h2>Mis ei kuulu meie töö hulka</h2>
           <ul>
-            <li>tehniline läbistustest;</li>
+            <li>tehniline läbistustest (süsteemi sissemurdmise proov);</li>
             <li>IT-hooldus;</li>
-            <li>õigusnõu;</li>
+            <li>õigusnõu (seda annab jurist);</li>
             <li>tarkvara vahetus.</li>
           </ul>
           <p>Teie IT-partner ja tarkvara pakkuja jäävad samaks.</p>
 
-          <h2>Kes teeb ja vastutab</h2>
+          <h2>Kellega sõlmite lepingu</h2>
           <p>
-            Lepingupartner on Ettevõtluskeskus OÜ. Vastutame selle eest, et töö vastab kokkulepitule.
+            Lepingu sõlmite Ettevõtluskeskus OÜ-ga ja oma töö eest vastutame meie.
           </p>
 
           <h2>Kellele see sobib</h2>
@@ -246,7 +246,7 @@ const schema = {
         <div class="section-inner lead-grid">
           <div>
             <span class="kicker">Pakkumine</span>
-            <h2>Küsi pakkumist</h2>
+            <h2>Küsige pakkumist</h2>
             <p>Täitmine võtab umbes 3 minutit. Vastame ühe tööpäeva jooksul.</p>
             <ul class="check">
               <li>päring ei kohusta teid midagi tellima</li>
@@ -318,7 +318,7 @@ const schema = {
               <p class="form-note">
                 Ärge kirjutage vormi patsientide andmeid. Vastame ühe tööpäeva jooksul.
                 Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
-                Vaata ka <a href="/privaatsus/">privaatsust</a>.
+                Vaadake ka <a href="/privaatsus/">privaatsust</a>.
               </p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
@@ -433,7 +433,7 @@ const schema = {
             return;
           }
           if (response.status === 429) {
-            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
+            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
           if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);

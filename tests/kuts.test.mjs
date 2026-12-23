@@ -69,7 +69,7 @@ test('conversion funnel: check box, hero CTA, sticky bar, nis2 link', () => {
   const html = page();
   const visible = text(html);
   assert.ok(visible.includes('Kas see puudutab teid?'));
-  assert.ok(visible.includes('Vähemalt 50 töötajat.') && visible.includes('üle 10 mln €'));
+  assert.ok(visible.includes('Vähemalt 50 töötajat.') && visible.includes('üle 10 miljoni euro'));
   assert.ok(visible.includes('Umbes 5 minutit · vastus ühe tööpäeva jooksul'));
   assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_eelkontroll_kast"/.test(html));
   assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_sticky"/.test(html));

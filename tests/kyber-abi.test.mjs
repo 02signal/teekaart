@@ -15,11 +15,12 @@ for (const [p, leht] of Object.entries(LEHED)) {
     }
     // The price only on the two service pages, always with VAT, hours and the minimum term.
     const priced = ['teekaart', 'seadus'].includes(leht);
-    const own = h.slice(h.indexOf('id="abi"'), h.indexOf('ega audit', h.indexOf('id="abi"')));
+    const own = h.slice(h.indexOf('id="abi"'), h.indexOf('Õigusnõu annab jurist', h.indexOf('id="abi"')));
     assert.equal(own.includes('3 000 €'), priced);
     if (priced) for (const t of ['+ käibemaks kuus', 'kuni 8 eksperditundi kuus', 'vähemalt 12 kuud']) assert.ok(own.includes(t), t);
     assert.equal(own.includes('siduvat lepingut enne taotluse esitamist'), priced);
     assert.ok(own.includes('Enesehindamise vastused jäävad teie brauserisse'));
+    assert.ok(own.includes('vastutab teie ettevõte ja vastutav juhatuse liige'));
     const main = own.match(/<a[^>]*btn-primary[^>]*>/)[0];
     assert.ok(main.includes(leht === 'perearst' ? 'perearst_abi_teenus' : `${leht}_abi_kontroll`));
     assert.doesNotMatch(own, /tagame|garanteeri|trahv/i);
