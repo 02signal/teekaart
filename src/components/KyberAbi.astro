@@ -1,0 +1,38 @@
+---
+// Küberlehtedelt teenuse juurde: mida me ettevõtte heaks teeme, kolm sammu, põhinupp = enesekontroll.
+// Hinnad: ettevõtte kinnitatud avalikud hinnad 23.12.2026. Vastavust ega toetust ei lubata.
+interface Props {
+  leht: string; // lühike lehe tunnus mõõtesildi ja utm_content jaoks
+  hinnad?: boolean;
+}
+const { leht, hinnad = false } = Astro.props;
+const utm = `?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=${leht}_abi`;
+const kontroll = `https://02ai.ee/nis2/${utm}`;
+const teenus = `https://02ai.ee/tehisaru-kuberturve/${utm}`;
+---
+
+<div class="kyber-abi" id="abi">
+  <h2>Mida me teie heaks teeme?</h2>
+  <ol>
+    <li><strong>Selgitame, mis teid puudutab.</strong> Vaatame koos üle tegevusala, suuruse ja süsteemid.</li>
+    <li><strong>Paneme järjekorra paika.</strong> Saate nimekirja: mida teha, kes vastutab ja mis ajaks.</li>
+    <li><strong>Hoiame töö liikumas.</strong> Kord kuus vaatame juhtkonnaga üle, mis on tehtud ja mis on järgmine.</li>
+  </ol>
+  {hinnad && <p class="hind">Igakuine tugi alates 3 000 € + käibemaks kuus, kuni 8 eksperditundi kuus, leping vähemalt 12 kuud.</p>}
+  <div class="valik">
+    <a class="btn btn-primary" href={kontroll} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_kontroll`}>Kontrollige 5 minutiga, kas seadus puudutab teid</a>
+    <a href={teenus} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_teenus`}>Vaadake, kuidas aitame</a>
+  </div>
+  <p class="markus">Vastused jäävad teie brauserisse. Teenust osutab 02ai, Ettevõtluskeskus OÜ. Otsused ja vastutus jäävad ettevõtte juhile. See ei ole õigusnõu ega audit.</p>
+</div>
+
+<style>
+  .kyber-abi { margin: 40px 0; padding: 28px; background: var(--sky); border-left: 4px solid var(--green); }
+  .kyber-abi h2 { margin: 0 0 16px; line-height: 1.2; }
+  .kyber-abi ol { margin: 0 0 18px; padding-left: 24px; }
+  .kyber-abi li { margin: 0 0 12px; }
+  .kyber-abi strong, .kyber-abi .hind { color: var(--ink); font-weight: 700; }
+  .kyber-abi .valik { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .kyber-abi .markus { margin: 16px 0 0; font-size: 0.95em; }
+  @media (max-width: 480px) { .kyber-abi { padding: 22px 20px; } .kyber-abi .btn { width: 100%; text-align: center; white-space: normal; } }
+</style>

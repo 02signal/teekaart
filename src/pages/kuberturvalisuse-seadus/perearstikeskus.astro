@@ -1,6 +1,7 @@
 ---
 import Analytics from "../../components/Analytics.astro";
 import Turnstile from "../../components/Turnstile.astro";
+import KyberAbi from "../../components/KyberAbi.astro";
 import Footer from "../../components/Footer.astro";
 import { organizationId, organizationNode, siteContactChannel } from "../../data/organization";
 import { websiteId, websiteNode } from "../../data/website";
@@ -221,6 +222,8 @@ const schema = {
             <strong>Ei sobi</strong> haiglale ega üksusele, kellel on kohustus teha E-ITS audit. See on suurem üksus.
             Sellele võib esimese üldise sammuna sobida <a href="/kubertaseme-teekaart/" data-track-event="cta_click" data-track-label="kyber_perearst_teekaart">kübertaseme teekaart</a>.
           </p>
+
+          <KyberAbi leht="perearst" />
 
           <h2>Seotud teenused</h2>
           <p>
