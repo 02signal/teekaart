@@ -33,16 +33,16 @@ const faq: FaqItem[] = [
   },
   {
     q: "Mida peab ettevõte KüTS-i järgi tegema?",
-    a: "Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kes vastas tunnustele juba enne 01.01.2026, loetakse aega sellest kuupäevast. Kui juhatuses on mitu liiget, määrab ettevõte vastutava juhatuse liikme. Juhatuse liige läbib korrapäraselt koolitusi. Küberintsidendist, millel on oluline mõju või mille olulist mõju võib mõistlikult eeldada, tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist. Seadus näeb ette ka trahvi: olulisel üksusel kuni 7 000 000 eurot või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb on suurem.",
+    a: "Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kelle kohta seadus kehtis juba enne 01.01.2026, loetakse aega sellest kuupäevast. Kui juhatuses on mitu liiget, määrab ettevõte vastutava juhatuse liikme. Juhatuse liige läbib korrapäraselt koolitusi. Küberintsident on rünnak või tõsine rike. Küberintsidendist, millel on oluline mõju või mille olulist mõju võib mõistlikult eeldada, tuleb Riigi Infosüsteemi Ametile esitada esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist. Seadus näeb ette ka trahvi: olulisel üksusel kuni 7 000 000 eurot või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb on suurem.",
     links: []
   },
   {
     q: "Kuidas teada saada, kas minu ettevõte kuulub KüTS-i alla?",
-    a: "Seda ei saa ühe lausega öelda, sest vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontroll vaatab teie sektori ja suuruse ning annab märke, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb ühe tööpäeva jooksul. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
+    a: "Seda ei saa ühe lausega öelda, sest vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontroll vaatab teie tegevusala ja suuruse ning annab esmase vastuse, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb ühe tööpäeva jooksul. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
     links: [
       {
         href: "/kuberturvalisuse-seadus/#vorm",
-        text: "Tee eelkontroll",
+        text: "Tehke eelkontroll",
         label: "kuts_eelkontroll_kkk",
         cls: "btn btn-primary"
       }
@@ -50,7 +50,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Mis on kübertaseme teekaart ja kuidas see KüTS-iga seotud on?",
-    a: "Kübertaseme teekaart on plaan: hetkeseis, puudujäägid ja tegevuskava tähtaegade ja vastutajatega. Kui kohustus on selge, võib järgmine samm olla ametlik kübertaseme teekaart, mille koostab määruses nõutud pädevusega ekspert. Toetuse tingimused vaadake EIS-i lehelt; toetuse üle otsustab EIS.",
+    a: "Kübertaseme teekaart on plaan: hetkeseis, puudused ja tegevuskava tähtaegade ja vastutajatega. Kui kohustus on selge, võib järgmine samm olla ametlik kübertaseme teekaart, mille koostab määruses nõutud pädevusega ekspert. Toetuse tingimused vaadake EIS-i (Ettevõtluse ja Innovatsiooni Sihtasutuse) lehelt; toetuse üle otsustab EIS.",
     links: [{ href: eisUrl, text: "EIS: küberturbe toetus", label: "kuts_teekaart_eis", external: true }]
   },
   {
@@ -137,7 +137,7 @@ const schema = {
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
-          <a href="/faq/">FAQ</a>
+          <a href="/faq/">Korduvad küsimused</a>
           <a href="/kuberturvalisuse-seadus/">Eelkontroll</a>
         </div>
       </nav>
@@ -150,7 +150,7 @@ const schema = {
           <h1>{h1}</h1>
           <p class="lead">{intro}</p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tee tasuta eelkontroll</a>
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tehke tasuta eelkontroll</a>
           </div>
           <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
           <p class="text-link-row">Perearstikeskus? <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kuts_perearst_hero">Perearstikeskuse leht</a></p>
@@ -160,11 +160,11 @@ const schema = {
             <ul>
               <li>Tegevusala on seaduses nimetatud.</li>
               <li>Vähemalt 50 töötajat.</li>
-              <li>Aastakäive või bilansimaht üle 10 mln €.</li>
+              <li>Aastakäive või bilansimaht üle 10 miljoni euro.</li>
             </ul>
             <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
             <div class="inline-actions">
-              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tee tasuta eelkontroll</a>
+              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tehke tasuta eelkontroll</a>
             </div>
           </div>
 
@@ -190,14 +190,14 @@ const schema = {
 
           <h2>Mida eelkontroll annab</h2>
           <ul class="check">
-            <li>sektori ja suuruse kontroll;</li>
-            <li>märge, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
-            <li>märge, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
+            <li>tegevusala ja suuruse kontroll;</li>
+            <li>esmane vastus, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
+            <li>esmane vastus, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
             <li>kolm järgmist sammu.</li>
           </ul>
           <p>
-            Eelkontroll on tasuta. Sobib ettevõttele, kes ei tea oma seisu ja tahab lühikest, selget märget.
-            Ei sobi sellele, kes ootab õigusnõu või ametlikku otsust.
+            Eelkontroll on tasuta. See sobib ettevõttele, kes ei tea, kas seadus teda puudutab, ja tahab lühikest, selget vastust.
+            See ei sobi sellele, kes ootab õigusnõu või ametlikku otsust.
           </p>
 
           <KyberAbi leht="kuts" />
@@ -213,16 +213,16 @@ const schema = {
             helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tee tasuta eelkontroll</a>
+            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
           </div>
-          <p>Direktiivi enda kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
+          <p>Euroopa Liidu direktiivi (NIS2) kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
           <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
         </div>
       </section>
     </main>
 
     <div class="sticky-cta">
-      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tee tasuta eelkontroll</a>
+      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tehke tasuta eelkontroll</a>
     </div>
 
     <Footer label="küberturvalisuse seadus (KüTS)" />

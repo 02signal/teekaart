@@ -1,5 +1,5 @@
 ---
-// Küberlehtedelt teenuse juurde: mida me ettevõtte heaks teeme, kolm sammu, põhinupp = enesekontroll.
+// Küberlehtedelt teenuse juurde: mida me ettevõtte heaks teeme, kolm sammu, põhinupp = enesehindamine.
 // Hinnad: ettevõtte kinnitatud avalikud hinnad 23.12.2026. Vastavust ega toetust ei lubata.
 interface Props {
   leht: string; // lühike lehe tunnus mõõtesildi ja utm_content jaoks
@@ -21,8 +21,8 @@ if (teenusEnne) lingid.reverse();
   <h2>Mida me teie heaks teeme?</h2>
   <ol>
     <li><strong>Selgitame, mis teid puudutab.</strong> Vaatame koos üle tegevusala, suuruse ja süsteemid.</li>
-    <li><strong>Paneme järjekorra paika.</strong> Saate nimekirja: mida teha, kes vastutab ja mis ajaks.</li>
-    <li><strong>Hoiame töö liikumas.</strong> Kord kuus vaatame juhtkonnaga üle, mis on tehtud ja mis on järgmine.</li>
+    <li><strong>Teeme tööde järjekorra.</strong> Saate nimekirja: mida teha, kes vastutab ja mis ajaks.</li>
+    <li><strong>Vaatame tehtu üle.</strong> Kord kuus näitame juhtkonnale, mis on tehtud ja mis on järgmine.</li>
   </ol>
   {hinnad && <p class="hind">Igakuine tugi alates 3 000 € + käibemaks kuus, kuni 8 eksperditundi kuus, leping vähemalt 12 kuud.</p>}
   {hinnad && <p>Kui plaanite taotleda toetust, ärge alustage toetatava tööga ega sõlmige selle kohta siduvat lepingut enne taotluse esitamist.</p>}
@@ -31,7 +31,7 @@ if (teenusEnne) lingid.reverse();
       <a class={i === 0 ? "btn btn-primary" : undefined} href={l.href} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_${l.kind}`}>{l.text}</a>
     ))}
   </div>
-  <p class="markus">Enesehindamise vastused jäävad teie brauserisse. Teenust osutab 02ai, Ettevõtluskeskus OÜ. Otsused ja vastutus jäävad ettevõtte juhatusele. See ei ole õigusnõu ega audit.</p>
+  <p class="markus">Enesehindamine on 11 küsimust ja tulemuse saate kohe. Enesehindamise vastused jäävad teie brauserisse. Eelkontroll on vorm, millele vastab inimene ühe tööpäeva jooksul. Teenust osutab 02ai, Ettevõtluskeskus OÜ. Otsused teeb teie ettevõte. Seaduse nõuete täitmise eest vastutab teie ettevõte ja vastutav juhatuse liige. See on üldine info. Õigusnõu annab jurist.</p>
 </div>
 
 <style>

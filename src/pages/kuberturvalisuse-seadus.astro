@@ -38,7 +38,7 @@ const schema = {
       "@id": `${pageUrl}#service`,
       name: "Küberturvalisuse seaduse eelkontroll",
       serviceType: "Küberturvalisuse seaduse eelkontroll",
-      description: "Tasuta eelkontroll 50–250 töötajaga ettevõtte juhile: sektori ja suuruse kontroll, märge teatise kohta ja kolm järgmist sammu. Vastus ühe tööpäeva jooksul. Ei ole õigusnõu ega ametlik otsus.",
+      description: "Tasuta eelkontroll 50–250 töötajaga ettevõtte juhile: tegevusala ja suuruse kontroll, esmane vastus teatise kohta ja kolm järgmist sammu. Vastus ühe tööpäeva jooksul. Ei ole õigusnõu ega ametlik otsus.",
       provider: { "@id": organizationId },
       areaServed: { "@type": "Country", name: "Eesti" },
       audience: { "@type": "BusinessAudience", audienceType: "Ettevõtte juht või juhatuse liige" },
@@ -62,7 +62,7 @@ const schema = {
     <title>Kas ettevõte kuulub küberturvalisuse seaduse alla?</title>
     <meta
       name="description"
-      content="Tasuta NIS2 ja küberturvalisuse seaduse eelkontroll 50-250 töötajaga ettevõttele: sektori ja suuruse kontroll, teatise märge. Vastus ühe tööpäeva jooksul."
+      content="Tasuta NIS2 ja küberturvalisuse seaduse eelkontroll 50-250 töötajaga ettevõttele: tegevusala ja suuruse kontroll, vastus ühe tööpäeva jooksul."
     />
     <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content="Kas teie ettevõte kuulub küberturvalisuse seaduse alla?" />
@@ -78,8 +78,8 @@ const schema = {
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
-          <a href="/faq/">FAQ</a>
-          <a href="#vorm">Küsi eelkontrolli</a>
+          <a href="/faq/">Korduvad küsimused</a>
+          <a href="#vorm">Küsige eelkontrolli</a>
         </div>
       </nav>
     </header>
@@ -90,16 +90,16 @@ const schema = {
           <span class="kicker">Küberturvalisuse seadus</span>
           <h1>Kas teie ettevõte kuulub küberturvalisuse seaduse alla?</h1>
           <p class="lead">Vastus ühe tööpäeva jooksul. Tasuta. Lihtsas keeles.</p>
-          <p>Küberturvalisuse seadust (NIS2 direktiivi Eesti versioon) nimetatakse lühidalt KüTS-iks. <a href="/kuts/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_kuts">Mis on KüTS?</a> Direktiivi enda kohta vaata lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_nis2">NIS2 Eestis</a>.</p>
+          <p>Küberturvalisuse seadust (NIS2 direktiivi Eesti versioon) nimetatakse lühidalt KüTS-iks. <a href="/kuts/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_kuts">Mis on KüTS?</a> Euroopa Liidu direktiivi (NIS2) kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_nis2">NIS2 Eestis</a>.</p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_hero_eelkontroll">Küsi eelkontrolli</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kyber_hero_eelkontroll">Küsige eelkontrolli</a>
           </div>
 
           <h2>Mida saate</h2>
           <ul class="check">
-            <li>sektori ja suuruse kontroll;</li>
-            <li>märge, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
-            <li>märge, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
+            <li>tegevusala ja suuruse kontroll;</li>
+            <li>esmane vastus, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
+            <li>esmane vastus, kas riigi toetus kübertaseme teekaardile (5000 €) võib sobida;</li>
             <li>kolm järgmist sammu.</li>
           </ul>
 
@@ -109,11 +109,11 @@ const schema = {
             <li>Seaduse sõnastus: üksus, kellel on „50 või rohkem töötajat ja kelle aastabilansimaht või aastakäive ületab 10 miljonit eurot“ ja kelle tegevusala on seaduses nimetatud (§ 3).</li>
             <li>Mõne tegevusala puhul suuruse tingimust ei ole. Kontserni andmed võivad arvesse minna. Eelkontrollis vaatame seda teie andmete järgi.</li>
             <li>
-              Sektori näited: tootmine (elektroonika, elektriseadmed, masinad, sõidukid, ravimid, toit, kemikaalid),
+              Tegevusala näited: tootmine (elektroonika, elektriseadmed, masinad, sõidukid, ravimid, toit, kemikaalid),
               jäätmed, post, energia, vesi, transport, side ja IT-haldusteenus.
             </li>
-            <li>Perearstiabi osutaja on seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4). Vaata <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_perearst">perearstikeskuse lehte</a>.</li>
-            <li>Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kes vastas tunnustele juba enne 01.01.2026, loetakse aega sellest kuupäevast.</li>
+            <li>Perearstiabi osutaja on seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4). Vaadake <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_perearst">perearstikeskuse lehte</a>.</li>
+            <li>Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kelle kohta seadus kehtis juba enne 01.01.2026, loetakse aega sellest kuupäevast.</li>
             <li>Kui juhatuses on mitu liiget, määrab ettevõte vastutava juhatuse liikme. Juhatuse liige läbib korrapäraselt koolitusi.</li>
             <li>Seadus näeb ette ka trahvi: olulisel üksusel kuni 7 000 000 eurot või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, olenevalt sellest, kumb on suurem.</li>
           </ul>
@@ -128,18 +128,18 @@ const schema = {
           </p>
 
           <p>
-            Kui kohustus on selge, vaata <a href="/kubertaseme-teekaart/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_teekaart">kübertaseme teekaarti</a>.
+            Kui kohustus on selge, vaadake <a href="/kubertaseme-teekaart/" data-track-event="cta_click" data-track-label="kyber_eelkontroll_teekaart">kübertaseme teekaarti</a>.
           </p>
 
           <h2>Kellele see sobib</h2>
           <p>
-            <strong>Sobib</strong> ettevõttele, kes ei tea oma seisu ja tahab lühikest, selget märget.
+            <strong>Sobib</strong> ettevõttele, kes ei tea, kas seadus teda puudutab, ja tahab lühikest, selget vastust.
             <strong>Ei sobi</strong> sellele, kes ootab õigusnõu või ametlikku otsust.
           </p>
 
           <h2>Kes eelkontrolli teeb</h2>
           <p>
-            Eelkontrolli teeb meie tiim. See ei ole õigusnõu ega ametlik otsus.
+            Eelkontrolli teeb meie meeskond. See on üldine info, mitte ametlik otsus. Õigusnõu annab jurist.
             Ametliku kübertaseme teekaardi koostab määruses nõutud pädevusega ekspert. See on eraldi samm.
           </p>
 
@@ -147,8 +147,8 @@ const schema = {
 
           <h2>Seotud teenused</h2>
           <p>
-            Kui eelkontroll näitab, et seadus teid puudutab, aitab 02ai valmistada ette
-            <a href="https://02ai.ee/tehisaru-kuberturve/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_02ai_kuberturve">toetuse taotluse ja viia küberturbe meetmed ellu</a>;
+            Kui eelkontroll näitab, et seadus teid puudutab, aitab 02ai
+            <a href="https://02ai.ee/tehisaru-kuberturve/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_02ai_kuberturve">toetuse taotlust ette valmistada ja küberturbe meetmeid ellu viia</a>;
             taotluse otsuse teeb toetuse andja.
           </p>
           <p>
@@ -157,8 +157,8 @@ const schema = {
             kokku leppida, mida tohib kasutada ja mida mitte. See ei ole küberturvalisuse seaduse nõue.
           </p>
           <p>
-            Ettevõtluskeskuse kataloogis on koolitused turbe ja vastavuse valdkonna inimesele:
-            <a href="https://www.ettevotluskeskus.ee/koolitused/kellele-turve-vastavus/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_koolitused">turvalisuse ja vastavuse koolitused</a>.
+            Ettevõtluskeskuse kataloogis on koolitused turbe ja nõuete täitmise valdkonna inimesele:
+            <a href="https://www.ettevotluskeskus.ee/koolitused/kellele-turve-vastavus/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=lause" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_eelkontroll_koolitused">turvalisuse ja nõuete täitmise koolitused</a>.
           </p>
         </div>
       </section>
@@ -167,12 +167,12 @@ const schema = {
         <div class="section-inner lead-grid">
           <div>
             <span class="kicker">Eelkontroll</span>
-            <h2>Küsi eelkontrolli</h2>
+            <h2>Küsige eelkontrolli</h2>
             <p>Täitmine võtab umbes 5 minutit. Vastame ühe tööpäeva jooksul.</p>
             <ul class="check">
               <li>vastus on lühike ja lihtsas keeles</li>
               <li>eelkontroll on tasuta</li>
-              <li>me ei anna ametlikku otsust</li>
+              <li>vastus on esmane, lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet</li>
             </ul>
           </div>
 
@@ -256,7 +256,7 @@ const schema = {
               <button class="btn btn-primary" type="submit">Saada eelkontrolli päring</button>
               <p class="form-note">
                 Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
-                Vaata ka <a href="/privaatsus/">privaatsust</a>.
+                Vaadake ka <a href="/privaatsus/">privaatsust</a>.
               </p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
@@ -369,7 +369,7 @@ const schema = {
             return;
           }
           if (response.status === 429) {
-            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovi mõne minuti pärast uuesti.";
+            statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
           if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
