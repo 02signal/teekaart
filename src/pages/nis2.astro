@@ -32,11 +32,11 @@ const faq: FaqItem[] = [
   },
   {
     q: "Kas NIS2 puudutab minu ettevõtet?",
-    a: "See sõltub tegevusalast ja suurusest. Seaduses nimetatud tegevusala ettevõttel on olulise üksuse lävi vähemalt 50 töötajat ning aastabilansimaht või aastakäive üle 10 miljoni euro. Ülioluliste üksuste lävi on vähemalt 250 töötajat ning bilansimaht üle 43 miljoni euro või käive üle 50 miljoni euro. Mõne tegevusala puhul suuruse tingimust ei ole, näiteks perearstiabi osutaja. Kontserni andmed võivad arvesse minna. Esmase vastuse saamiseks tehke tasuta eelkontroll; lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet."
+    a: "See sõltub tegevusalast ja suurusest. Seaduses nimetatud tegevusala ettevõttel on olulise üksuse lävi vähemalt 50 töötajat ning aastabilansimaht või aastakäive üle 10 miljoni euro. Ülioluliste üksuste lävi on vähemalt 250 töötajat ning bilansimaht üle 43 miljoni euro või käive üle 50 miljoni euro. Mõne tegevusala puhul suuruse tingimust ei ole, näiteks perearstiabi osutaja. Kui teie ettevõte on seotud teiste ettevõtetega (näiteks kontsernis), võidakse nende töötajad ja käive juurde arvestada. Erand kehtib siis, kui teie teenuse infosüsteemid on neist sõltumatud. Esmase vastuse saamiseks tehke tasuta eelkontroll; lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet."
   },
   {
     q: "Mida peab esimesena tegema?",
-    a: "Kõigepealt tuleb selgitada, kas ettevõte seaduse alla kuulub. Kui kuulub, tuleb Riigi Infosüsteemi Ametile esitada teatis kolme kuu jooksul sellest päevast, kui seadus hakkab teie ettevõtte kohta kehtima. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kelle kohta seadus kehtis juba enne 01.01.2026, loetakse aega sellest kuupäevast."
+    a: "Kõigepealt tuleb selgitada, kas ettevõte seaduse alla kuulub. Kui kuulub, tuleb Riigi Infosüsteemi Ametile esitada teatis kolme kuu jooksul sellest päevast, kui seadus hakkab teie ettevõtte kohta kehtima. Nõuded tuleb täita kolme aasta jooksul. Kui ettevõtte tegevusala ja suurus vastasid seaduse tingimustele juba enne 01.01.2026, loetakse aega sellest kuupäevast."
   },
   {
     q: "Kui kiiresti tuleb küberintsidendist teatada?",
@@ -165,7 +165,7 @@ const schema = {
             <li>Oluline üksus: vähemalt 50 töötajat ning aastabilansimaht või aastakäive üle 10 miljoni euro (§ 3 lõige 4 punkt 8 ja lõige 5).</li>
             <li>Ülioluline üksus: vähemalt 250 töötajat ning aastabilansimaht üle 43 miljoni euro või aastakäive üle 50 miljoni euro (§ 3 lõige 3).</li>
             <li>Mõnel tegevusalal suuruse tingimust ei ole. Näiteks perearstiabi osutaja on seaduses nimetatud ilma suuruse tingimuseta (§ 3 lõige 4 punkt 5).</li>
-            <li>Kontserni andmed võivad arvesse minna. Kui olukord on ebaselge, vaadake seadust või küsige Riigi Infosüsteemi Ametilt.</li>
+            <li>Kui teie ettevõte on seotud teiste ettevõtetega (näiteks kontsernis), võidakse nende töötajad ja käive juurde arvestada. Erand kehtib siis, kui teie teenuse infosüsteemid on neist sõltumatud. Kui olukord on ebaselge, vaadake seadust või küsige Riigi Infosüsteemi Ametilt.</li>
           </ul>
           <p>
             Kui te ei tea, kas ettevõte kuulub seaduse alla, alustage <a href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kuulumine">tasuta eelkontrollist</a>.
@@ -174,9 +174,9 @@ const schema = {
 
           <h2>Mida NIS2 nõuab</h2>
           <ul>
-            <li><strong>Teatis.</strong> Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul sellest päevast, kui seadus hakkab teie ettevõtte kohta kehtima. Nõuded tuleb täita kolme aasta jooksul. Ettevõttel, kelle kohta seadus kehtis juba enne 01.01.2026, loetakse aega sellest kuupäevast.</li>
+            <li><strong>Teatis.</strong> Teatis Riigi Infosüsteemi Ametile tuleb esitada kolme kuu jooksul sellest päevast, kui seadus hakkab teie ettevõtte kohta kehtima. Nõuded tuleb täita kolme aasta jooksul. Kui ettevõtte tegevusala ja suurus vastasid seaduse tingimustele juba enne 01.01.2026, loetakse aega sellest kuupäevast.</li>
             <li><strong>Turvameetmed.</strong> Ettevõte teeb riskianalüüsi (§ 7) ja rakendab turvameetmeid. Suurem ettevõte järgib Eesti infoturbe standardit (E-ITS) või ISO/IEC 27001. Alla 50 töötajaga ettevõttele, kelle bilansimaht või käive ei ületa 10 miljonit eurot, kehtivad esmased turvameetmed. Täpsed nõuded on Vabariigi Valitsuse määruses „Võrgu- ja infosüsteemide küberturvalisuse nõuded“; kontrollige selle kehtivat teksti Riigi Teatajast või küsige Riigi Infosüsteemi Ametilt.</li>
-            <li><strong>Intsidendist teatamine.</strong> Küberintsident on rünnak või tõsine rike. Kui intsidendil on oluline mõju või seda võib mõistlikult eeldada: esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist; intsidenditeade 72 tunni jooksul olulise mõjuga intsidendi korral; lõppraport ühe kuu jooksul pärast intsidenditeadet (§ 8).</li>
+            <li><strong>Intsidendist teatamine.</strong> Küberintsident on sündmus, mis kahjustab andmeid või digiteenuse tööd, näiteks rünnak, andmeleke või rike. Kui intsidendil on oluline mõju või seda võib mõistlikult eeldada: esmane teade viivitamata, hiljemalt 24 tundi pärast teada saamist; intsidenditeade 72 tunni jooksul olulise mõjuga intsidendi korral; lõppraport ühe kuu jooksul pärast intsidenditeadet (§ 8).</li>
             <li><strong>Juhatuse vastutus.</strong> Kui juhatuses on mitu liiget, määrab ettevõte vastutava juhatuse liikme. Juhatuse liige läbib korrapäraselt koolitusi.</li>
             <li><strong>Trahv.</strong> Olulisel üksusel kuni 7 000 000 eurot või kuni 1,4% eelmise majandusaasta ülemaailmsest käibest, üliolulisel üksusel kuni 10 000 000 eurot või kuni 2% käibest, olenevalt sellest, kumb on suurem.</li>
           </ul>
