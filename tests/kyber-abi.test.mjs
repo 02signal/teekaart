@@ -18,6 +18,10 @@ for (const [p, leht] of Object.entries(LEHED)) {
     const own = h.slice(h.indexOf('id="abi"'), h.indexOf('ega audit', h.indexOf('id="abi"')));
     assert.equal(own.includes('3 000 €'), priced);
     if (priced) for (const t of ['+ käibemaks kuus', 'kuni 8 eksperditundi kuus', 'vähemalt 12 kuud']) assert.ok(own.includes(t), t);
+    assert.equal(own.includes('siduvat lepingut enne taotluse esitamist'), priced);
+    assert.ok(own.includes('Enesehindamise vastused jäävad teie brauserisse'));
+    const main = own.match(/<a[^>]*btn-primary[^>]*>/)[0];
+    assert.ok(main.includes(leht === 'perearst' ? 'perearst_abi_teenus' : `${leht}_abi_kontroll`));
     assert.doesNotMatch(own, /tagame|garanteeri|trahv/i);
   });
 }

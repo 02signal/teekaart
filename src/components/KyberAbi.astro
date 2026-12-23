@@ -4,11 +4,17 @@
 interface Props {
   leht: string; // lühike lehe tunnus mõõtesildi ja utm_content jaoks
   hinnad?: boolean;
+  teenusEnne?: boolean; // leht, kus seaduse kehtimine on juba öeldud: põhinupp = teenus
 }
-const { leht, hinnad = false } = Astro.props;
+const { leht, hinnad = false, teenusEnne = false } = Astro.props;
 const utm = `?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=${leht}_abi`;
 const kontroll = `https://02ai.ee/nis2/${utm}`;
 const teenus = `https://02ai.ee/tehisaru-kuberturve/${utm}`;
+const lingid = [
+  { kind: "kontroll", href: kontroll, text: "Kontrollige 5 minutiga, kas seadus puudutab teid" },
+  { kind: "teenus", href: teenus, text: "Vaadake, kuidas aitame" }
+];
+if (teenusEnne) lingid.reverse();
 ---
 
 <div class="kyber-abi" id="abi">
@@ -19,11 +25,13 @@ const teenus = `https://02ai.ee/tehisaru-kuberturve/${utm}`;
     <li><strong>Hoiame töö liikumas.</strong> Kord kuus vaatame juhtkonnaga üle, mis on tehtud ja mis on järgmine.</li>
   </ol>
   {hinnad && <p class="hind">Igakuine tugi alates 3 000 € + käibemaks kuus, kuni 8 eksperditundi kuus, leping vähemalt 12 kuud.</p>}
+  {hinnad && <p>Kui plaanite taotleda toetust, ärge alustage toetatava tööga ega sõlmige selle kohta siduvat lepingut enne taotluse esitamist.</p>}
   <div class="valik">
-    <a class="btn btn-primary" href={kontroll} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_kontroll`}>Kontrollige 5 minutiga, kas seadus puudutab teid</a>
-    <a href={teenus} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_teenus`}>Vaadake, kuidas aitame</a>
+    {lingid.map((l, i) => (
+      <a class={i === 0 ? "btn btn-primary" : undefined} href={l.href} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_abi_${l.kind}`}>{l.text}</a>
+    ))}
   </div>
-  <p class="markus">Vastused jäävad teie brauserisse. Teenust osutab 02ai, Ettevõtluskeskus OÜ. Otsused ja vastutus jäävad ettevõtte juhile. See ei ole õigusnõu ega audit.</p>
+  <p class="markus">Enesehindamise vastused jäävad teie brauserisse. Teenust osutab 02ai, Ettevõtluskeskus OÜ. Otsused ja vastutus jäävad ettevõtte juhatusele. See ei ole õigusnõu ega audit.</p>
 </div>
 
 <style>
