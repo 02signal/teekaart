@@ -1,5 +1,6 @@
 ---
 import Analytics from "../components/Analytics.astro";
+import KyberAbi from "../components/KyberAbi.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
 import { websiteId, websiteNode } from "../data/website";
@@ -202,6 +203,8 @@ const schema = {
             Rohkem leiate lehelt
             <a href={aiUrl} rel="noopener" data-track-event="partner_site_click" data-track-label="nis2_02ai_kuberturve">Tehisaru ja küberturve</a>.
           </p>
+
+          <KyberAbi leht="nis2" />
 
           <h2>Korduma kippuvad küsimused</h2>
           {faq.map((item) => (
