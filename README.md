@@ -42,7 +42,7 @@ Sait töötab Cloudflare Pagesis ja Verceli kõrval (mõlemad sama koodiga), kun
 Kolimise kontroll-loend:
 
 1. Loo Pages projekt Git-ühendusega, sea build command, väljundkaust ja Node'i versioon.
-2. Lisa ülaltoodud muutujad (Production ja Preview).
+2. Lisa käitusaja muutujad ainult Production-keskkonda. Preview jääb ilma, et eelvaate vorm ei saadaks midagi päris vastuvõtjale. Ehituse avalikud muutujad võivad olla mõlemas.
 3. Proovi `*.pages.dev` aadressil: leht avaneb, vormi saatmine annab 200, vale e-post 400, `GET /api/subscribe` 405.
 4. Kontrolli, et päring jõudis vastuvõtjani ja Turnstile (kui sees) ei blokeeri päris saatjat.
 5. Alles siis vaheta domeen; hoia Vercel töös kuni uus on kinnitatud.
