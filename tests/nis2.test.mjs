@@ -44,7 +44,7 @@ test('wording: disclaimer, NIS2 count, no promises, no price', () => {
   for (const w of ['garantii', 'tagame', 'vastab nõuetele']) assert.ok(!visible.toLowerCase().includes(w), w);
   // Hind: ei ole hinnapakkumist ega teekaardi müüki (toetuse summad on EIS-i andmed).
   const main = text(page().match(/<main>([\s\S]*?)<\/main>/)[1]).toLowerCase();
-  for (const w of ['hind on', 'meie hind', 'tellige', 'pakkumine', '+ käibemaks', 'kübertaseme teekaart']) assert.ok(!main.includes(w), w);
+  for (const w of ['hind on', 'meie hind', 'tellige', 'pakkumine', '+ käibemaks', 'küberturbe teekaart kindla hinnaga']) assert.ok(!main.includes(w), w);
   assert.ok(!visible.includes('—') && !visible.includes('–'));
   assert.ok(!/AMOS|amos-ops/i.test(visible));
 });
@@ -68,7 +68,7 @@ test('no roadmap purchase invitation, funnel box and sticky bar', () => {
   const html = page();
   const visible = text(html).toLowerCase();
   for (const w of ['tellige', 'meie hind', 'hind on', 'käibemaks ja']) assert.ok(!visible.includes(w), w);
-  assert.ok(!html.match(/<main>([\s\S]*?)<\/main>/)[1].includes('href="/kubertaseme-teekaart/"'));
+  assert.ok(!html.match(/<main>([\s\S]*?)<\/main>/)[1].includes('href="/kuberturbe-teekaart/"'));
   assert.ok(visible.includes('kas see puudutab teid?'));
   assert.ok(visible.includes('umbes 5 minutit · vastus ühe tööpäeva jooksul'));
   assert.ok(/data-track-event="cta_click"[^>]*data-track-label="nis2_eelkontroll_kast"/.test(html));

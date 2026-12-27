@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 // Form pages: phone is optional with one fixed label; a form left open over 24 h
 // shows the server text, keeps the typed data and gets a fresh timestamp.
 const read = (page) => readFileSync(new URL(`../src/pages/${page}.astro`, import.meta.url), 'utf8');
-const FORM_PAGES = ["index", "kubertaseme-teekaart", "kuberturvalisuse-seadus", "kuberturvalisuse-seadus/perearstikeskus"];
-const PHONE_PAGES = ["index", "kubertaseme-teekaart", "kuberturvalisuse-seadus/perearstikeskus"];
+const FORM_PAGES = ["index", "kuberturbe-teekaart", "kuberturvalisuse-seadus", "kuberturvalisuse-seadus/perearstikeskus"];
+const PHONE_PAGES = ["index", "kuberturbe-teekaart", "kuberturvalisuse-seadus/perearstikeskus"];
 
 test('phone field: optional, one fixed label, no nudging text', () => {
   for (const page of PHONE_PAGES) {

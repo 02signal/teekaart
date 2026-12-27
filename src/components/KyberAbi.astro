@@ -9,10 +9,10 @@ interface Props {
 const { leht, hinnad = false, teenusEnne = false } = Astro.props;
 const utm = `?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=${leht}_abi`;
 const kontroll = `https://02ai.ee/nis2/${utm}`;
-const teenus = `https://02ai.ee/tehisaru-kuberturve/${utm}`;
+const teenus = `https://02ai.ee/${utm}#jarelevalve`;
 const lingid = [
   { kind: "kontroll", href: kontroll, text: "Kontrollige 5 minutiga, kas seadus puudutab teid" },
-  { kind: "teenus", href: teenus, text: "Vaadake, kuidas aitame" }
+  { kind: "teenus", href: teenus, text: "Vaadake järelevalvet ja hinda" }
 ];
 if (teenusEnne) lingid.reverse();
 ---
@@ -24,7 +24,7 @@ if (teenusEnne) lingid.reverse();
     <li><strong>Teeme tööde järjekorra.</strong> Saate nimekirja: mida teha, kes vastutab ja mis ajaks.</li>
     <li><strong>Vaatame tehtu üle.</strong> Kord kuus näitame juhtkonnale, mis on tehtud ja mis on järgmine.</li>
   </ol>
-  {hinnad && <p class="hind">Igakuine tugi alates 3 000 € + käibemaks kuus, kuni 8 eksperditundi kuus, leping vähemalt 12 kuud.</p>}
+  {hinnad && <p class="hind">Järelevalve alates 3 000 € + käibemaks kuus. Kuni 8 tundi kuus teiega koos. Lepingu miinimumaeg on 12 kuud.</p>}
   {hinnad && <p>Kui plaanite taotleda toetust, ärge alustage toetatava tööga ega sõlmige selle kohta siduvat lepingut enne taotluse esitamist.</p>}
   <div class="valik">
     {lingid.map((l, i) => (
