@@ -19,14 +19,19 @@ test('six numbered steps in one ordered list', () => {
 
 test('start rule and expert sentence are present', () => {
   const v = visible();
-  assert.ok(v.includes('Ärge alustage tööd ega sõlmige siduvat lepingut enne, kui taotlus on esitatud'));
+  for (const x of ['Ärge sõlmige siduvat lepingut ei meiega ega kellegi teisega.', 'Ärge alustage teekaardi koostamist.', 'Ärge makske ettemaksu enne taotluse esitamist.', 'kolmas on meie soovitus', 'kinnitus, et koostaja ei ole taotleja volitatud esindaja (§ 12 lõige 4)', 'seaduslik esindaja (§ 12 lõige 1)', 'EIS-i lehe järgi', 'Ei sobi:']) assert.ok(v.includes(x), x);
+  assert.ok(!v.includes('hinnapakkum'));
+  assert.ok(v.includes('Küsige tasuta toetuse kontrolli'));
+  assert.ok(v.includes('Päring ei kohusta teid midagi tellima.'));
+  assert.ok(html().includes('href="/kuberturbe-teekaart/#vorm"'));
+  assert.ok(html().includes('#jarelevalve'));
   assert.ok(v.includes('Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne.'));
-  assert.ok(v.includes('Enne taotlust on teie tellimus meile kirjalik soov, mitte leping.'));
+  assert.ok(v.includes('Enne taotlust on teie tellimus kirjalik soov, mitte leping.'));
 });
 
-test('no later-grant sums, draft markers, file names or old name', () => {
+test('no combined sum, draft markers, file names or old name', () => {
   const h = html();
-  for (const bad of ['100 000', '120 000', '[ALLIKAS', '[KONTROLLIDA', '.md', 'kübertaseme', '—']) assert.ok(!h.includes(bad), bad);
+  for (const bad of ['120 000', '[ALLIKAS', '[KONTROLLIDA', '.md', 'kübertaseme', '—']) assert.ok(!h.includes(bad), bad);
   assert.doesNotMatch(visible(), /tagame|garanteeri|trahv/i);
 });
 
