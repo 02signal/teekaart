@@ -1,0 +1,199 @@
+---
+import Analytics from "../components/Analytics.astro";
+import Footer from "../components/Footer.astro";
+import { organizationId, organizationNode } from "../data/organization";
+import { websiteId, websiteNode } from "../data/website";
+import "../styles/global.css";
+
+const pageUrl = "https://teekaart.ee/kuberturbe-toetus/";
+const eisUrl = "https://eis.ee/teenused/kuberturbe-tostmine-nis2/";
+const title = "Kes saab küberturbe toetust ja mis järjekorras asju teha?";
+const utm = "?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=toetus_abi";
+const jarelevalveUrl = `https://02ai.ee/${utm}#jarelevalve`;
+const kontaktHref = "/kuberturbe-teekaart/#vorm";
+const kontaktTekst = "Küsige tasuta 30-minutilist kõnet";
+
+const faq = [
+  {
+    q: "Kas toetus katab kogu hinna?",
+    a: "Toetus on 5 000 € ja meie hind on 5 000 € + käibemaks. Käibemaks lisandub hinnale. EIS ei anna toetust tagastatava käibemaksu tasumiseks. Kui te olete käibemaksukohustuslane, tasute käibemaksu ise."
+  },
+  {
+    q: "Kas saan toetust, kui seaduse kohustus oli mul juba enne 2026?",
+    a: "Ei. Toetus ei sobi ettevõttele, kes oli kohustatud juba varem, sest siis toetus ei laiene."
+  },
+  {
+    q: "Kes leiab eksperdi?",
+    a: "Meie. Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne."
+  },
+  {
+    q: "Mitu korda saab teekaardiks toetust?",
+    a: "Teekaardi koostamiseks saab toetust ühe korra."
+  },
+  {
+    q: "Mis saab, kui toetust ei tule?",
+    a: "Enne taotlust on teie tellimus kirjalik soov, mitte leping. Töö algab pärast toetuse otsust. Kui toetust ei tule, ei ole teil kohustust tööd tellida."
+  }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode,
+    websiteNode,
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      inLanguage: "et",
+      isPartOf: { "@id": websiteId },
+      publisher: { "@id": organizationId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Avaleht", item: "https://teekaart.ee/" },
+        { "@type": "ListItem", position: 2, name: "Küberturbe teekaart", item: "https://teekaart.ee/kuberturbe-teekaart/" },
+        { "@type": "ListItem", position: 3, name: "Küberturbe toetuse järjekord", item: pageUrl }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a }
+      }))
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Küberturbe toetus 5 000 €: kes saab, mis järjekorras | Teekaart.ee</title>
+    <meta
+      name="description"
+      content="Küberturbe teekaardi toetus: kes saab, kuus sammu õiges järjekorras ja mida ei tohi enne taotlust teha. Tasuta 30-minutiline kõne."
+    />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:title" content="Küberturbe toetus 5 000 €: kes saab, mis järjekorras" />
+    <meta property="og:description" content="Kuus sammu õiges järjekorras: alates seaduse kehtimise kontrollist kuni töö alguseni pärast toetuse otsust." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
+  </head>
+  <body data-leht-kood="kyber_toetus">
+    <header class="topbar">
+      <nav class="nav" aria-label="Põhinavigeerimine">
+        <a class="brand" href="/">Teekaart.ee</a>
+        <div class="navlinks">
+          <a href="/">Avaleht</a>
+          <a href="/faq/">Korduvad küsimused</a>
+          <a href={kontaktHref}>Küsige pakkumist</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="white small-page">
+        <div class="section-inner article">
+          <span class="kicker">Küberturbe teekaardi toetus</span>
+          <h1>Kes saab küberturbe toetust ja mis järjekorras asju teha?</h1>
+
+          <h2>Vastus lühidalt</h2>
+          <p>
+            Teekaardi koostamise toetus on 5 000 eurot projekti kohta, toetuse määr on 100%. Teekaardi koostamiseks saab toetust ühe korra.
+            Toetuse sihtrühma kuuluvad ettevõtted, kes on alates 01.01.2026 esitanud Riigi Infosüsteemi Ametile teatise ja kellel ei olnud enne seda kuupäeva sama seaduse järgimise kohustust.
+          </p>
+          <p>Taotlus esitatakse enne tegevuste alustamist. Seetõttu on oluline järjekord.</p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href={kontaktHref} data-track-event="cta_click" data-track-label="kyber_toetus_hero">{kontaktTekst}</a>
+          </div>
+
+          <h2>Kuus sammu õiges järjekorras</h2>
+          <ol>
+            <li>
+              <strong>Kontrollige, kas seadus kehtib.</strong> Alustage
+              <a href="/kuberturvalisuse-seadus/" data-track-event="cta_click" data-track-label="kyber_toetus_eelkontroll">tasuta eelkontrollist</a>.
+            </li>
+            <li>
+              <strong>Esitage teatis Riigi Infosüsteemi Ametile, kui see on tegemata.</strong> Toetuse taotleja peab olema registreeritud Riigi Infosüsteemi Ametis.
+            </li>
+            <li>
+              <strong>Kontrollige toetuse tingimused.</strong> Toetuse andmisel arvestatakse viimase kolme aasta jooksul antud vähese tähtsusega abi jääki. Toetust saab taotleda ainult siis, kui vaba jääk on olemas. Jääki arvestatakse kontsernipõhiselt.
+            </li>
+            <li>
+              <strong>Saage teada, kes on ekspert.</strong> Ekspert on teada enne, kui taotlete toetust. Tema pädevust tõendavad dokumendid lisatakse taotlusele.
+            </li>
+            <li>
+              <strong>Esitage taotlus EIS-ile.</strong> Taotluse esitate teie ja meie aitame selle vormistada. Otsuse teeb EIS.
+            </li>
+            <li>
+              <strong>Pärast taotluse esitamist ja toetuse otsust algab töö.</strong> Töö algab pärast toetuse otsust. Kui toetust ei tule, ei ole teil kohustust tööd tellida. Toetuse korral on töö tegemiseks aega kuni kuus kuud. Kõik projektid peavad olema lõppenud hiljemalt 31.12.2027.
+            </li>
+          </ol>
+
+          <h2>Mida ei tohi enne taotlust teha</h2>
+          <ul>
+            <li>Ärge alustage tööd ega sõlmige siduvat lepingut enne, kui taotlus on esitatud (toetuse määrus § 9 lõige 2).</li>
+            <li>Ärge makske ettemaksu. Toetust ei saa kasutada ettemaksuks.</li>
+          </ul>
+          <p>Enne taotlust on teie tellimus meile kirjalik soov, mitte leping.</p>
+
+          <h2>Kellele see sobib ja kellele ei</h2>
+          <p>
+            <strong>Sobib</strong> ettevõttele, kes sai kohustuse 2026. aastal ja tahab toetusega esimese sammu teha.
+          </p>
+          <p>
+            <strong>Ei sobi</strong> ettevõttele, kes oli kohustatud juba varem, sest siis toetus ei laiene.
+            Ei sobi ka sellele, kes tahab testida, kas süsteemi saab sisse murda (läbistustest).
+          </p>
+
+          <h2>Mis on meie osa</h2>
+          <p>Hind 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud.</p>
+          <p>
+            Teekaardi koostab ja allkirjastab määruses nõutud pädevusega ekspert. Lepingu sõlmite Ettevõtluskeskus OÜ-ga.
+            Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne. Ajakava lepime teiega kokku.
+          </p>
+          <p>
+            Tasuta 30-minutilises kõnes käime läbi sammud 1 kuni 4 teie ettevõtte andmete põhjal. Kõne ei kohusta teid midagi tellima.
+          </p>
+          <div class="inline-actions">
+            <a class="btn btn-primary" href={kontaktHref} data-track-event="cta_click" data-track-label="kyber_toetus_lopp">{kontaktTekst}</a>
+          </div>
+          <p>
+            Teekaardi teenus ja hind: <a href="/kuberturbe-teekaart/" data-track-event="cta_click" data-track-label="kyber_toetus_teenus">küberturbe teekaart</a>.
+            Kui soovite pärast teekaarti tööd korras hoida, vaadake
+            <a href={jarelevalveUrl} rel="noopener" data-track-event="partner_site_click" data-track-label="toetus_abi_teenus">järelevalvet ja hinda</a>.
+          </p>
+
+          <h2>Korduma kippuvad küsimused</h2>
+          {faq.map((item) => (
+            <details>
+              <summary><strong>{item.q}</strong></summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+
+          <h2>Allikad</h2>
+          <ul>
+            <li><a href="https://www.riigiteataja.ee/akt/102122026004" rel="noopener" data-track-event="cta_click" data-track-label="kyber_toetus_maarus">Toetuse määrus (RT I, 02.12.2026, 4)</a></li>
+            <li><a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kyber_toetus_eis">EIS: küberturbe taseme tõstmise toetus</a></li>
+            <li><a href="https://www.riigiteataja.ee/akt/106102026002" rel="noopener" data-track-event="cta_click" data-track-label="kyber_toetus_seadus">Küberturvalisuse seadus, Riigi Teataja</a></li>
+          </ul>
+          <p>Seisuga 27.12.2026. See on üldine info, mitte õigusnõu. Toetuse otsuse teeb EIS.</p>
+        </div>
+      </section>
+    </main>
+
+    <Footer label="küberturbe toetus" />
+  </body>
+</html>

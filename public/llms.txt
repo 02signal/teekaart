@@ -48,6 +48,7 @@ Lehed:
 - [NIS2 Eestis](https://teekaart.ee/nis2/): NIS2 direktiiv ja küberturvalisuse seadus; kes peab nõudeid täitma.
 - [Mis on KüTS?](https://teekaart.ee/kuts/): KüTS = küberturvalisuse seadus; lühike selgitus, kellele see kehtib ja kuidas eelkontrolli teha.
 - [Küberturbe teekaart](https://teekaart.ee/kuberturbe-teekaart/): hind 5 000 € + käibemaks.
+- [Küberturbe toetuse järjekord](https://teekaart.ee/kuberturbe-toetus/): kes saab toetust ja kuus sammu õiges järjekorras; toetus võib katta 5 000 €, kui tingimused on täidetud.
 - [Küberturvalisuse seadus perearstikeskusele](https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/): esmased turvameetmed.
 - [Omaniku suunavalik](https://teekaart.ee/): neli küsimust ja soovitus.
 - [Omaniku teekaardi näidis](https://teekaart.ee/omaniku-teekaart/): näide ühe lehe teekaardist (alates 390 € + käibemaks).
