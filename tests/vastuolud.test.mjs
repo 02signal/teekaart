@@ -62,3 +62,14 @@ test('fine amount appears only on the KüTS page', () => {
     assert.equal(has, f === path.join(DIST, 'kuts', 'index.html'), f);
   }
 });
+
+test('no "toetus ei laiene" wording on any page', () => {
+  for (const f of files) assert.ok(!/sest siis toetus ei laiene/.test(read(f)), f);
+});
+
+test('KüTS page cross-links to grant page and board-member page, not the old AI page', () => {
+  const h = read(path.join(DIST, 'kuberturvalisuse-seadus', 'index.html'));
+  assert.ok(!h.includes('02ai.ee/tehisaru-kuberturve/'));
+  assert.ok(h.includes('href="/kuberturbe-toetus/"'));
+  assert.ok(h.includes('02ai.ee/juhatuse-liikme-vastutus/'));
+});
