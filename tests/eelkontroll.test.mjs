@@ -25,7 +25,7 @@ test('thank-you block, tracking and unchanged mailto fallback', () => {
   assert.ok(html.includes('Aitäh, päring on käes.') && html.includes('Vastame ühe tööpäeva jooksul.'));
   assert.ok(html.includes('href="/nis2/"') && html.includes('Mis on NIS2 Eestis'));
   assert.ok(html.includes('KüTS lihtsas keeles'));
-  assert.match(html, /02ai\.ee\/tehisaru-kuberturve\/\?utm_source=teekaart\.ee&(amp;)?utm_medium=ristviide&(amp;)?utm_campaign=kuberturve&(amp;)?utm_content=tanu/);
+  assert.match(html, /02ai\.ee\/juhatuse-liikme-vastutus\/\?utm_source=teekaart\.ee&(amp;)?utm_medium=ristviide&(amp;)?utm_campaign=kuberturve&(amp;)?utm_content=tanu/);
   assert.ok(/data-track-event="partner_site_click"[^>]*data-track-label="kyber_tanu_02ai_kuberturve"/.test(html));
   assert.ok(html.includes('track("lead_form_thanks_view")'));
   assert.ok(html.includes('thanksEl.focus') && html.includes('scrollIntoView'));
