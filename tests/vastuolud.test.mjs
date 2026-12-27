@@ -34,6 +34,7 @@ test('old name "kübertaseme" is gone from visible text and from everything but 
     const h = read(f);
     assert.ok(!/kübertaseme/i.test(h), f);
     assert.ok(!/kubertaseme/i.test(h), f);
+    assert.ok(!/k%C3%BCbertaseme/i.test(h), f);
   }
   assert.ok(!/kübertaseme/i.test(visibleOf(read(OLD))));
 });
@@ -48,8 +49,8 @@ test('timeline and expert wording on service page and home', () => {
     assert.ok(v.includes('Ajakava lepime teiega kokku; toetuse korral on aega kuni kuus kuud. Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne.'), p);
   }
   const v = visibleOf(read(path.join(DIST, 'kuberturbe-teekaart', 'index.html')));
-  assert.ok(v.includes('Tehniline kontroll') && v.includes('Käik kohapeal'));
-  assert.ok(v.includes('Teeme seda ainult teie kirjaliku loaga.'));
+  assert.ok(v.includes('käime teie juures kohal') && v.includes('Kontrollime teie arvutivõrku, tulemüüri ja Wi-Fi-t'));
+  assert.ok(v.includes('Tehnilise kontrolli teeme ainult teie kirjaliku loaga.'));
   assert.ok(v.includes('Enne taotlust on teie tellimus kirjalik soov, mitte leping.'));
   assert.ok(!v.includes('6 kuni 8 tundi'));
 });
