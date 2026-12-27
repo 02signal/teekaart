@@ -45,10 +45,13 @@ test('"eksperditund" is gone', () => {
 test('timeline and expert wording on service page and home', () => {
   for (const p of ['kuberturbe-teekaart', '']) {
     const v = visibleOf(read(path.join(DIST, p, 'index.html')));
-    assert.ok(v.includes('Ajakava lepime teiega kokku. Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne.'), p);
+    assert.ok(v.includes('Ajakava lepime teiega kokku; toetuse korral on aega kuni kuus kuud. Ekspert on teada enne, kui taotlete toetust. Kui eksperti ei leia, te meile midagi ei võlgne.'), p);
   }
   const v = visibleOf(read(path.join(DIST, 'kuberturbe-teekaart', 'index.html')));
   assert.ok(v.includes('Tehniline kontroll') && v.includes('Käik kohapeal'));
+  assert.ok(v.includes('Teeme seda ainult teie kirjaliku loaga.'));
+  assert.ok(v.includes('Enne taotlust on teie tellimus kirjalik soov, mitte leping.'));
+  assert.ok(!v.includes('6 kuni 8 tundi'));
 });
 
 test('fine amount appears only on the KüTS page', () => {
