@@ -51,7 +51,7 @@ test('timeline and expert wording on service page and home', () => {
   const v = visibleOf(read(path.join(DIST, 'kuberturbe-teekaart', 'index.html')));
   assert.ok(v.includes('käime teie juures kohal') && v.includes('Kontrollime teie arvutivõrku, tulemüüri ja Wi-Fi-t'));
   assert.ok(v.includes('Tehnilise kontrolli teeme ainult teie kirjaliku loaga.'));
-  assert.ok(v.includes('Enne taotlust on teie tellimus kirjalik soov, mitte leping.'));
+  assert.ok(v.includes('Enne taotlust saate meilt hinnapakkumise. Lepingu sõlmime pärast seda, kui olete taotluse esitanud.'));
   assert.ok(!v.includes('6 kuni 8 tundi'));
 });
 
