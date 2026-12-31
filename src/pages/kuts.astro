@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
 import KyberEelkontroll from "../components/KyberEelkontroll.astro";
@@ -123,14 +124,7 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={pageUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <PageMeta url={pageUrl} title={title} description={description} schema={schema} />
     <Analytics />
   </head>
   <body class="has-sticky-cta" data-leht-kood="kyber_kuts">

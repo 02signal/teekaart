@@ -1,0 +1,72 @@
+---
+import { websiteNode } from "../data/website";
+
+type Entity = Record<string, unknown>;
+interface Props {
+  url: string;
+  title: string;
+  description: string;
+  schema?: Entity & { "@graph"?: Entity[] };
+}
+
+const { url, title, description, schema } = Astro.props;
+const { pathname, origin } = new URL(url);
+const captions: Record<string, string> = {
+  "/": "Millist tööd tasub lihtsustada? Neli küsimust aitavad valida esimese sammu.",
+  "/digiteekaart-voi-digitaliseerimine/": "Kas vajate plaani või üht muudatust? Võrrelge digiteekaarti, digitaliseerimist ja automatiseerimist.",
+  "/faq/": "Mida küsida enne töö tellimist? Lühivastused ettevõtte omanikule.",
+  "/kuberturbe-teekaart/": "Mida annab küberturbe teekaart? Vaadake, mis on hinnas ja kes teeb töö.",
+  "/kuberturbe-toetus/": "Kas saate küberturbe toetust? Vaadake, mis järjekorras kuus sammu teha.",
+  "/kuberturvalisuse-seadus/": "Kas seadus puudutab teie ettevõtet? Küsige tasuta küberturvalisuse seaduse eelkontrolli.",
+  "/kuberturvalisuse-seadus/perearstikeskus/": "Küberturve perearstikeskuses. Millest alustada ja mida teeb IT-partner?",
+  "/kuts/": "Mida tähendab KüTS juhile? Millal võib ettevõttel olla vaja esitada teatis?",
+  "/nis2/": "Kellele kehtib NIS2 Eestis? Kontrollige ise või küsige tasuta eelkontrolli.",
+  "/omaniku-teekaart/": "Kuidas mahub tööplaan ühele lehele? Vaadake omaniku teekaardi näidist koos hinnaga.",
+  "/privaatsus/": "Mis saab teie päringu andmetest? Kuidas vastame ja mida veebilehel mõõdame."
+};
+const caption = captions[pathname];
+if (!caption) throw new Error("Jagamispildi tekst puudub: " + pathname);
+const slug = pathname.split("/").filter(Boolean).join("-") || "home";
+const src = origin + "/og/" + slug + ".png";
+const image = {
+  "@type": "ImageObject", url: src, contentUrl: src, encodingFormat: "image/png",
+  width: 1200, height: 630, inLanguage: "et", caption
+};
+
+// Säilita olemasolev lehekirje, sh teenused, pakkumised ja korduvad küsimused.
+const page = {
+  "@type": "WebPage", "@id": url + "#webpage", url, name: title,
+  description, inLanguage: "et", primaryImageOfPage: image
+};
+const graph = schema?.["@graph"];
+const data = graph
+  ? {
+      ...schema,
+      "@graph": graph.some(node => node["@type"] === "WebPage")
+        ? graph.map(node => node["@type"] === "WebPage" ? { ...page, ...node } : node)
+        : [...graph, page]
+    }
+  : { "@context": "https://schema.org", ...page, ...schema };
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<meta name="robots" content="max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="et_EE" />
+<meta property="og:site_name" content={websiteNode.name} />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={src} />
+<meta property="og:image:secure_url" content={src} />
+<meta property="og:image:type" content={image.encodingFormat} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image:alt" content={caption} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={src} />
+<meta name="twitter:image:alt" content={caption} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />

@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -9,9 +10,11 @@ import "../styles/global.css";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privaatsus | Teekaart.ee</title>
-    <meta name="description" content="Kuidas Teekaart.ee kasutab päringu, mõõtmise ja kontaktivormi andmeid." />
-    <link rel="canonical" href="https://teekaart.ee/privaatsus/" />
+    <PageMeta
+      url="https://teekaart.ee/privaatsus/"
+      title="Privaatsus | Teekaart.ee"
+      description="Kuidas Teekaart.ee kasutab päringu, mõõtmise ja kontaktivormi andmeid."
+    />
     <Analytics />
   </head>
   <body>

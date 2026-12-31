@@ -54,6 +54,7 @@ Lehed:
 - [Omaniku teekaardi näidis](https://teekaart.ee/omaniku-teekaart/): näide ühe lehe teekaardist (alates 390 € + käibemaks).
 - [Digiteekaart või digitaliseerimine?](https://teekaart.ee/digiteekaart-voi-digitaliseerimine/): millal kumbki sobib.
 - [Korduvad küsimused](https://teekaart.ee/faq/): lühivastused.
+- [Privaatsus](https://teekaart.ee/privaatsus/): kuidas kasutame päringu ja mõõtmise andmeid.
 
 Omanik ja kontakt:
 - Omanik: Ettevõtluskeskus OÜ (registrikood 14127891)
