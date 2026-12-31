@@ -27,7 +27,11 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
   const unconfirmed = new Set();
   const fields = ["company", "email", "name", "phone", "mainPain", "size", "problem", "goal",
     "regcode", "employees", "activity", "role", "notified", "lists"];
-  const answers = data => JSON.stringify(fields.map(key => String(data.get(key) || "").trim().replace(/\s+/g, " ")));
+  const answers = data => JSON.stringify(fields.map(key => {
+    const value = String(data.get(key) || "").trim().replace(/\s+/g, " ");
+    // Match the receiver's email comparison without changing the submitted fields.
+    return key === "email" ? value.toLowerCase() : value;
+  }));
   const uncertain = "Saatmist ei saanud kinnitada. Teie vastused on alles. Sama päringu saatmine on peatatud, et vältida topeltkirja. Kui te ühe tööpäeva jooksul vastust ei saa, kirjutage info@02signal.ai.";
   function sync() {
     if (sending) return;
