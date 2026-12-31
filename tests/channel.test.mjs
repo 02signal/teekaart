@@ -91,14 +91,14 @@ test('the NIS2 ad belongs to the first document only. Internal links remain unta
   assert.equal(events.at(-1).data.last_cta_label, 'nis2_kuts');
   const second = visit(href, origin + ad);
   const next = second.click('kuts_eelkontroll');
-  assert.equal(next, origin + '/kuberturvalisuse-seadus/#vorm');
+  assert.equal(next, origin + '/kuts/#vorm');
   assert.equal(events.at(-1).data.utm_campaign, '');
   assert.equal(events.at(-1).data.last_cta_label, 'kuts_eelkontroll');
-  const form = visit(next, second.window.location.href);
-  assert.doesNotMatch(await form.submit(), /Kampaania:/);
+  assert.doesNotMatch(await second.submit(), /Kampaania:/);
   const { data } = events.find(e => e.name === 'lead_form_submit');
-  assert.equal(data.landing_path, '/kuberturvalisuse-seadus/');
-  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'click_id_type', 'last_cta_label']) {
+  assert.equal(data.landing_path, '/kuts/');
+  assert.equal(data.last_cta_label, 'kuts_eelkontroll');
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'click_id_type']) {
     assert.equal(data[key], '', key);
   }
   assert.doesNotMatch(JSON.stringify(events), /RAW_|FORM_FIXTURE/);
@@ -107,6 +107,10 @@ test('the NIS2 ad belongs to the first document only. Internal links remain unta
 
 test('ads landing on a form retain the four current tags and in-page CTA without storage', async () => {
   for (const [path, label] of [
+    ['/kuts/', 'kuts_eelkontroll'],
+    ['/kuts/', 'kuts_sticky'],
+    ['/nis2/', 'nis2_eelkontroll_hero'],
+    ['/nis2/', 'nis2_sticky'],
     ['/kuberturvalisuse-seadus/', 'kyber_hero_eelkontroll'],
     ['/kuberturvalisuse-seadus/perearstikeskus/', 'kyber_perearst_hero'],
     ['/kuberturbe-teekaart/', 'kyber_teekaart_hero']
@@ -116,7 +120,11 @@ test('ads landing on a form retain the four current tags and in-page CTA without
     page.click(label);
     page.window.teekaartGetLastCta().cta_label = 'changed';
     page.window.teekaartGetAttribution().utm_campaign = 'changed';
-    assert.match(await page.submit(), /Kampaania: test_nis2/);
+    const summary = await page.submit();
+    assert.match(summary, /Kampaania: test_nis2/);
+    if (path === '/nis2/' || path === '/kuts/') {
+      assert.ok(summary.endsWith(`Leht: ${path.slice(1, -1)} · Kampaania: test_nis2`));
+    }
     const { data } = events.find(e => e.name === 'lead_form_submit');
     assert.equal(data.landing_path, path);
     assert.deepEqual([data.utm_source, data.utm_medium, data.utm_campaign, data.utm_content],
@@ -136,8 +144,8 @@ test('a different campaign or a direct arrival must not credit the previous ad',
     const next = visit('/kuts/' + suffix);
     assert.equal(next.window.teekaartGetLastCta().cta_label, undefined);
     assert.equal(next.window.teekaartGetAttribution().utm_content, undefined);
-    const form = visit(next.click('kuts_eelkontroll'), next.window.location.href);
-    assert.doesNotMatch(await form.submit(), /Kampaania:/);
+    next.click('kuts_eelkontroll');
+    assert.doesNotMatch(await next.submit(), /Kampaania:/);
   }
 });
 

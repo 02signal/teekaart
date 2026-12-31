@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
+import KyberEelkontroll from "../components/KyberEelkontroll.astro";
 import KyberEsimeneSamm from "../components/KyberEsimeneSamm.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
@@ -106,13 +107,13 @@ const schema = {
     <Analytics />
   </head>
   <body class="has-sticky-cta" data-leht-kood="kyber_nis2">
-    <header class="topbar">
+    <header class="topbar eelkontroll-nav">
       <nav class="nav" aria-label="Põhinavigeerimine">
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
           <a href="/faq/">Korduvad küsimused</a>
-          <a href="/kuberturvalisuse-seadus/">Eelkontroll</a>
+          <a href="#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_nav">Eelkontroll</a>
         </div>
       </nav>
     </header>
@@ -136,7 +137,7 @@ const schema = {
             <p>Kui täidetud on ainult üks tingimus, võib seadus siiski kehtida. Küsisime suuruse piiri tõlgendust Riigi Infosüsteemi Ametilt.</p>
             <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
             <div class="inline-actions">
-              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kast">Tehke tasuta eelkontroll</a>
+              <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kast">Tehke tasuta eelkontroll</a>
             </div>
           </div>
 
@@ -167,7 +168,7 @@ const schema = {
             <li>Kui teie ettevõte on seotud teiste ettevõtetega (näiteks kontsernis), võidakse nende töötajad ja käive juurde arvestada. Erand kehtib siis, kui teie teenuse infosüsteemid on neist sõltumatud. Kui olukord on ebaselge, vaadake seadust või küsige Riigi Infosüsteemi Ametilt.</li>
           </ul>
           <p>
-            Kui te ei tea, kas ettevõte kuulub seaduse alla, alustage <a href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kuulumine">tasuta eelkontrollist</a>.
+            Kui te ei tea, kas ettevõte kuulub seaduse alla, alustage <a href="#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_kuulumine">tasuta eelkontrollist</a>.
             Näide tervishoiust: <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="nis2_perearst">perearstikeskuse küberturvalisuse leht</a>.
           </p>
 
@@ -218,7 +219,7 @@ const schema = {
             Kui te ei ole kindel, kas seadus teid puudutab, alustage tasuta eelkontrollist. Vastus tuleb ühe tööpäeva jooksul.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
           </div>
 
           <p>Kontrollitud: 19.12.2026. See on üldine info, mitte õigusnõu. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet.</p>
@@ -232,8 +233,10 @@ const schema = {
       </section>
     </main>
 
+    <KyberEelkontroll page="nis2" />
+
     <div class="sticky-cta">
-      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_sticky">Tehke tasuta eelkontroll</a>
+      <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="nis2_sticky">Tehke tasuta eelkontroll</a>
     </div>
 
     <Footer label="NIS2 Eestis" />

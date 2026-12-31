@@ -15,7 +15,7 @@ for (const [slug, label] of [['nis2', 'nis2_eelkontroll_hero'], ['kuts', 'kuts_e
       return found[0].match(/href="([^"]+)"/)[1];
     };
     assert.equal(links.filter(a => a.includes('btn-primary')).length, 1);
-    assert.equal(link('cta_click', label), '/kuberturvalisuse-seadus/#vorm');
+    assert.equal(link('cta_click', label), '#vorm');
     assert.match(hero, /vastus ühe tööpäeva jooksul/);
     assert.match(hero, /kolme järgmist sammu/);
     assert.match(hero, /Vastused jäävad teie brauserisse/);
@@ -52,3 +52,29 @@ test('home route signs keep the original click labels and pass only the four fix
   }
   assert.match(hero, /href="#kontakt"[^>]*data-track-label="hero_sign_unknown"/);
 });
+
+for (const slug of ['kuts', 'nis2']) {
+  test(slug + ': each route to the free check ends at one labelled, local form', () => {
+    const html = page(slug);
+    assert.equal((html.match(/<form\b/g) || []).length, 1);
+    assert.equal((html.match(/id="vorm"/g) || []).length, 1);
+    assert.match(html, /id="vorm"[^>]+aria-labelledby="vorm-pealkiri"/);
+    assert.match(html, /id="vorm-pealkiri">Küsige tasuta eelkontrolli/);
+    const links = [...html.matchAll(/<a\b[^>]+href="[^"]*#vorm"[^>]*>/g)].map(([a]) => a);
+    assert.equal(links.length, 6);
+    for (const a of links) {
+      assert.ok(a.includes('href="#vorm"'), a);
+      assert.ok(a.includes('data-track-event="cta_click"'), a);
+      assert.ok(a.includes('data-track-label="' + slug + '_'), a);
+    }
+    const form = html.split('id="vorm"')[1].split('</section>')[0];
+    assert.match(form, /kolme järgmist sammu/);
+    assert.match(form, /Vastame ühe tööpäeva jooksul/);
+    assert.match(form, /<form id="lead-form" method="post"[^>]*data-form-name="teekaart_kyber_eelkontroll"/);
+    assert.match(form, /name="consent" required/);
+    assert.match(form, /type="submit" disabled/);
+    assert.match(form, /id="form-email-option"[^>]*>[^<]*<a href="mailto:/);
+    assert.ok(!form.includes('data-track-label="tanu_' + slug + '"'));
+    assert.ok(form.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length <= 160);
+  });
+}

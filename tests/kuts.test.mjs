@@ -74,7 +74,7 @@ test('conversion funnel: check box, hero CTA, sticky bar, nis2 link', () => {
   assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_eelkontroll_kast"/.test(html));
   assert.ok(/data-track-event="cta_click"[^>]*data-track-label="kuts_sticky"/.test(html));
   assert.ok(html.includes('class="sticky-cta"') && html.includes('has-sticky-cta'));
-  assert.ok(html.includes('href="/kuberturvalisuse-seadus/#vorm"'));
+  assert.ok(html.includes('href="#vorm"'));
   assert.ok(!/class="btn btn-secondary"/.test(html), 'perearst is a text link, not a second hero button');
   assert.ok(html.includes('data-track-label="kuts_perearst_hero"'));
   assert.ok(html.includes('href="/nis2/"'));

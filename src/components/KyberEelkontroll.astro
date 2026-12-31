@@ -1,0 +1,246 @@
+---
+import Turnstile from "./Turnstile.astro";
+
+interface Props {
+  page: "kuberturvalisuse-seadus" | "kuts" | "nis2";
+}
+const { page } = Astro.props;
+const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturvalisuse%20seaduse%20eelkontroll";
+---
+
+<section id="vorm" class="lead-section" aria-labelledby="vorm-pealkiri" tabindex="-1">
+  <div class="section-inner lead-grid">
+    <div>
+      <h2 id="vorm-pealkiri">Küsige tasuta eelkontrolli</h2>
+      <p>Täitmine võtab umbes 5 minutit. Vastame ühe tööpäeva jooksul.</p>
+      <p>Selgitame, kas teie ettevõttel võib olla vaja esitada teatis Riigi Infosüsteemi Ametile. Soovitame kolme järgmist sammu.</p>
+      <p>See on esmane hinnang, mitte ametlik otsus.</p>
+    </div>
+
+    <div class="lead-card">
+      <div id="lead-thanks" class="thanks-block" tabindex="-1" hidden>
+        <h2>Aitäh, päring on käes.</h2>
+        <p>Vastame ühe tööpäeva jooksul.</p>
+        <p>Vahepeal võite lugeda:</p>
+        <ul>
+          {page !== "nis2" && (<li><a href="/nis2/" data-track-event="cta_click" data-track-label="tanu_nis2">Mis on NIS2 Eestis</a></li>)}
+          {page !== "kuts" && (<li><a href="/kuts/" data-track-event="cta_click" data-track-label="tanu_kuts">KüTS lihtsas keeles</a></li>)}
+          <li><a href="https://02ai.ee/juhatuse-liikme-vastutus/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=kuberturve&amp;utm_content=tanu" rel="noopener" data-track-event="partner_site_click" data-track-label="kyber_tanu_02ai_kuberturve">Mille eest vastutab juhatuse liige: 02ai.ee</a></li>
+        </ul>
+      </div>
+      <form id="lead-form" method="post" data-site-lead-form data-form-name="teekaart_kyber_eelkontroll" data-source-site="teekaart.ee">
+        <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <Turnstile />
+        <div class="form-grid">
+          <div class="field">
+            <label for="company">Ettevõtte nimi *</label>
+            <input id="company" name="company" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="regcode">Registrikood (kui teate)</label>
+            <input id="regcode" name="regcode" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 numbrit" />
+          </div>
+          <div class="field">
+            <label for="employees">Töötajate arv *</label>
+            <select id="employees" name="employees" required>
+              <option value="">Valige</option>
+              <option>alla 50</option>
+              <option>50-99</option>
+              <option>100-249</option>
+              <option>250 või rohkem</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="activity">Tegevusala *</label>
+            <select id="activity" name="activity" required>
+              <option value="">Valige</option>
+              <option>Tootmine</option>
+              <option>Toidutööstus</option>
+              <option>Transport ja logistika</option>
+              <option>Energia ja vesi</option>
+              <option>Jäätmed</option>
+              <option>Post ja side</option>
+              <option>IT-teenus</option>
+              <option>Tervishoid</option>
+              <option>Muu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="role">Roll ettevõttes *</label>
+            <select id="role" name="role" required>
+              <option value="">Valige</option>
+              <option>Juhatuse liige</option>
+              <option>Omanik</option>
+              <option>IT-juht</option>
+              <option>Finantsjuht</option>
+              <option>Muu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="email">E-post *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="teie@ettevote.ee" />
+          </div>
+          <div class="field full">
+            <label for="notified">Kas teatis Riigi Infosüsteemi Ametile on esitatud?</label>
+            <select id="notified" name="notified">
+              <option value="">Valige</option>
+              <option>Jah</option>
+              <option>Ei</option>
+              <option>Ei tea</option>
+            </select>
+          </div>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consent" required />
+          <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks.</span>
+        </label>
+        <button class="btn btn-primary" type="submit" disabled>Saada eelkontrolli päring</button>
+        <p class="form-note">
+          Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
+          Vaadake ka <a href="/privaatsus/">privaatsust</a>.
+        </p>
+        <p class="status-text" id="form-status" aria-live="polite"></p>
+      </form>
+      <p class="form-note" id="form-email-option">
+        Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ emailHref, page }}>
+  const form = document.querySelector("#lead-form");
+  let formLoadedAt = Date.now();
+  const statusEl = document.querySelector("#form-status");
+  const thanksEl = document.querySelector("#lead-thanks");
+  const FORM_NAME = "teekaart_kyber_eelkontroll";
+  const PAGE_TAG = page;
+
+  const track = (eventName, params = {}) => {
+    if (typeof window.teekaartTrack === "function") {
+      window.teekaartTrack(eventName, { form_name: FORM_NAME, ...params });
+    }
+  };
+
+  // utm_campaign goes into the request text only as a short, plain token
+  // (no personal data; letters, digits, dash, underscore, dot).
+  const campaignTag = () => {
+    const attribution = typeof window.teekaartGetAttribution === "function" ? window.teekaartGetAttribution() : {};
+    return String(attribution.utm_campaign || "").replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 60);
+  };
+
+  const buildSummary = (data) => {
+    const tail = [`Leht: ${PAGE_TAG}`, campaignTag() && `Kampaania: ${campaignTag()}`]
+      .filter(Boolean)
+      .join(" · ");
+    const head = [
+      "Eelkontroll",
+      data.regcode && `Registrikood: ${data.regcode}`,
+      `Töötajaid: ${data.employees}`,
+      `Tegevusala: ${data.activity}`,
+      `Roll: ${data.role}`,
+      data.notified && `Teatis esitatud: ${data.notified}`
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    // The tail is short and must survive the 600-character cap.
+    return `${head.slice(0, 600 - tail.length - 3)} · ${tail}`;
+  };
+
+  const mailFallback = (data) => {
+    const body = encodeURIComponent(
+      [
+        "Teekaart.ee küberturvalisuse seaduse eelkontroll",
+        "",
+        `Ettevõte: ${data.company}`,
+        `Registrikood: ${data.regcode || "-"}`,
+        `Töötajaid: ${data.employees}`,
+        `Tegevusala: ${data.activity}`,
+        `Roll: ${data.role}`,
+        `E-post: ${data.email}`,
+        `Teatis esitatud: ${data.notified || "-"}`,
+        `Leht: ${PAGE_TAG}`
+      ].join("\n")
+    );
+    window.location.href = `${emailHref}&body=${body}`;
+  };
+
+  const submitButton = form?.querySelector('button[type="submit"]');
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!submitButton || submitButton.disabled) return;
+    const formData = new FormData(form);
+    if (formData.get("website")) return;
+
+    const get = (key) => String(formData.get(key) || "").trim();
+    const data = {
+      company: get("company"),
+      regcode: get("regcode"),
+      employees: get("employees"),
+      activity: get("activity"),
+      role: get("role"),
+      email: get("email"),
+      notified: get("notified")
+    };
+
+    track("lead_form_submit_attempt", { company_size: data.employees });
+    submitButton.disabled = true;
+    statusEl.textContent = "Saadan...";
+
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "b2b_inquiry",
+          email: data.email,
+          topic: "projekt",
+          company_name: data.company,
+          request_summary: buildSummary(data),
+          source_site: "funnel_teekaart",
+          website: String(formData.get("website") || ""),
+          form_ts: formLoadedAt,
+          cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
+        })
+      });
+      const responseBody = await response.json().catch(() => null);
+      window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
+      if (response.status === 400 && responseBody?.code === "form_stale") {
+        // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
+        statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
+        // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
+        formLoadedAt = Date.now() - 4000;
+        return;
+      }
+      if (response.status === 429) {
+        statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
+        return;
+      }
+      if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
+
+      track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
+      form.reset();
+      statusEl.textContent = "";
+      form.hidden = true;
+      if (thanksEl) {
+        thanksEl.hidden = false;
+        thanksEl.scrollIntoView({ block: "center" });
+        thanksEl.focus({ preventScroll: true });
+      }
+      track("lead_form_thanks_view");
+    } catch {
+      // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
+      statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
+      mailFallback(data);
+    } finally {
+      submitButton.disabled = false;
+      if (!form.hidden && statusEl.textContent) {
+        statusEl.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+      }
+    }
+  });
+  if (submitButton) {
+    submitButton.disabled = false;
+    document.getElementById("form-email-option").hidden = true;
+  }
+</script>

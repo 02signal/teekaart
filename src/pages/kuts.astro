@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
+import KyberEelkontroll from "../components/KyberEelkontroll.astro";
 import KyberEsimeneSamm from "../components/KyberEsimeneSamm.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
@@ -42,7 +43,7 @@ const faq: FaqItem[] = [
     a: "Seda ei saa ühe lausega öelda, sest vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontroll vaatab teie tegevusala ja suuruse ning annab esmase vastuse, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb ühe tööpäeva jooksul. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
     links: [
       {
-        href: "/kuberturvalisuse-seadus/#vorm",
+        href: "#vorm",
         text: "Tehke eelkontroll",
         label: "kuts_eelkontroll_kkk",
         cls: "btn btn-primary"
@@ -133,13 +134,13 @@ const schema = {
     <Analytics />
   </head>
   <body class="has-sticky-cta" data-leht-kood="kyber_kuts">
-    <header class="topbar">
+    <header class="topbar eelkontroll-nav">
       <nav class="nav" aria-label="Põhinavigeerimine">
         <a class="brand" href="/">Teekaart.ee</a>
         <div class="navlinks">
           <a href="/">Avaleht</a>
           <a href="/faq/">Korduvad küsimused</a>
-          <a href="/kuberturvalisuse-seadus/">Eelkontroll</a>
+          <a href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_nav">Eelkontroll</a>
         </div>
       </nav>
     </header>
@@ -163,7 +164,7 @@ const schema = {
             <p>Kui täidetud on ainult üks tingimus, võib seadus siiski kehtida. Küsisime suuruse piiri tõlgendust Riigi Infosüsteemi Ametilt.</p>
             <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
             <div class="inline-actions">
-              <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tehke tasuta eelkontroll</a>
+              <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tehke tasuta eelkontroll</a>
             </div>
           </div>
 
@@ -208,7 +209,7 @@ const schema = {
             helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
           </div>
           <p>Euroopa Liidu direktiivi (NIS2) kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
           <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
@@ -216,8 +217,10 @@ const schema = {
       </section>
     </main>
 
+    <KyberEelkontroll page="kuts" />
+
     <div class="sticky-cta">
-      <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tehke tasuta eelkontroll</a>
+      <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tehke tasuta eelkontroll</a>
     </div>
 
     <Footer label="küberturvalisuse seadus (KüTS)" />

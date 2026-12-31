@@ -11,7 +11,7 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
 <div class="esimene-samm">
   <p>Vaatame üle teie tegevusala ja ettevõtte suuruse. Selgitame, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik, ja soovitame kolme järgmist sammu.</p>
   <div class="inline-actions">
-    <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label={vormiSilt}>Küsige tasuta eelkontrolli</a>
+    <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label={vormiSilt}>Küsige tasuta eelkontrolli</a>
   </div>
   <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
   <p class="text-link-row">
@@ -24,3 +24,16 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
     <a href="/kuberturbe-toetus/" data-track-event="cta_click" data-track-label={`${leht}_algus_toetus`}>Vaadake küberturbe toetuse tingimusi ja taotlemise järjekorda</a>.
   </p>
 </div>
+
+<script is:inline>
+  // Once the form is visible, the floating link should not cover its controls.
+  document.addEventListener("DOMContentLoaded", () => {
+    const bar = document.querySelector(".sticky-cta");
+    const section = document.getElementById("vorm");
+    if (bar && section && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        bar.hidden = entry.isIntersecting;
+      }).observe(section);
+    }
+  });
+</script>

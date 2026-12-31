@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 // Form pages: phone is optional with one fixed label; a form left open over 24 h
 // shows the server text, keeps the typed data and gets a fresh timestamp.
 const read = (page) => readFileSync(new URL(`../src/pages/${page}.astro`, import.meta.url), 'utf8');
-const FORM_PAGES = ["index", "kuberturbe-teekaart", "kuberturvalisuse-seadus", "kuberturvalisuse-seadus/perearstikeskus"];
+const FORM_PAGES = ["index", "kuberturbe-teekaart", "../components/KyberEelkontroll", "kuberturvalisuse-seadus/perearstikeskus"];
 const PHONE_PAGES = ["index", "kuberturbe-teekaart", "kuberturvalisuse-seadus/perearstikeskus"];
 
 test('phone field: optional, one fixed label, no nudging text', () => {
@@ -50,7 +50,7 @@ test('POST fallback and a working email link until the handler is attached, then
     assert.match(src, /<form id="lead-form" method="post"/, page);
     assert.match(src, /<button [^>]*type="submit" disabled>/, page);
     assert.match(src, /id="form-email-option">[^<]*<a href=\{emailHref\}/, page);
-    const script = src.split('<script is:inline define:vars={{ emailHref }}>')[1].split('</script>')[0];
+    const script = src.match(/<script is:inline define:vars=\{\{ emailHref(?:, page)? \}\}>([\s\S]*?)<\/script>/)[1];
     const button = { disabled: true }, fallback = { hidden: false }, requests = [];
     let submit;
     const form = {
@@ -62,6 +62,7 @@ test('POST fallback and a working email link until the handler is attached, then
       }
     };
     runInNewContext(script, {
+      page: 'kuts',
       document: {
         querySelector: s => ({ '#lead-form': form, '#form-status': {} })[s],
         getElementById: s => s === 'form-email-option' ? fallback : null

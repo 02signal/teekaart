@@ -51,7 +51,7 @@ test('wording: disclaimer, NIS2 count, no promises, no price', () => {
 
 test('links, tracking, llms.txt, sitemap and sibling pages', () => {
   const html = page();
-  assert.ok(html.includes('href="/kuberturvalisuse-seadus/#vorm"'));
+  assert.ok(html.includes('href="#vorm"'));
   assert.ok(html.includes('href="/kuberturvalisuse-seadus/perearstikeskus/"'));
   assert.ok(html.includes('https://eis.ee/teenused/kuberturbe-tostmine-nis2/'));
   assert.match(html, /02ai\.ee\/tehisaru-kuberturve\/\?utm_source=teekaart\.ee&(amp;)?utm_medium=ristviide&(amp;)?utm_campaign=kuberturve&(amp;)?utm_content=nis2/);

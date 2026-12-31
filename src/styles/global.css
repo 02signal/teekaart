@@ -709,6 +709,15 @@ section {
 }
 
 @media (max-width: 840px) {
+  /* Let the two-row navigation scroll away instead of covering invalid fields. */
+  html:has(.eelkontroll-nav) {
+    scroll-behavior: auto;
+  }
+
+  .eelkontroll-nav {
+    position: static;
+  }
+
   .nav {
     align-items: flex-start;
     flex-direction: column;
