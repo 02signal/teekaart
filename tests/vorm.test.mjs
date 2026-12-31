@@ -50,7 +50,7 @@ test('POST fallback and a working email link until the handler is attached, then
     assert.match(src, /<form id="lead-form" method="post"/, page);
     assert.match(src, /<button [^>]*type="submit" disabled>/, page);
     assert.match(src, /id="form-email-option">[^<]*<a href=\{emailHref\}/, page);
-    const script = src.match(/<script is:inline define:vars=\{\{ emailHref(?:, page)? \}\}>([\s\S]*?)<\/script>/)[1];
+    const script = src.match(/<script is:inline define:vars=\{\{ emailHref(?:, page, submitUrl)? \}\}>([\s\S]*?)<\/script>/)[1];
     const button = { disabled: true }, fallback = { hidden: false }, requests = [];
     let submit;
     const form = {
@@ -62,7 +62,7 @@ test('POST fallback and a working email link until the handler is attached, then
       }
     };
     runInNewContext(script, {
-      page: 'kuts',
+      page: 'kuts', submitUrl: '/api/subscribe',
       document: {
         querySelector: s => ({ '#lead-form': form, '#form-status': {} })[s],
         getElementById: s => s === 'form-email-option' ? fallback : null

@@ -7,6 +7,8 @@ import { organizationId, organizationNode, siteContactChannel } from "../../data
 import { websiteId, websiteNode } from "../../data/website";
 import "../../styles/global.css";
 
+const page = "perearstikeskuse-kuberturvalisus";
+const submitUrl = import.meta.env.PUBLIC_TEEKAART_SOURCE_PAGE === "1" ? `/api/kyber/${page}` : "/api/subscribe";
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20perearstikeskuse%20k%C3%BCberturvalisus";
 const pageUrl = "https://teekaart.ee/kuberturvalisuse-seadus/perearstikeskus/";
 const lawUrl = "https://www.riigiteataja.ee/akt/130122025004";
@@ -331,12 +333,12 @@ const schema = {
 
     <Footer label="perearstikeskuse küberturvalisus" />
 
-    <script is:inline define:vars={{ emailHref }}>
+    <script is:inline define:vars={{ emailHref, page, submitUrl }}>
       const form = document.querySelector("#lead-form");
       let formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
       const FORM_NAME = "teekaart_kyber_perearst";
-      const PAGE_TAG = "perearstikeskuse-kuberturvalisus";
+      const PAGE_TAG = page;
 
       const track = (eventName, params = {}) => {
         if (typeof window.teekaartTrack === "function") {
@@ -413,7 +415,7 @@ const schema = {
         statusEl.textContent = "Saadan...";
 
         try {
-          const response = await fetch("/api/subscribe", {
+          const response = await fetch(submitUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

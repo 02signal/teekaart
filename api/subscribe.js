@@ -21,12 +21,17 @@ function readBody(req) {
   });
 }
 
-export default async function handler(req, res) {
+export default function handler(req, res) {
+  return submit(req, res);
+}
+
+export async function submit(req, res, sourcePage) {
   res.setHeader('content-type', 'application/json; charset=utf-8');
   const body = req.method === 'POST' ? await readBody(req) : null;
   const { status, json } = await handleSubscribe({
     method: req.method,
     body,
+    sourcePage,
     env: process.env,
     fetchImpl: (...a) => fetch(...a),
     log: console,

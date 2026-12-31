@@ -7,6 +7,8 @@ import { organizationId, organizationNode, siteContactChannel } from "../data/or
 import { websiteId, websiteNode } from "../data/website";
 import "../styles/global.css";
 
+const page = "kuberturbe-teekaart";
+const submitUrl = import.meta.env.PUBLIC_TEEKAART_SOURCE_PAGE === "1" ? `/api/kyber/${page}` : "/api/subscribe";
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturbe%20teekaart";
 const pageUrl = "https://teekaart.ee/kuberturbe-teekaart/";
 const eisUrl = "https://eis.ee/teenused/kuberturbe-tostmine-nis2/";
@@ -327,12 +329,12 @@ const schema = {
 
     <Footer label="küberturbe teekaart" />
 
-    <script is:inline define:vars={{ emailHref }}>
+    <script is:inline define:vars={{ emailHref, page, submitUrl }}>
       const form = document.querySelector("#lead-form");
       let formLoadedAt = Date.now();
       const statusEl = document.querySelector("#form-status");
       const FORM_NAME = "teekaart_kyber_teekaart";
-      const PAGE_TAG = "kuberturbe-teekaart";
+      const PAGE_TAG = page;
 
       const track = (eventName, params = {}) => {
         if (typeof window.teekaartTrack === "function") {
@@ -409,7 +411,7 @@ const schema = {
         statusEl.textContent = "Saadan...";
 
         try {
-          const response = await fetch("/api/subscribe", {
+          const response = await fetch(submitUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

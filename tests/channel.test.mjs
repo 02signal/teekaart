@@ -52,8 +52,11 @@ function tab() {
       document, window, URL, URLSearchParams, Element, HTMLAnchorElement, CustomEvent: class {},
       FormData: class { get(key) { return key === 'company' ? 'FORM_FIXTURE' : ''; } },
       fetch: async (url, opts) => {
-        assert.equal(url, '/api/subscribe');
-        requests.push(JSON.parse(opts.body));
+        const tag = location.pathname === '/kuberturvalisuse-seadus/perearstikeskus/'
+          ? 'perearstikeskuse-kuberturvalisus' : location.pathname.slice(1, -1);
+        const expected = process.env.PUBLIC_TEEKAART_SOURCE_PAGE === '1' && tag
+          ? '/api/kyber/' + tag : '/api/subscribe';
+        requests.push({ url, expected, body: JSON.parse(opts.body) });
         return { ok: true, status: 200, json: async () => ({ ok: true }) };
       }
     };
@@ -74,7 +77,10 @@ function tab() {
         await listeners.submit({ preventDefault() {} });
         assert.equal(requests.length, 1);
         assert.equal(events.filter(e => e.name === 'lead_form_submit').length, 1);
-        return requests[0].request_summary;
+        const { url, expected, body } = requests[0];
+        assert.equal(url, expected);
+        assert.equal(Object.hasOwn(body, 'source_page'), false);
+        return body.request_summary;
       }
     };
   }
@@ -160,4 +166,9 @@ test('Umami receives only bounded campaign tags, a referrer origin and clean in-
   page.click('kyber_hero_eelkontroll');
   assert.equal(events[0].data.cta_href, origin + '/kuberturvalisuse-seadus/');
   assert.doesNotMatch(JSON.stringify(events), /RAW_/);
+});
+
+test('the rendered homepage always uses the general endpoint, even with campaign markers', async () => {
+  const { visit } = tab();
+  await visit('/?utm_campaign=nis2&source_page=kuts').submit();
 });

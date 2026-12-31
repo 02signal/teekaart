@@ -16,7 +16,11 @@ function clientIp(request) {
   return xff.split(',')[0].trim();
 }
 
-export async function onRequestPost(context) {
+export function onRequestPost(context) {
+  return submit(context);
+}
+
+export async function submit(context, sourcePage) {
   const { request, env } = context;
   let raw = '';
   try { raw = await request.text(); } catch { raw = ''; }
@@ -25,6 +29,7 @@ export async function onRequestPost(context) {
   return reply(await handleSubscribe({
     method: 'POST',
     body,
+    sourcePage,
     env: env || {},
     fetchImpl: (...a) => fetch(...a),
     log: console,

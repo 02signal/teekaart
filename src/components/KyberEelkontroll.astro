@@ -5,6 +5,7 @@ interface Props {
   page: "kuberturvalisuse-seadus" | "kuts" | "nis2";
 }
 const { page } = Astro.props;
+const submitUrl = import.meta.env.PUBLIC_TEEKAART_SOURCE_PAGE === "1" ? `/api/kyber/${page}` : "/api/subscribe";
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturvalisuse%20seaduse%20eelkontroll";
 ---
 
@@ -108,7 +109,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
   </div>
 </section>
 
-<script is:inline define:vars={{ emailHref, page }}>
+<script is:inline define:vars={{ emailHref, page, submitUrl }}>
   const form = document.querySelector("#lead-form");
   let formLoadedAt = Date.now();
   const statusEl = document.querySelector("#form-status");
@@ -188,7 +189,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
     statusEl.textContent = "Saadan...";
 
     try {
-      const response = await fetch("/api/subscribe", {
+      const response = await fetch(submitUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
