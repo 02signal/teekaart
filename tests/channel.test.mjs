@@ -175,3 +175,25 @@ test('the rendered homepage always uses the general endpoint, even with campaign
   const { visit } = tab();
   await visit('/?utm_campaign=nis2&source_page=kuts').submit();
 });
+
+for (const slug of ['nis2', 'kuts']) {
+  test(slug + ': the assessment and oversight links belong to 02ai, not an external brand', () => {
+    const { visit, events, accesses } = tab();
+    const page = visit(ad.replaceAll('nis2', slug));
+    for (const [label, path] of [['algus_enesehindamine', '/nis2/'], ['abi_kontroll', '/nis2/'], ['abi_teenus', '/']]) {
+      const target = new URL(page.click(slug + '_' + label));
+      const { name, data } = events.at(-1);
+      assert.equal(name, 'partner_site_click');
+      assert.equal(data.brand, 'teekaart');
+      assert.equal(data.target_brand, '02ai');
+      assert.equal(data.utm_campaign, 'test_' + slug);
+      assert.equal(data.cta_href, 'https://02ai.ee' + path);
+      assert.equal(target.searchParams.get('utm_source'), 'teekaart.ee');
+      assert.equal(target.searchParams.get('utm_campaign'), 'kuberturve');
+      assert.equal(target.hash, label === 'abi_teenus' ? '#jarelevalve' : '');
+    }
+    page.click(slug + '_algus_toetus');
+    assert.equal(events.at(-1).data.target_brand, undefined);
+    assert.deepEqual(accesses, []);
+  });
+}
