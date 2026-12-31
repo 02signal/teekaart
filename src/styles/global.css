@@ -164,6 +164,10 @@ h1 {
   cursor: pointer;
 }
 
+.btn[aria-disabled="true"] {
+  cursor: wait;
+}
+
 .btn-primary {
   background: var(--green);
   color: var(--white);
@@ -650,6 +654,11 @@ section {
 
 .consent input {
   margin-top: 4px;
+}
+
+.status-text:not(:empty) {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .form-note,

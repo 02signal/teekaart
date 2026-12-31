@@ -1,0 +1,51 @@
+---
+import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
+---
+
+<script is:inline define:vars={{ MIN_FILL_MS, MAX_FILL_MS }}>
+  const form = document.querySelector("#lead-form");
+  const button = form?.querySelector('button[type="submit"]');
+  const status = document.querySelector("#form-status");
+  let startedAt = Date.now();
+  let waiting = false;
+
+  // Keep the button focusable. Both keyboard and pointer submissions use ready().
+  // The timer only updates the message. It never submits or resets the form.
+  function wait(message, delay) {
+    waiting = true;
+    button.setAttribute("aria-disabled", "true");
+    status.textContent = message + " Päring on saatmata. Vastused on alles. Palun oodake hetk.";
+    status.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+    setTimeout(() => {
+      waiting = false;
+      button.removeAttribute("aria-disabled");
+      status.textContent = "Päring on saatmata. Saatmiseks vajutage uuesti nuppu „" + button.textContent + "“.";
+    }, delay);
+  }
+
+  function renew(clockChanged = false) {
+    startedAt = Date.now();
+    wait(clockChanged ? "Seadme kellaaeg muutus." : "Vorm oli liiga kaua avatud.", MIN_FILL_MS);
+  }
+
+  if (form && button && status) {
+    form.teekaartTiming = {
+      get startedAt() { return startedAt; },
+      renew,
+      ready() {
+        if (waiting) return false;
+        const elapsed = Date.now() - startedAt;
+        if (elapsed < 0 || elapsed > MAX_FILL_MS) {
+          renew(elapsed < 0);
+          window.turnstile?.reset();
+          return false;
+        }
+        if (elapsed < MIN_FILL_MS) {
+          wait("Vorm avati äsja.", MIN_FILL_MS - Math.max(elapsed, 0));
+          return false;
+        }
+        return true;
+      }
+    };
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Turnstile from "../components/Turnstile.astro";
+import InquiryTiming from "../components/InquiryTiming.astro";
 import KyberAbi from "../components/KyberAbi.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
@@ -310,12 +311,12 @@ const schema = {
                 <input type="checkbox" name="consent" required />
                 <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks ja pakkumise tegemiseks.</span>
               </label>
-              <button class="btn btn-primary" type="submit" disabled>Saada pakkumise päring</button>
+              <button class="btn btn-primary" aria-describedby="form-status" type="submit" disabled>Saada pakkumise päring</button>
+              <p class="status-text" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
               <p class="form-note">
                 Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
                 Vaadake ka <a href="/privaatsus/">privaatsust</a>.
               </p>
-              <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
             <p class="form-note" id="form-email-option">
               Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
@@ -329,9 +330,10 @@ const schema = {
 
     <Footer label="küberturbe teekaart" />
 
+    <InquiryTiming />
     <script is:inline define:vars={{ emailHref, page, submitUrl }}>
       const form = document.querySelector("#lead-form");
-      let formLoadedAt = Date.now();
+      const timing = form?.teekaartTiming;
       const statusEl = document.querySelector("#form-status");
       const FORM_NAME = "teekaart_kyber_teekaart";
       const PAGE_TAG = page;
@@ -390,7 +392,7 @@ const schema = {
       const submitButton = form?.querySelector('button[type="submit"]');
       form?.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (!submitButton || submitButton.disabled) return;
+        if (!submitButton || submitButton.disabled || !timing?.ready()) return;
         const formData = new FormData(form);
         if (formData.get("website")) return;
 
@@ -422,17 +424,14 @@ const schema = {
               request_summary: buildSummary(data),
               source_site: "funnel_teekaart",
               website: String(formData.get("website") || ""),
-              form_ts: formLoadedAt,
+              form_ts: timing.startedAt,
               cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
             })
           });
           const responseBody = await response.json().catch(() => null);
           window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
           if (response.status === 400 && responseBody?.code === "form_stale") {
-            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
-            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
-            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
-            formLoadedAt = Date.now() - 4000;
+            timing.renew();
             return;
           }
           if (response.status === 429) {
@@ -452,7 +451,7 @@ const schema = {
           submitButton.disabled = false;
         }
       });
-      if (submitButton) {
+      if (submitButton && timing) {
         submitButton.disabled = false;
         document.getElementById("form-email-option").hidden = true;
       }

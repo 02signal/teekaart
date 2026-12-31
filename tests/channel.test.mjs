@@ -48,7 +48,9 @@ function tab() {
       addEventListener: (key, fn) => { listeners[key] = fn; }
     };
     const window = { location, dispatchEvent() {}, umami: { track: (name, data) => events.push({ name, data }) } };
+    let elapsed = 0;
     const sandbox = {
+      Date: class extends Date { static now() { return elapsed; } },
       document, window, URL, URLSearchParams, Element, HTMLAnchorElement, CustomEvent: class {},
       FormData: class { get(key) { return key === 'company' ? 'FORM_FIXTURE' : ''; } },
       fetch: async (url, opts) => {
@@ -62,8 +64,8 @@ function tab() {
     };
     forbidStorage(window, sandbox, accesses);
     runInNewContext(scripts.find(s => s.includes('window.teekaartGetAttribution =')), sandbox);
-    const submitScript = scripts.find(s => s.includes('formLoadedAt'));
-    if (submitScript) runInNewContext(submitScript, sandbox);
+    for (const script of scripts.filter(s => s.includes('teekaartTiming'))) runInNewContext(script, sandbox);
+    elapsed = 5000;
     return {
       window,
       click(label) {

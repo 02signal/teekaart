@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-// Form pages: phone is optional with one fixed label; a form left open over 24 h
-// shows the server text, keeps the typed data and gets a fresh timestamp.
+// Form pages share a waiting period for new and expired forms.
 const read = (page) => readFileSync(new URL(`../src/pages/${page}.astro`, import.meta.url), 'utf8');
 const FORM_PAGES = ["index", "kuberturbe-teekaart", "../components/KyberEelkontroll", "kuberturvalisuse-seadus/perearstikeskus"];
 const PHONE_PAGES = ["index", "kuberturbe-teekaart", "kuberturvalisuse-seadus/perearstikeskus"];
@@ -19,16 +18,13 @@ test('phone field: optional, one fixed label, no nudging text', () => {
   }
 });
 
-test('stale form: client shows server text, keeps data, refreshes timestamp', () => {
+test('the fallback and saved timestamp depend on the shared submit guard', () => {
   for (const page of FORM_PAGES) {
     const src = read(page);
-    assert.match(src, /let formLoadedAt = Date\.now\(\)/, page);
+    assert.ok(src.includes('if (submitButton && timing)'), page);
+    assert.ok(src.includes('form_ts: timing.startedAt'), page);
     assert.ok(src.includes('code === "form_stale"'), page);
-    assert.ok(src.includes('Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.'), page);
-    const resets = src.match(/^\s+formLoadedAt = .*$/gm) ?? [];
-    assert.ok(resets.length > 0, page);
-    // Every refresh is older than the 3 s robot limit, so an immediate second press gets through.
-    for (const line of resets) assert.match(line, /Date\.now\(\) - 4000;/, page);
+    assert.doesNotMatch(src, /Date\.now\(\)\s*-\s*\d+/, page);
   }
 });
 
@@ -54,6 +50,7 @@ test('POST fallback and a working email link until the handler is attached, then
     const button = { disabled: true }, fallback = { hidden: false }, requests = [];
     let submit;
     const form = {
+      teekaartTiming: { startedAt: Date.now(), ready: () => true },
       querySelector: () => button,
       addEventListener(type, fn) {
         assert.equal(type, 'submit');
