@@ -480,7 +480,7 @@ const schema = {
               <p class="form-note">Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.</p>
             </form>
             <p class="form-note" id="form-email-option">
-              Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
             </p>
           </div>
         </div>
@@ -538,8 +538,8 @@ const schema = {
         ].join("\n");
       };
 
-      const mailFallback = (payload) => {
-        const body = encodeURIComponent(toPlainText(payload));
+      const mailFallback = (payload, receiptNote = "") => {
+        const body = encodeURIComponent([receiptNote, toPlainText(payload)].filter(Boolean).join("\n"));
         window.location.href = `${emailHref}&body=${body}`;
       };
 
@@ -660,14 +660,8 @@ const schema = {
         payload.goal ? `Soovitud seis 3 kuu pärast: ${payload.goal}` : null
       ].filter(Boolean);
 
-      const submitButton = form?.querySelector('button[type="submit"]');
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        if (!submitButton || submitButton.disabled || !timing?.ready()) return;
-        const formData = new FormData(form);
-        if (formData.get("website")) return;
-
-        const payload = {
+      const answersFor = (formData) => {
+        return {
           source_site: "teekaart.ee",
           submitted_at: new Date().toISOString(),
           company: String(formData.get("company") || "").trim(),
@@ -682,6 +676,20 @@ const schema = {
           attribution: getAttribution(),
           lastCta: getLastCta()
         };
+      };
+
+      document.querySelector("#form-email-option a")?.addEventListener("click", event => {
+        timing?.checkReceipt(event, (current, note) => mailFallback(answersFor(current), note));
+      });
+
+      const submitButton = form?.querySelector('button[type="submit"]');
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!submitButton || submitButton.disabled || !timing?.ready()) return;
+        const formData = new FormData(form);
+        if (formData.get("website")) return;
+
+        const payload = answersFor(formData);
 
         track("lead_form_submit_attempt", {
           form_name: "teekaart_suunav_paring",
@@ -716,23 +724,17 @@ const schema = {
               form_ts: timing.startedAt,
               cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
             })
-          });
+          }).finally(() => window.turnstile?.reset()); // A lost receipt may also consume the token.
           const responseBody = await response.json().catch(() => null);
-          window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
           if (response.status === 400 && responseBody?.code === "form_stale") {
             timing.renew(response);
             return;
           }
           if (response.status === 429) {
-            // The rate limiter working as designed, not a failure - do not
-            // fall into the catch/mailto path below (that would tell the
-            // visitor "automatic sending failed" for something retrying
-            // shortly would fix on its own).
             statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
-          if (!response.ok || !responseBody?.ok) throw new Error(`AMOS capture failed: ${response.status}`);
-          if (!timing.timeValid(response, formData)) return;
+          if (!timing.accepted(response, responseBody, formData, () => mailFallback(payload))) return;
 
           track("lead_form_submit", {
             form_name: "teekaart_suunav_paring",
@@ -742,13 +744,7 @@ const schema = {
           form.reset();
           statusEl.textContent = "Aitäh. Päring on käes. Vastame ühe tööpäeva jooksul.";
         } catch {
-          // No lead_form_submit here: mailto is a fallback for a failed AMOS
-          // capture, not a confirmed submission - the person still has to
-          // press Send themselves. lead_form_submit_attempt (above) already
-          // marks the attempt, so the gap reads as "capture failed, fell
-          // back to mailto" instead of a false conversion.
-          statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
-          mailFallback(payload);
+          timing.hold(formData);
         } finally {
           timing.finish();
         }

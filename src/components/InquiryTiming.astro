@@ -33,9 +33,17 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
     return key === "email" ? value.toLowerCase() : value;
   }));
   const uncertain = "Saatmist ei saanud kinnitada. Teie vastused on alles. Sama päringut me teist korda ei saada. Kui soovite midagi parandada, muutke vastust ja vajutage uuesti saatmisnuppu. Kui te ühe tööpäeva jooksul vastust ei saa, kirjutage info@02signal.ai.";
+  function hold(submitted) {
+    unconfirmed.add(answers(submitted));
+    status.textContent = uncertain;
+    status.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+  }
+  function isHeld(data) {
+    return unconfirmed.has(answers(data));
+  }
   function sync() {
     if (sending) return;
-    const held = unconfirmed.size > 0 && unconfirmed.has(answers(new FormData(form)));
+    const held = unconfirmed.size > 0 && isHeld(new FormData(form));
     button.disabled = held;
     if (held) status.textContent = uncertain;
     else if (status.textContent === uncertain) status.textContent = "";
@@ -70,6 +78,25 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
     form.teekaartTiming = {
       get startedAt() { return startedAt; },
       renew,
+      hold,
+      checkReceipt(event, openDraft) {
+        const current = new FormData(form);
+        if (!current.get("consent") || !isHeld(current)) return;
+        event.preventDefault();
+        openDraft(current, "Palun kontrollige, kas minu päring jõudis kohale. Kui jah, pole uut päringut vaja.");
+      },
+      accepted(response, body, submitted, onRejection) {
+        if ([400, 503].includes(response.status) && body?.message) {
+          status.textContent = "Päring jäi saatmata. Avan e-kirja mustandi.";
+          onRejection();
+          return false;
+        }
+        if (!response.ok || body?.ok !== true) {
+          hold(submitted);
+          return false;
+        }
+        return this.timeValid(response, submitted);
+      },
       begin() {
         sending = true;
         button.disabled = true;
@@ -83,9 +110,7 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
       timeValid(response, submitted) {
         const checkedAt = sample(response);
         if (checkedAt === null || checkedAt - startedAt > MAX_FILL_MS) {
-          unconfirmed.add(answers(submitted));
-          status.textContent = uncertain;
-          status.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+          hold(submitted);
           return false;
         }
         if (checkedAt - startedAt < MIN_FILL_MS) {
