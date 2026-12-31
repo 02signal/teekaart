@@ -126,6 +126,26 @@ for (const page of pages) {
     }
   });
 
+  test('/' + page + ' email case cannot unlock an unconfirmed inquiry', async () => {
+    const tab = load(page, false, { header: null });
+    tab.edit('email', 'Test@Example.invalid');
+    tab.advance(6000);
+    await tab.press();
+    assert.equal(tab.requests[0].data.email, 'Test@Example.invalid');
+    tab.edit('email', 'test@example.invalid');
+    assert.equal(tab.button.disabled, true);
+    assert.equal(tab.emailLink.hidden, false);
+    await tab.press();
+    assert.equal(tab.requests.length, 1);
+    assert.deepEqual(tab.events, ['lead_form_submit_attempt', 'turnstile']);
+    tab.edit('email', 'other@Example.invalid');
+    assert.equal(tab.button.disabled, false);
+    await tab.press();
+    assert.equal(tab.requests.length, 2);
+    assert.equal(tab.requests[1].data.email, 'other@Example.invalid');
+    assert.equal(tab.events.filter(e => e === 'lead_form_submit').length, 1);
+  });
+
   test('/' + page + ' holds uncertain submissions until the inquiry changes', async () => {
     for (const header of [null, 'invalid', '123', String(opened + 2 * MAX_FILL_MS)]) {
       const tab = load(page, false, { header });
@@ -168,7 +188,7 @@ test('a later answer does not unlock an earlier uncertain inquiry in the same do
       assert.equal(tab.requests.length, 2);
       assert.equal(tab.events.includes('lead_form_submit'), !bothUncertain);
       tab.advance(6000);
-      tab.edit('email', 'test@example.invalid');
+      tab.edit('email', 'TEST@EXAMPLE.INVALID');
       assert.equal(tab.button.disabled, true, page + ': A must stay locked after B');
       await tab.press();
       assert.equal(tab.requests.length, 2);
