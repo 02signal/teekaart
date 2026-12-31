@@ -3,14 +3,23 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
+// Count even attempted accesses inside try/catch, including globalThis and window aliases.
+function forbidStorage(window, sandbox, accesses) {
+  for (const scope of [window, sandbox]) {
+    for (const key of ['sessionStorage', 'localStorage']) {
+      const fail = () => { accesses.push(key); throw new Error('Storage access: ' + key); };
+      Object.defineProperty(scope, key, {get: fail, set: fail});
+    }
+  }
+}
+
 const origin = 'https://teekaart.ee';
 const ad = '/nis2/?utm_source=google&utm_medium=cpc&utm_campaign=test_nis2&utm_content=a'
   + '&utm_term=RAW_TERM&gclid=RAW_ID&other=RAW_QUERY#RAW_HASH';
 
 // Use the generated analytics and form scripts with an in-memory tab and transport.
 function tab() {
-  const values = new Map(), events = [], requests = [];
-  const sessionStorage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v) };
+  const accesses = [], events = [], requests = [];
   function visit(path, referrer = '') {
     const location = new URL(path, origin);
     const html = readFileSync(new URL('../dist' + location.pathname + 'index.html', import.meta.url), 'utf8');
@@ -40,7 +49,7 @@ function tab() {
     };
     const window = { location, dispatchEvent() {}, umami: { track: (name, data) => events.push({ name, data }) } };
     const sandbox = {
-      document, window, sessionStorage, URL, URLSearchParams, Element, HTMLAnchorElement, CustomEvent: class {},
+      document, window, URL, URLSearchParams, Element, HTMLAnchorElement, CustomEvent: class {},
       FormData: class { get(key) { return key === 'company' ? 'FORM_FIXTURE' : ''; } },
       fetch: async (url, opts) => {
         assert.equal(url, '/api/subscribe');
@@ -48,6 +57,7 @@ function tab() {
         return { ok: true, status: 200, json: async () => ({ ok: true }) };
       }
     };
+    forbidStorage(window, sandbox, accesses);
     runInNewContext(scripts.find(s => s.includes('window.teekaartGetAttribution =')), sandbox);
     const submitScript = scripts.find(s => s.includes('formLoadedAt'));
     if (submitScript) runInNewContext(submitScript, sandbox);
@@ -68,21 +78,55 @@ function tab() {
       }
     };
   }
-  return { visit, events, values };
+  return { visit, events, accesses };
 }
 
-test('Google → NIS2 → KüTS → inquiry keeps the campaign without exposing click IDs or search terms', async () => {
-  const { visit, events, values } = tab();
+test('the NIS2 ad belongs to the first document only. Internal links remain untagged', async () => {
+  const { visit, events, accesses } = tab();
   const first = visit(ad, 'https://example.invalid/RAW_REF/?other=RAW_QUERY');
-  const second = visit(first.click('nis2_kuts'), origin + ad);
-  const form = visit(second.click('kuts_eelkontroll'), second.window.location.href);
-  assert.match(await form.submit(), /Kampaania: test_nis2/);
+  const href = first.click('nis2_kuts');
+  assert.equal(href, origin + '/kuts/');
+  assert.equal(events.at(-1).data.utm_campaign, 'test_nis2');
+  assert.equal(events.at(-1).data.click_id_type, 'gclid');
+  assert.equal(events.at(-1).data.last_cta_label, 'nis2_kuts');
+  const second = visit(href, origin + ad);
+  const next = second.click('kuts_eelkontroll');
+  assert.equal(next, origin + '/kuberturvalisuse-seadus/#vorm');
+  assert.equal(events.at(-1).data.utm_campaign, '');
+  assert.equal(events.at(-1).data.last_cta_label, 'kuts_eelkontroll');
+  const form = visit(next, second.window.location.href);
+  assert.doesNotMatch(await form.submit(), /Kampaania:/);
   const { data } = events.find(e => e.name === 'lead_form_submit');
-  assert.equal(data.landing_path, '/nis2/');
-  assert.equal(data.utm_content, 'a');
-  assert.equal(data.click_id_type, 'gclid');
-  assert.equal(data.last_cta_label, 'kuts_eelkontroll');
-  assert.doesNotMatch(JSON.stringify([events, ...values.values()]), /RAW_|FORM_FIXTURE/);
+  assert.equal(data.landing_path, '/kuberturvalisuse-seadus/');
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'click_id_type', 'last_cta_label']) {
+    assert.equal(data[key], '', key);
+  }
+  assert.doesNotMatch(JSON.stringify(events), /RAW_|FORM_FIXTURE/);
+  assert.deepEqual(accesses, []);
+});
+
+test('ads landing on a form retain the four current tags and in-page CTA without storage', async () => {
+  for (const [path, label] of [
+    ['/kuberturvalisuse-seadus/', 'kyber_hero_eelkontroll'],
+    ['/kuberturvalisuse-seadus/perearstikeskus/', 'kyber_perearst_hero'],
+    ['/kuberturbe-teekaart/', 'kyber_teekaart_hero']
+  ]) {
+    const { visit, events, accesses } = tab();
+    const page = visit(ad.replace('/nis2/', path));
+    page.click(label);
+    page.window.teekaartGetLastCta().cta_label = 'changed';
+    page.window.teekaartGetAttribution().utm_campaign = 'changed';
+    assert.match(await page.submit(), /Kampaania: test_nis2/);
+    const { data } = events.find(e => e.name === 'lead_form_submit');
+    assert.equal(data.landing_path, path);
+    assert.deepEqual([data.utm_source, data.utm_medium, data.utm_campaign, data.utm_content],
+      ['google', 'cpc', 'test_nis2', 'a']);
+    assert.equal(data.click_id_type, 'gclid');
+    assert.equal(data.last_cta_label, label);
+    assert.equal(data.last_cta_event, 'cta_click');
+    assert.doesNotMatch(JSON.stringify(events), /RAW_|FORM_FIXTURE/);
+    assert.deepEqual(accesses, []);
+  }
 });
 
 test('a different campaign or a direct arrival must not credit the previous ad', async () => {

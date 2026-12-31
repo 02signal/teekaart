@@ -13,10 +13,6 @@ const brand = "teekaart";
 
 <script is:inline define:vars={{ brand }}>
   (() => {
-    const attributionKey = "teekaart:attribution:v2";
-    const lastCtaKey = "teekaart:last_cta:v2";
-    // A campaign is a tuple. A move between campaigns must never carry
-    // an old creative into the next ad, even when a new tag is incomplete.
     const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
     const clickKeys = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid", "li_fat_id"];
     const readTags = (params) => {
@@ -55,60 +51,24 @@ const brand = "teekaart";
       return clean;
     };
 
-    const safeJsonRead = (key) => {
-      try {
-        return JSON.parse(sessionStorage.getItem(key) || "{}") || {};
-      } catch {
-        return {};
-      }
-    };
-
-    const safeJsonWrite = (key, value) => {
-      try {
-        sessionStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // If storage is unavailable, events still work without attribution context.
-      }
-    };
-
-    const referrerHost = (referrer) => {
-      if (!referrer) return "";
-      try {
-        return new URL(referrer).hostname;
-      } catch {
-        return "";
-      }
-    };
-
-    const captureAttribution = () => {
+    // ADR-039: use only this document's URL. No campaign or CTA carries to a new page.
+    const attributionSnapshot = (() => {
       const params = new URLSearchParams(window.location.search);
-      const prev = safeJsonRead(attributionKey);
-      const ref = referrerHost(document.referrer);
-      // Do not award a fresh, untagged visit to an earlier ad in this tab.
-      // With an absent/blocked referrer the original source is unknown.
-      const internal = ref && [window.location.hostname, "www.teekaart.ee", "teekaart.ee"].includes(ref);
-      const newSource = !internal || [...campaignKeys, ...clickKeys, "utm_term"].some(k => params.has(k));
-      if (newSource) safeJsonWrite(lastCtaKey, {});
-      const current = newSource || !prev.landingPath ? {
+      return {
         landingPath: window.location.pathname,
-        referrerHost: internal ? "" : ref,
         ...readTags(params),
         click_id_type: clickKeys.find(k => params.has(k)) || ""
-      } : prev;
-      safeJsonWrite(attributionKey, current);
-      return current;
-    };
-
-    // Snapshot once per document. Repeated reads must not erase the CTA.
-    const attributionSnapshot = captureAttribution();
+      };
+    })();
+    let documentCta = {};
     const getAttribution = () => ({ ...attributionSnapshot });
-    const getLastCta = () => safeJsonRead(lastCtaKey);
+    const getLastCta = () => ({ ...documentCta });
     const compactAttribution = () => {
       const attribution = getAttribution();
       const lastCta = getLastCta();
       return {
         landing_path: attribution.landingPath || "",
-        referrer_host: attribution.referrerHost || "",
+        referrer_host: "",
         utm_source: attribution.utm_source || "",
         utm_medium: attribution.utm_medium || "",
         utm_campaign: attribution.utm_campaign || "",
@@ -208,7 +168,7 @@ const brand = "teekaart";
         cta_path: href ? target.pathname : "",
         clicked_at: new Date().toISOString()
       };
-      safeJsonWrite(lastCtaKey, cta);
+      documentCta = cta;
       track(eventName, {
         cta_label: cta.cta_label,
         cta_href: cta.cta_href,
