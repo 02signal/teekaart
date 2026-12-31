@@ -107,7 +107,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
         </p>
       </form>
       <p class="form-note" id="form-email-option">
-        Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+        Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
       </p>
     </div>
   </div>
@@ -153,11 +153,12 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
     return `${head.slice(0, 600 - tail.length - 3)} · ${tail}`;
   };
 
-  const mailFallback = (data) => {
+  const mailFallback = (data, receiptNote = "") => {
+    const campaign = campaignTag();
     const body = encodeURIComponent(
       [
         "Teekaart.ee küberturvalisuse seaduse eelkontroll",
-        "",
+        receiptNote,
         `Ettevõte: ${data.company}`,
         `Registrikood: ${data.regcode || "-"}`,
         `Töötajaid: ${data.employees}`,
@@ -165,21 +166,16 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
         `Roll: ${data.role}`,
         `E-post: ${data.email}`,
         `Teatis esitatud: ${data.notified || "-"}`,
-        `Leht: ${PAGE_TAG}`
+        `Leht: ${PAGE_TAG}`,
+        ...(campaign ? [`Kampaania: ${campaign}`] : [])
       ].join("\n")
     );
     window.location.href = `${emailHref}&body=${body}`;
   };
 
-  const submitButton = form?.querySelector('button[type="submit"]');
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!submitButton || submitButton.disabled || !timing?.ready()) return;
-    const formData = new FormData(form);
-    if (formData.get("website")) return;
-
+  const answersFor = (formData) => {
     const get = (key) => String(formData.get(key) || "").trim();
-    const data = {
+    return {
       company: get("company"),
       regcode: get("regcode"),
       employees: get("employees"),
@@ -188,6 +184,20 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
       email: get("email"),
       notified: get("notified")
     };
+  };
+
+  document.querySelector("#form-email-option a")?.addEventListener("click", event => {
+    timing?.checkReceipt(event, (current, note) => mailFallback(answersFor(current), note));
+  });
+
+  const submitButton = form?.querySelector('button[type="submit"]');
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!submitButton || submitButton.disabled || !timing?.ready()) return;
+    const formData = new FormData(form);
+    if (formData.get("website")) return;
+
+    const data = answersFor(formData);
 
     track("lead_form_submit_attempt", { company_size: data.employees });
     timing.begin();
@@ -208,9 +218,8 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
           form_ts: timing.startedAt,
           cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
         })
-      });
+      }).finally(() => window.turnstile?.reset()); // A lost receipt may also consume the token.
       const responseBody = await response.json().catch(() => null);
-      window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
       if (response.status === 400 && responseBody?.code === "form_stale") {
         timing.renew(response);
         return;
@@ -219,8 +228,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
         statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
         return;
       }
-      if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
-      if (!timing.timeValid(response, formData)) return;
+      if (!timing.accepted(response, responseBody, formData, () => mailFallback(data))) return;
 
       track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
       form.reset();
@@ -233,9 +241,8 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
       }
       track("lead_form_thanks_view");
     } catch {
-      // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
-      statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
-      mailFallback(data);
+      // A lost response does not imply the request was lost.
+      timing.hold(formData);
     } finally {
       timing.finish();
       if (!form.hidden && statusEl.textContent) {
