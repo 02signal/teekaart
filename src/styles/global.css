@@ -825,6 +825,11 @@ section {
   }
 }
 
+/* With no observer the anchored form must still leave the email link clear. */
+#vorm:target ~ .sticky-cta:not([data-observed]) {
+  display: none;
+}
+
 [hidden] {
   display: none !important;
 }

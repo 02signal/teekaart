@@ -34,6 +34,7 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
       new IntersectionObserver(([entry]) => {
         bar.hidden = entry.isIntersecting;
       }).observe(section);
+      bar.dataset.observed = "true";
     }
   });
 </script>
