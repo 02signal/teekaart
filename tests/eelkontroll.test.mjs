@@ -32,3 +32,21 @@ test('thank-you block, tracking and unchanged mailto fallback', () => {
   assert.ok(html.includes('mailFallback(data)'));
   assert.ok(html.includes('lead_form_submit_attempt') && html.includes('"lead_form_submit"'));
 });
+
+test('eelkontroll: the first action precedes background links, and reading the law stays distinct', () => {
+  const links = Array.from(html.matchAll(/<a\b[^>]+>/g), m => m[0]);
+  const link = (label) => {
+    const matches = links.filter(a => a.includes(`data-track-label="${label}"`));
+    assert.equal(matches.length, 1, label);
+    assert.ok(matches[0].includes('data-track-event="cta_click"'), label);
+    return matches[0];
+  };
+  const nav = link('kyber_eelkontroll_nav');
+  const main = link('kyber_hero_eelkontroll');
+  assert.match(nav, /href="#vorm"/);
+  assert.match(main, /href="#vorm"/);
+  assert.ok(html.indexOf(nav) < html.indexOf('<main>'));
+  assert.ok(html.indexOf(main) < html.indexOf(link('kyber_eelkontroll_kuts')));
+  assert.ok(html.indexOf(main) < html.indexOf(link('kyber_eelkontroll_nis2')));
+  assert.match(link('kyber_link_seadus'), /href="https:\/\/www\.riigiteataja\.ee\/akt\//);
+});

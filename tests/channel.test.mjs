@@ -120,6 +120,7 @@ test('ads landing on a form retain the four current tags and in-page CTA without
     ['/kuts/', 'kuts_sticky'],
     ['/nis2/', 'nis2_eelkontroll_hero'],
     ['/nis2/', 'nis2_sticky'],
+    ['/kuberturvalisuse-seadus/', 'kyber_eelkontroll_nav'],
     ['/kuberturvalisuse-seadus/', 'kyber_hero_eelkontroll'],
     ['/kuberturvalisuse-seadus/perearstikeskus/', 'kyber_perearst_hero'],
     ['/kuberturbe-teekaart/', 'kyber_teekaart_hero']
