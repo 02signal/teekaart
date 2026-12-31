@@ -51,7 +51,7 @@ const brand = "teekaart";
       return clean;
     };
 
-    // ADR-039: use only this document's URL. No campaign or CTA carries to a new page.
+    // Use only this document's URL. No campaign or CTA carries to a new page.
     const attributionSnapshot = (() => {
       const params = new URLSearchParams(window.location.search);
       return {

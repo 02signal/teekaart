@@ -40,11 +40,11 @@ const faq: FaqItem[] = [
   },
   {
     q: "Kuidas teada saada, kas minu ettevõte kuulub KüTS-i alla?",
-    a: "Seda ei saa ühe lausega öelda, sest vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontroll vaatab teie tegevusala ja suuruse ning annab esmase vastuse, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb ühe tööpäeva jooksul. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
+    a: "Vastus sõltub tegevusalast, suurusest ja kontserni andmetest. Tasuta eelkontrollis hindame, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik. Vastus tuleb ühe tööpäeva jooksul. Eelkontroll ei ole õigusnõu ega ametlik otsus.",
     links: [
       {
         href: "#vorm",
-        text: "Tehke eelkontroll",
+        text: "Küsige eelkontrolli",
         label: "kuts_eelkontroll_kkk",
         cls: "btn btn-primary"
       }
@@ -164,7 +164,7 @@ const schema = {
             <p>Kui täidetud on ainult üks tingimus, võib seadus siiski kehtida. Küsisime suuruse piiri tõlgendust Riigi Infosüsteemi Ametilt.</p>
             <p>Mõnel tegevusalal suuruse tingimust ei ole, näiteks perearstiabi osutajal.</p>
             <div class="inline-actions">
-              <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Tehke tasuta eelkontroll</a>
+              <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_kast">Küsige tasuta eelkontrolli</a>
             </div>
           </div>
 
@@ -201,15 +201,17 @@ const schema = {
 
           <h2>Järgmine samm</h2>
           <p>
-            Kui kohustus on selge, kontrollige küberturbe teekaardi toetuse tingimusi
+            Kui kohustus on selge ja teatis on tegemata, esitage see kõigepealt Riigi Infosüsteemi Ametile.
+            Seejärel kontrollige küberturbe teekaardi toetuse tingimusi
             <a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kuts_eis_samm">EIS-i lehelt</a>.
+            Otsuse teeb EIS. Enne taotluse esitamist ärge alustage tööd ega sõlmige siduvat lepingut.
           </p>
           <p>
             Kui te ei ole kindel, kas KüTS teid puudutab, alustage tasuta eelkontrollist. Kui küsimus on kiireloomuline,
             helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
           </p>
           <div class="inline-actions">
-            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Tehke tasuta eelkontroll</a>
+            <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Küsige tasuta eelkontrolli</a>
           </div>
           <p>Euroopa Liidu direktiivi (NIS2) kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
           <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
@@ -220,7 +222,7 @@ const schema = {
     <KyberEelkontroll page="kuts" />
 
     <div class="sticky-cta">
-      <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Tehke tasuta eelkontroll</a>
+      <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_sticky">Küsige tasuta eelkontrolli</a>
     </div>
 
     <Footer label="küberturvalisuse seadus (KüTS)" />

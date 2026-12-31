@@ -15,7 +15,10 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
     <div>
       <h2 id="vorm-pealkiri">Küsige tasuta eelkontrolli</h2>
       <p>Täitmine võtab umbes 5 minutit. Vastame ühe tööpäeva jooksul.</p>
-      <p>Selgitame, kas teie ettevõttel võib olla vaja esitada teatis Riigi Infosüsteemi Ametile. Soovitame kolme järgmist sammu.</p>
+      {page === "kuberturvalisuse-seadus" && (
+        <p>Hindame, kas peate esitama Riigi Infosüsteemi Ametile teatise. Soovitame kolme järgmist sammu.</p>
+      )}
+      <p>Kui vastus sõltub käibest, bilansimahust või kontsernist, küsime juurde.</p>
       <p>See on esmane hinnang, mitte ametlik otsus.</p>
     </div>
 

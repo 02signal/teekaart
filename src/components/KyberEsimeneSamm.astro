@@ -9,14 +9,15 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
 ---
 
 <div class="esimene-samm">
-  <p>Vaatame üle teie tegevusala ja ettevõtte suuruse. Selgitame, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik, ja soovitame kolme järgmist sammu.</p>
+  <p>Meie spetsialist vaatab üle teie tegevusala ja ettevõtte suuruse. Selgitame, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik, ja soovitame kolme järgmist sammu.</p>
   <div class="inline-actions">
     <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label={vormiSilt}>Küsige tasuta eelkontrolli</a>
   </div>
   <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
   <p class="text-link-row">
-    Soovite vastust kohe?
-    <a href={enesehindamine} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_algus_enesehindamine`}>Kontrollige ise 02ai.ee lehel</a>.
+    Soovite esmast vastust kohe?
+    <a href={enesehindamine} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_algus_enesehindamine`}>Tehke enesehindamine 02ai.ee lehel</a>.
+    E-posti aadressi pole vaja.
     Vastused jäävad teie brauserisse.
   </p>
   <p class="text-link-row">
@@ -26,14 +27,21 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
 </div>
 
 <script is:inline>
-  // Once the form is visible, the floating link should not cover its controls.
+  // Keep the mobile shortcut only where neither the form nor a primary link is in view.
   document.addEventListener("DOMContentLoaded", () => {
     const bar = document.querySelector(".sticky-cta");
     const section = document.getElementById("vorm");
     if (bar && section && "IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        bar.hidden = entry.isIntersecting;
-      }).observe(section);
+      const visible = new Set();
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        bar.hidden = visible.size > 0;
+      });
+      observer.observe(section);
+      document.querySelectorAll('main a.btn-primary[href="#vorm"]').forEach(link => observer.observe(link));
       bar.dataset.observed = "true";
     }
   });
