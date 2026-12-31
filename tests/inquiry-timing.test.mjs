@@ -153,6 +153,7 @@ for (const page of pages) {
       await tab.press();
       assert.equal(tab.emailLink.hidden, false);
       assert.match(tab.status.textContent, /Saatmist ei saanud kinnitada/);
+      assert.match(tab.status.textContent, /muutke vastust ja vajutage uuesti saatmisnuppu/);
       tab.advance(6000);
       tab.edit('company', '  Test  ');
       tab.edit('consent', '');

@@ -19,6 +19,12 @@ for (const [slug, label] of [['nis2', 'nis2_eelkontroll_hero'], ['kuts', 'kuts_e
     assert.match(hero, /vastus ühe tööpäeva jooksul/);
     assert.match(hero, /kolme järgmist sammu/);
     assert.match(hero, /Vastused jäävad teie brauserisse/);
+    assert.match(hero, /Meie spetsialist/);
+    assert.match(hero, /esmast vastust kohe/);
+    assert.match(hero, /enesehindamine 02ai\.ee lehel/);
+    assert.match(hero, /E-posti aadressi pole vaja/);
+    assert.doesNotMatch(page(slug), /tehke (tasuta )?eelkontroll/i);
+    assert.equal((page(slug).match(/>Küsige tasuta eelkontrolli<\/a>/g) || []).length, 4);
     const check = new URL(link('partner_site_click', `${slug}_algus_enesehindamine`));
     assert.equal(check.origin + check.pathname, 'https://02ai.ee/nis2/');
     assert.deepEqual(Object.fromEntries(check.searchParams), {
@@ -68,7 +74,9 @@ for (const slug of ['kuts', 'nis2']) {
       assert.ok(a.includes('data-track-label="' + slug + '_'), a);
     }
     const form = html.split('id="vorm"')[1].split('</section>')[0];
-    assert.match(form, /kolme järgmist sammu/);
+    assert.doesNotMatch(form, /kolme järgmist sammu/);
+    assert.match(form, /Kui vastus sõltub käibest, bilansimahust või kontsernist, küsime juurde/);
+    assert.match(form, /esmane hinnang, mitte ametlik otsus/);
     assert.match(form, /Vastame ühe tööpäeva jooksul/);
     assert.match(form, /<form id="lead-form" method="post"[^>]*data-form-name="teekaart_kyber_eelkontroll"/);
     assert.match(form, /name="consent" required/);
@@ -78,3 +86,12 @@ for (const slug of ['kuts', 'nis2']) {
     assert.ok(form.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length <= 160);
   });
 }
+
+test('the notification comes before the funding step and the application before work', () => {
+  const section = page('kuts').split('<h2>Järgmine samm</h2>')[1].split('</p>')[0];
+  assert.match(section, /teatis.*Riigi Infosüsteemi Ametile[\s\S]*EIS-i lehelt[\s\S]*Otsuse teeb EIS\. Enne taotluse esitamist ärge alustage tööd ega sõlmige siduvat lepingut/);
+});
+
+test('the privacy notice identifies the campaign source and separate self-check site', () => {
+  assert.match(page('privaatsus'), /lehe nime ja kampaania tunnuse[\s\S]*teisel veebilehel 02ai\.ee/);
+});

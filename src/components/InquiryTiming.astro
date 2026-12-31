@@ -32,7 +32,7 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
     // Match the receiver's email comparison without changing the submitted fields.
     return key === "email" ? value.toLowerCase() : value;
   }));
-  const uncertain = "Saatmist ei saanud kinnitada. Teie vastused on alles. Sama päringu saatmine on peatatud, et vältida topeltkirja. Kui te ühe tööpäeva jooksul vastust ei saa, kirjutage info@02signal.ai.";
+  const uncertain = "Saatmist ei saanud kinnitada. Teie vastused on alles. Sama päringut me teist korda ei saada. Kui soovite midagi parandada, muutke vastust ja vajutage uuesti saatmisnuppu. Kui te ühe tööpäeva jooksul vastust ei saa, kirjutage info@02signal.ai.";
   function sync() {
     if (sending) return;
     const held = unconfirmed.size > 0 && unconfirmed.has(answers(new FormData(form)));
