@@ -34,3 +34,21 @@ test('direct form destination repeats the outcome and the one-working-day reply 
   assert.match(form, /kolme järgmist sammu/);
   assert.match(form, /Vastame ühe tööpäeva jooksul/);
 });
+
+test('home route signs keep the original click labels and pass only the four fixed campaign tags', () => {
+  const home = page('');
+  assert.ok(home.includes('<link rel="canonical" href="https://teekaart.ee/"'));
+  const hero = home.split('class="route-signs"')[1].split('</div>')[0];
+  const signs = [...hero.matchAll(/<a\b[^>]*data-track-event="partner_site_click"[^>]*>/g)].map(([a]) => a);
+  assert.equal(signs.length, 3);
+  for (const brand of ['digiteekaart', 'digitaliseerimine', 'automatiseerimine']) {
+    const sign = signs.find(a => a.includes(`data-track-label="hero_sign_${brand}"`));
+    const url = new URL(sign.match(/href="([^"]+)"/)[1]);
+    assert.equal(url.origin + url.pathname, `https://${brand}.ee/`);
+    assert.deepEqual([...url.searchParams], [
+      ['utm_source', 'teekaart.ee'], ['utm_medium', 'ristviide'],
+      ['utm_campaign', 'suunamine'], ['utm_content', `hero_${brand}`]
+    ]);
+  }
+  assert.match(hero, /href="#kontakt"[^>]*data-track-label="hero_sign_unknown"/);
+});

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 // Form pages: phone is optional with one fixed label; a form left open over 24 h
 // shows the server text, keeps the typed data and gets a fresh timestamp.
@@ -41,4 +42,45 @@ test('teekaart home form forwards name and phone inside the request summary, cli
 
 test('inquiry promise is one working day everywhere on the form pages', () => {
   for (const page of FORM_PAGES) assert.doesNotMatch(read(page), /(?<!\d)2 tööpäev/, page);
+});
+
+test('POST fallback and a working email link until the handler is attached, then one request at a time', async () => {
+  for (const page of FORM_PAGES) {
+    const src = read(page);
+    assert.match(src, /<form id="lead-form" method="post"/, page);
+    assert.match(src, /<button [^>]*type="submit" disabled>/, page);
+    assert.match(src, /id="form-email-option">[^<]*<a href=\{emailHref\}/, page);
+    const script = src.split('<script is:inline define:vars={{ emailHref }}>')[1].split('</script>')[0];
+    const button = { disabled: true }, fallback = { hidden: false }, requests = [];
+    let submit;
+    const form = {
+      querySelector: () => button,
+      addEventListener(type, fn) {
+        assert.equal(type, 'submit');
+        assert.equal(button.disabled, true);
+        submit = fn;
+      }
+    };
+    runInNewContext(script, {
+      document: {
+        querySelector: s => ({ '#lead-form': form, '#form-status': {} })[s],
+        getElementById: s => s === 'form-email-option' ? fallback : null
+      },
+      window: {}, FormData: class { get() { return ''; } },
+      fetch: async (url, opts) => {
+        requests.push([url, opts.method]);
+        return { status: 429, json: async () => ({}) };
+      }
+    });
+    assert.equal(button.disabled, false);
+    assert.equal(fallback.hidden, true);
+    let stopped = 0;
+    const event = { preventDefault() { stopped++; } };
+    const first = submit(event);
+    assert.equal(button.disabled, true);
+    await Promise.all([first, submit(event)]);
+    assert.equal(stopped, 2);
+    assert.deepEqual(requests, [['/api/subscribe', 'POST']]);
+    assert.equal(button.disabled, false, 'retry after a rate limit');
+  }
 });

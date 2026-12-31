@@ -255,7 +255,7 @@ const schema = {
           </div>
 
           <div class="lead-card">
-            <form id="lead-form" data-site-lead-form data-form-name="teekaart_kyber_perearst" data-source-site="teekaart.ee">
+            <form id="lead-form" method="post" data-site-lead-form data-form-name="teekaart_kyber_perearst" data-source-site="teekaart.ee">
               <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
               <Turnstile />
               <div class="form-grid">
@@ -313,7 +313,7 @@ const schema = {
                 <input type="checkbox" name="consent" required />
                 <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks ja pakkumise tegemiseks.</span>
               </label>
-              <button class="btn btn-primary" type="submit">Saada pakkumise päring</button>
+              <button class="btn btn-primary" type="submit" disabled>Saada pakkumise päring</button>
               <p class="form-note">
                 Ärge kirjutage vormi patsientide andmeid. Vastame ühe tööpäeva jooksul.
                 Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
@@ -321,6 +321,9 @@ const schema = {
               </p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
+            <p class="form-note" id="form-email-option">
+              Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -386,8 +389,10 @@ const schema = {
         window.location.href = `${emailHref}&body=${body}`;
       };
 
+      const submitButton = form?.querySelector('button[type="submit"]');
       form?.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!submitButton || submitButton.disabled) return;
         const formData = new FormData(form);
         if (formData.get("website")) return;
 
@@ -404,6 +409,7 @@ const schema = {
         };
 
         track("lead_form_submit_attempt", { company_size: data.employees });
+        submitButton.disabled = true;
         statusEl.textContent = "Saadan...";
 
         try {
@@ -444,8 +450,14 @@ const schema = {
           // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
           statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
           mailFallback(data);
+        } finally {
+          submitButton.disabled = false;
         }
       });
+      if (submitButton) {
+        submitButton.disabled = false;
+        document.getElementById("form-email-option").hidden = true;
+      }
     </script>
   </body>
 </html>

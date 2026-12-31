@@ -132,9 +132,9 @@ const schema = {
             <a class="btn btn-secondary" href="tel:+37258180435" data-track-event="phone_click" data-track-label="hero_phone">Helista +372 5818 0435</a>
           </div>
           <div class="route-signs" aria-label="Võimalikud järgmised teed">
-            <a href="https://digiteekaart.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_digiteekaart">Toetus ja digiteekaart</a>
-            <a href="https://digitaliseerimine.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_digitaliseerimine">Paber, Excel, vana tarkvara</a>
-            <a href="https://automatiseerimine.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_automatiseerimine">Korduv töö automaatseks</a>
+            <a href="https://digiteekaart.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_digiteekaart" data-track-event="partner_site_click" data-track-label="hero_sign_digiteekaart">Toetus ja digiteekaart</a>
+            <a href="https://digitaliseerimine.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_digitaliseerimine" data-track-event="partner_site_click" data-track-label="hero_sign_digitaliseerimine">Paber, Excel, vana tarkvara</a>
+            <a href="https://automatiseerimine.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_automatiseerimine" data-track-event="partner_site_click" data-track-label="hero_sign_automatiseerimine">Korduv töö automaatseks</a>
             <a href="#kontakt" data-track-event="cta_click" data-track-label="hero_sign_unknown">Ei tea, kust alustada</a>
           </div>
           <div class="proof">
@@ -420,7 +420,7 @@ const schema = {
           </div>
 
           <div class="lead-card">
-            <form id="lead-form" data-site-lead-form data-source-site="teekaart.ee">
+            <form id="lead-form" method="post" data-site-lead-form data-source-site="teekaart.ee">
               <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
               <Turnstile />
               <div class="form-grid">
@@ -474,10 +474,13 @@ const schema = {
                 <input type="checkbox" name="consent" required />
                 <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks.</span>
               </label>
-              <button class="btn btn-primary" type="submit">Saada päring</button>
+              <button class="btn btn-primary" type="submit" disabled>Saada päring</button>
               <p class="form-note">Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.</p>
               <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
+            <p class="form-note" id="form-email-option">
+              Kui saatmisnupp ei tööta, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -655,8 +658,10 @@ const schema = {
         payload.goal ? `Soovitud seis 3 kuu pärast: ${payload.goal}` : null
       ].filter(Boolean);
 
+      const submitButton = form?.querySelector('button[type="submit"]');
       form?.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!submitButton || submitButton.disabled) return;
         const formData = new FormData(form);
         if (formData.get("website")) return;
 
@@ -682,6 +687,7 @@ const schema = {
           company_size: payload.size
         });
 
+        submitButton.disabled = true;
         statusEl.textContent = "Saadan...";
 
         try {
@@ -743,8 +749,14 @@ const schema = {
           // back to mailto" instead of a false conversion.
           statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
           mailFallback(payload);
+        } finally {
+          submitButton.disabled = false;
         }
       });
+      if (submitButton) {
+        submitButton.disabled = false;
+        document.getElementById("form-email-option").hidden = true;
+      }
     </script>
   </body>
 </html>
