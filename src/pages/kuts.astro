@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
+import KyberEsimeneSamm from "../components/KyberEsimeneSamm.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
 import { websiteId, websiteNode } from "../data/website";
@@ -12,10 +13,10 @@ const riaUrl = "https://www.ria.ee/uudised/uuest-aastast-laienes-kuberturvalisus
 const eisUrl = "https://eis.ee/teenused/kuberturbe-tostmine-nis2/";
 const title = "KüTS: küberturvalisuse seadus lihtsalt | Teekaart.ee";
 const description =
-  "KüTS on küberturvalisuse seadus. Lühike selgitus ettevõtte juhile: kellele see kehtib, mida teha ja kuidas tasuta eelkontrolli teha.";
+  "KüTS ehk küberturvalisuse seadus ettevõtte juhile. Millal võib olla vaja esitada teatis? Kontrollige ise või küsige tasuta eelkontrolli.";
 const h1 = "KüTS ehk küberturvalisuse seadus lihtsas keeles";
 const intro =
-  "KüTS on küberturvalisuse seadus. See paneb teatud tegevusalade ettevõtetele turvameetmete ja teavitamise kohustused. Seadus laienes 01.01.2026 paljudele uutele ettevõtetele.";
+  "KüTS on küberturvalisuse seadus. Kõigepealt kontrollige, kas teie ettevõtte tegevusala on seaduses nimetatud. Kontsernis võivad arvesse minna ka teiste ettevõtete andmed.";
 
 // Iga vastus on ka nähtav tekst sõna-sõnalt (FAQPage). Lingid on vastuse järel eraldi.
 type FaqLink = { href: string; text: string; label: string; cls?: string; external?: boolean };
@@ -149,10 +150,7 @@ const schema = {
           <span class="kicker">Küberturvalisuse seadus</span>
           <h1>{h1}</h1>
           <p class="lead">{intro}</p>
-          <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll">Tehke tasuta eelkontroll</a>
-          </div>
-          <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
+          <KyberEsimeneSamm leht="kuts" />
           <p class="text-link-row">Perearstikeskus? <a href="/kuberturvalisuse-seadus/perearstikeskus/" data-track-event="cta_click" data-track-label="kuts_perearst_hero">Perearstikeskuse leht</a></p>
 
           <div class="check-box">
@@ -196,18 +194,14 @@ const schema = {
             <li>esmane vastus, kas riigi toetus küberturbe teekaardile (5000 €) võib sobida;</li>
             <li>kolm järgmist sammu.</li>
           </ul>
-          <p>
-            Eelkontroll on tasuta. See sobib ettevõttele, kes ei tea, kas seadus teda puudutab, ja tahab lühikest, selget vastust.
-            See ei sobi sellele, kes ootab õigusnõu või ametlikku otsust.
-          </p>
+          <p>Eelkontroll on esmane hinnang. Õigusnõu küsige juristilt.</p>
 
           <KyberAbi leht="kuts" />
 
           <h2>Järgmine samm</h2>
           <p>
-            Eelkontrolli vastus ei ole ametlik otsus. Lõpliku vastuse annavad seadus ja Riigi Infosüsteemi Amet. Kui kohustus
-            on teile selge, võib järgmine samm olla ametlik küberturbe teekaart, mille koostab määruses nõutud pädevusega ekspert.
-            Toetuse tingimused vaadake <a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kuts_eis_samm">EIS-i lehelt</a>. Kui tegevusala on tervishoid, vaadake perearstikeskuse lehte.
+            Kui kohustus on selge, kontrollige küberturbe teekaardi toetuse tingimusi
+            <a href={eisUrl} rel="noopener" data-track-event="cta_click" data-track-label="kuts_eis_samm">EIS-i lehelt</a>.
           </p>
           <p>
             Kui te ei ole kindel, kas KüTS teid puudutab, alustage tasuta eelkontrollist. Kui küsimus on kiireloomuline,

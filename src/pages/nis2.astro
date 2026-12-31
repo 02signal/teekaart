@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
+import KyberEsimeneSamm from "../components/KyberEsimeneSamm.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
 import { websiteId, websiteNode } from "../data/website";
@@ -14,11 +15,11 @@ const aiUrl =
   "https://02ai.ee/tehisaru-kuberturve/?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=nis2";
 const title = "NIS2 Eestis: kes peab nõudeid täitma? | Teekaart.ee";
 const description =
-  "NIS2 on EL direktiiv, Eestis kehtib see küberturvalisuse seadusena. Vaadake, kes peab nõudeid täitma, mida teha kõigepealt ja kus tasuta kontrollida.";
+  "Kas NIS2 nõuded võivad teie ettevõtet Eestis puudutada? Kontrollige ise kohe või küsige tasuta eelkontrolli. Vastame ühe tööpäeva jooksul.";
 const h1 = "NIS2 Eestis: kes peab nõudeid täitma?";
 
 const lyhidalt =
-  "NIS2 on Euroopa Liidu direktiiv (EL) 2022/2555, mis on Eestis üle võetud küberturvalisuse seadusega; seaduse muudatused jõustusid 01.01.2026. Seadus puudutab seaduses nimetatud tegevusalade ettevõtteid, näiteks tootmine, energia, transport ja IT-haldusteenus. Olulise üksuse lävi on vähemalt 50 töötajat ning aastabilansimaht või aastakäive üle 10 miljoni euro. Mõnel tegevusalal suuruse tingimust ei ole. Kõigepealt tehke tasuta eelkontroll, et saada esmane vastus, kas seadus võib teie ettevõttele kehtida. Kui seadus teie ettevõttele kehtib, tuleb Riigi Infosüsteemi Ametile esitada teatis kolme kuu jooksul.";
+  "Eestis on NIS2 nõuded kirjas küberturvalisuse seaduses (KüTS). Alustage sellest, millist teenust või toodet teie ettevõte pakub. Töötajate arvust üksi ei piisa, et otsustada, kas nõuded teid puudutavad.";
 
 type FaqItem = { q: string; a: string };
 const faq: FaqItem[] = [
@@ -123,10 +124,7 @@ const schema = {
           <h1>{h1}</h1>
           <h2>Lühidalt</h2>
           <p class="lead">{lyhidalt}</p>
-          <div class="inline-actions">
-            <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label="nis2_eelkontroll_hero">Tehke tasuta eelkontroll</a>
-          </div>
-          <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
+          <KyberEsimeneSamm leht="nis2" />
 
           <div class="check-box">
             <h2>Kas see puudutab teid?</h2>

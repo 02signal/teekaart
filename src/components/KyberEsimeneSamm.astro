@@ -1,0 +1,26 @@
+---
+interface Props {
+  leht: "nis2" | "kuts";
+}
+
+const { leht } = Astro.props;
+const vormiSilt = leht === "nis2" ? "nis2_eelkontroll_hero" : "kuts_eelkontroll";
+const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=${leht}_algus`;
+---
+
+<div class="esimene-samm">
+  <p>Vaatame üle teie tegevusala ja ettevõtte suuruse. Selgitame, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik, ja soovitame kolme järgmist sammu.</p>
+  <div class="inline-actions">
+    <a class="btn btn-primary" href="/kuberturvalisuse-seadus/#vorm" data-track-event="cta_click" data-track-label={vormiSilt}>Küsige tasuta eelkontrolli</a>
+  </div>
+  <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
+  <p class="text-link-row">
+    Soovite vastust kohe?
+    <a href={enesehindamine} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_algus_enesehindamine`}>Kontrollige ise 02ai.ee lehel</a>.
+    Vastused jäävad teie brauserisse.
+  </p>
+  <p class="text-link-row">
+    Teatis on juba esitatud?
+    <a href="/kuberturbe-toetus/" data-track-event="cta_click" data-track-label={`${leht}_algus_toetus`}>Vaadake küberturbe toetuse tingimusi ja taotlemise järjekorda</a>.
+  </p>
+</div>
