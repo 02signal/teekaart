@@ -529,7 +529,7 @@ const schema = {
           payload.problem,
           "",
           "Attribution:",
-          `Landing: ${payload.attribution?.landingPage || "-"}`,
+          `Landing: ${payload.attribution?.landingPath || "-"}`,
           `UTM source: ${payload.attribution?.utm_source || "-"}`,
           `UTM campaign: ${payload.attribution?.utm_campaign || "-"}`,
           `Last CTA: ${payload.lastCta?.cta_label || "-"}`

@@ -11,32 +11,49 @@ const brand = "teekaart";
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Teekaart.ee LLM summary" />
 <link rel="alternate" type="application/json" href="/site-profile.json" title="Teekaart.ee machine-readable profile" />
 
-{umamiWebsiteId ? (
-  <script
-    is:inline
-    defer
-    src={`${umamiHost}/script.js`}
-    data-website-id={umamiWebsiteId}
-  ></script>
-) : null}
-
 <script is:inline define:vars={{ brand }}>
   (() => {
-    const attributionKey = "teekaart:attribution";
-    const lastCtaKey = "teekaart:last_cta";
-    const campaignKeys = [
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_term",
-      "utm_content",
-      "gclid",
-      "gbraid",
-      "wbraid",
-      "msclkid",
-      "fbclid",
-      "li_fat_id"
-    ];
+    const attributionKey = "teekaart:attribution:v2";
+    const lastCtaKey = "teekaart:last_cta:v2";
+    // A campaign is a tuple. A move between campaigns must never carry
+    // an old creative into the next ad, even when a new tag is incomplete.
+    const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+    const clickKeys = ["gclid", "gbraid", "wbraid", "msclkid", "fbclid", "li_fat_id"];
+    const readTags = (params) => {
+      const tags = {};
+      for (const key of campaignKeys) {
+        const values = params.getAll(key);
+        if (values.length > 1) return {};
+        if (values.length && !/^[a-z0-9._-]{1,64}$/i.test(values[0])) return {};
+        if (values.length) tags[key] = values[0];
+      }
+      return tags;
+    };
+
+    // Umami also sends its own page URL. Retain the UTM filters used in
+    // aggregate reports but omit click identifiers and unrelated URL data.
+    const reportUrl = (value, page = false) => {
+      if (!value) return "";
+      try {
+        const u = new URL(value, window.location.href);
+        if (!["https:", "http:"].includes(u.protocol)) return "";
+        const search = page ? new URLSearchParams(readTags(u.searchParams)).toString() : "";
+        return (value.startsWith("/") && !value.startsWith("//") ? "" : u.origin)
+          + u.pathname + (search ? "?" + search : "");
+      } catch { return ""; }
+    };
+    window.teekaartBeforeSend = (_type, data) => {
+      if (!data || typeof data !== "object") return data;
+      const clean = { ...data };
+      if (clean.url) clean.url = reportUrl(clean.url, true);
+      if (clean.referrer) {
+        try {
+          const ref = reportUrl(clean.referrer);
+          clean.referrer = ref ? new URL(ref, window.location.href).origin + "/" : "";
+        } catch { clean.referrer = ""; }
+      }
+      return clean;
+    };
 
     const safeJsonRead = (key) => {
       try {
@@ -65,38 +82,26 @@ const brand = "teekaart";
 
     const captureAttribution = () => {
       const params = new URLSearchParams(window.location.search);
-      const current = safeJsonRead(attributionKey);
-      const now = new Date().toISOString();
-
-      if (!current.landingPage) {
-        current.landingPage = window.location.href;
-        current.landingPath = `${window.location.pathname}${window.location.search}`;
-        current.firstReferrer = document.referrer || "";
-        current.referrerHost = referrerHost(document.referrer);
-        current.firstSeenAt = now;
-      }
-
-      current.currentPage = window.location.href;
-      current.currentPath = `${window.location.pathname}${window.location.search}`;
-      current.lastSeenAt = now;
-
-      let hasCampaignValue = false;
-      campaignKeys.forEach((key) => {
-        const value = params.get(key);
-        if (!value) return;
-        hasCampaignValue = true;
-        current[key] = value;
-      });
-
-      if (hasCampaignValue) {
-        current.campaignCapturedAt = now;
-      }
-
+      const prev = safeJsonRead(attributionKey);
+      const ref = referrerHost(document.referrer);
+      // Do not award a fresh, untagged visit to an earlier ad in this tab.
+      // With an absent/blocked referrer the original source is unknown.
+      const internal = ref && [window.location.hostname, "www.teekaart.ee", "teekaart.ee"].includes(ref);
+      const newSource = !internal || [...campaignKeys, ...clickKeys, "utm_term"].some(k => params.has(k));
+      if (newSource) safeJsonWrite(lastCtaKey, {});
+      const current = newSource || !prev.landingPath ? {
+        landingPath: window.location.pathname,
+        referrerHost: internal ? "" : ref,
+        ...readTags(params),
+        click_id_type: clickKeys.find(k => params.has(k)) || ""
+      } : prev;
       safeJsonWrite(attributionKey, current);
       return current;
     };
 
-    const getAttribution = () => captureAttribution();
+    // Snapshot once per document. Repeated reads must not erase the CTA.
+    const attributionSnapshot = captureAttribution();
+    const getAttribution = () => ({ ...attributionSnapshot });
     const getLastCta = () => safeJsonRead(lastCtaKey);
     const compactAttribution = () => {
       const attribution = getAttribution();
@@ -108,14 +113,11 @@ const brand = "teekaart";
         utm_medium: attribution.utm_medium || "",
         utm_campaign: attribution.utm_campaign || "",
         utm_content: attribution.utm_content || "",
-        utm_term: attribution.utm_term || "",
-        click_id_type: attribution.gclid ? "gclid" : attribution.msclkid ? "msclkid" : attribution.fbclid ? "fbclid" : attribution.li_fat_id ? "li_fat_id" : "",
+        click_id_type: attribution.click_id_type || "",
         last_cta_label: lastCta.cta_label || "",
         last_cta_event: lastCta.event_name || ""
       };
     };
-
-    captureAttribution();
 
     const track = (eventName, params = {}) => {
       // Optional page code (body[data-leht-kood]) so one landing page can be
@@ -198,11 +200,12 @@ const brand = "teekaart";
       // Only a real cross-brand (or fully external) handoff gets stamped -
       // same-brand internal navigation should not claim to be one.
       const targetBrand = resolveTargetBrand(target);
+      const href = target instanceof HTMLAnchorElement ? reportUrl(target.href) : "";
       const cta = {
         event_name: eventName,
         cta_label: target.getAttribute("data-track-label") || target.textContent?.trim() || "",
-        cta_href: target instanceof HTMLAnchorElement ? target.href : "",
-        cta_path: target instanceof HTMLAnchorElement ? `${target.pathname}${target.search}${target.hash}` : "",
+        cta_href: href,
+        cta_path: href ? target.pathname : "",
         clicked_at: new Date().toISOString()
       };
       safeJsonWrite(lastCtaKey, cta);
@@ -228,3 +231,13 @@ const brand = "teekaart";
     });
   })();
 </script>
+
+{umamiWebsiteId ? (
+  <script
+    is:inline
+    defer
+    src={`${umamiHost}/script.js`}
+    data-website-id={umamiWebsiteId}
+    data-before-send="teekaartBeforeSend"
+  ></script>
+) : null}

@@ -42,5 +42,8 @@ test('every page with analytics carries the Umami script', { skip: (!built && 'd
     const html = fs.readFileSync(f, 'utf8');
     if (!html.includes('href="/llms.txt"')) continue; // emitted by Analytics component
     assert.match(html, /data-website-id=/, `Umami script missing in ${f}`);
+    assert.match(html, /data-before-send="teekaartBeforeSend"/, f);
+    const hook = html.indexOf('window.teekaartBeforeSend =');
+    assert.ok(hook >= 0 && hook < html.indexOf('data-before-send='), f);
   }
 });
