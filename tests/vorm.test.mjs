@@ -50,7 +50,8 @@ test('POST fallback and a working email link until the handler is attached, then
     const button = { disabled: true }, fallback = { hidden: false }, requests = [];
     let submit;
     const form = {
-      teekaartTiming: { startedAt: Date.now(), ready: () => true },
+      teekaartTiming: { startedAt: Date.now(), ready: () => true,
+        begin() { button.disabled = true; }, finish() { button.disabled = false; } },
       querySelector: () => button,
       addEventListener(type, fn) {
         assert.equal(type, 'submit');

@@ -689,7 +689,7 @@ const schema = {
           company_size: payload.size
         });
 
-        submitButton.disabled = true;
+        timing.begin();
         statusEl.textContent = "Saadan...";
 
         try {
@@ -720,7 +720,7 @@ const schema = {
           const responseBody = await response.json().catch(() => null);
           window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
           if (response.status === 400 && responseBody?.code === "form_stale") {
-            timing.renew();
+            timing.renew(response);
             return;
           }
           if (response.status === 429) {
@@ -732,6 +732,7 @@ const schema = {
             return;
           }
           if (!response.ok || !responseBody?.ok) throw new Error(`AMOS capture failed: ${response.status}`);
+          if (!timing.timeValid(response, formData)) return;
 
           track("lead_form_submit", {
             form_name: "teekaart_suunav_paring",
@@ -749,7 +750,7 @@ const schema = {
           statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
           mailFallback(payload);
         } finally {
-          submitButton.disabled = false;
+          timing.finish();
         }
       });
       if (submitButton && timing) {

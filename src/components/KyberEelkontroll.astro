@@ -187,7 +187,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
     };
 
     track("lead_form_submit_attempt", { company_size: data.employees });
-    submitButton.disabled = true;
+    timing.begin();
     statusEl.textContent = "Saadan...";
 
     try {
@@ -209,7 +209,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
       const responseBody = await response.json().catch(() => null);
       window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
       if (response.status === 400 && responseBody?.code === "form_stale") {
-        timing.renew();
+        timing.renew(response);
         return;
       }
       if (response.status === 429) {
@@ -217,6 +217,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
         return;
       }
       if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
+      if (!timing.timeValid(response, formData)) return;
 
       track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
       form.reset();
@@ -233,7 +234,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
       statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
       mailFallback(data);
     } finally {
-      submitButton.disabled = false;
+      timing.finish();
       if (!form.hidden && statusEl.textContent) {
         statusEl.scrollIntoView?.({ block: "nearest", behavior: "instant" });
       }

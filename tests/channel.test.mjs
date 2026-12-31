@@ -48,9 +48,10 @@ function tab() {
       addEventListener: (key, fn) => { listeners[key] = fn; }
     };
     const window = { location, dispatchEvent() {}, umami: { track: (name, data) => events.push({ name, data }) } };
+    const opened = Date.UTC(2026, 0, 1);
     let elapsed = 0;
     const sandbox = {
-      Date: class extends Date { static now() { return elapsed; } },
+      Date: class extends Date { static now() { return opened + elapsed; } },
       document, window, URL, URLSearchParams, Element, HTMLAnchorElement, CustomEvent: class {},
       FormData: class { get(key) { return key === 'company' ? 'FORM_FIXTURE' : ''; } },
       fetch: async (url, opts) => {
@@ -59,7 +60,7 @@ function tab() {
         const expected = process.env.PUBLIC_TEEKAART_SOURCE_PAGE === '1' && tag
           ? '/api/kyber/' + tag : '/api/subscribe';
         requests.push({ url, expected, body: JSON.parse(opts.body) });
-        return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        return { ok: true, status: 200, headers: new Headers({ 'x-form-time': String(opened + elapsed) }), json: async () => ({ ok: true }) };
       }
     };
     forbidStorage(window, sandbox, accesses);

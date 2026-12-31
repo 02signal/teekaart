@@ -158,3 +158,44 @@ test('Vercel adapter and Pages Function agree on the same input', async () => {
   assert.deepEqual(await result(g), await viaVercel(null, 'GET'));
   assert.deepEqual(await result(await post('{bad')), await viaVercel('{bad'));
 });
+
+for (const adapter of ['Pages', 'Vercel']) {
+  test(adapter + ' samples the clock before validation for all POST replies, including silent drops', async t => {
+    const epoch = Date.UTC(2026, 0, 1);
+    let time;
+    t.mock.method(Date, 'now', () => time);
+    globalThis.fetch = async (_, opts) => {
+      calls.push(JSON.parse(opts.body));
+      time += 1400;
+      return { ok: true, status: 202 };
+    };
+    const headers = { 'x-form-time': '123' };
+    const send = async payload => {
+      time = epoch;
+      const body = JSON.stringify({ ...base(), form_ts: epoch - 3000, checkedAt: 123, ...payload });
+      if (adapter === 'Pages') return onRequestPost({
+        request: new Request(URL_, { method: 'POST', headers, body }), env: env()
+      });
+      const res = {
+        headers: new Headers(), setHeader(k, v) { this.headers.set(k, v); },
+        status(code) { this.code = code; return this; }, json(value) { this.value = value; }
+      };
+      await vercelHandler({ method: 'POST', headers, body }, res);
+      return new Response(JSON.stringify(res.value), { headers: res.headers, status: res.code });
+    };
+    let accepted;
+    for (const patch of [{}, { website: 'bot' }, { form_ts: undefined }, { form_ts: epoch - 2999 }, { form_ts: epoch + 360000 }]) {
+      const response = await send(patch);
+      assert.equal(response.headers.get('x-form-time'), String(epoch));
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      const reply = [response.status, Object.fromEntries(response.headers), await response.text()];
+      accepted ??= reply;
+      assert.deepEqual(reply, accepted);
+    }
+    assert.equal(calls.length, 1);
+    for (const key of ['form_ts', 'checkedAt', 'x-form-time']) assert.ok(!(key in calls[0]));
+    const rejected = await send({ email: '' });
+    assert.equal(rejected.status, 400);
+    assert.equal(rejected.headers.get('x-form-time'), String(epoch));
+  });
+}

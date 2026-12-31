@@ -8,6 +8,36 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
   const status = document.querySelector("#form-status");
   let startedAt = Date.now();
   let waiting = false;
+  let retryTick = null;
+  let localStart = startedAt;
+  let sending = false;
+  const sample = response => {
+    const value = response?.headers?.get("x-form-time");
+    return /^[1-9]\d{12}$/.test(value || "") ? Number(value) : null;
+  };
+
+  function start(serverTime = null) {
+    localStart = Date.now();
+    startedAt = serverTime ?? localStart;
+    retryTick = serverTime !== null && typeof window.performance?.now === "function"
+      ? window.performance.now() : null;
+  }
+
+  // Keep unresolved answers in this document only. Ignore consent, tracking and widget state.
+  const unconfirmed = new Set();
+  const fields = ["company", "email", "name", "phone", "mainPain", "size", "problem", "goal",
+    "regcode", "employees", "activity", "role", "notified", "lists"];
+  const answers = data => JSON.stringify(fields.map(key => String(data.get(key) || "").trim().replace(/\s+/g, " ")));
+  const uncertain = "Saatmist ei saanud kinnitada. Teie vastused on alles. Sama päringu saatmine on peatatud, et vältida topeltkirja. Kui te ühe tööpäeva jooksul vastust ei saa, kirjutage info@02signal.ai.";
+  function sync() {
+    if (sending) return;
+    const held = unconfirmed.size > 0 && unconfirmed.has(answers(new FormData(form)));
+    button.disabled = held;
+    if (held) status.textContent = uncertain;
+    else if (status.textContent === uncertain) status.textContent = "";
+    const email = document.getElementById("form-email-option");
+    if (email) email.hidden = !held;
+  }
 
   // Keep the button focusable. Both keyboard and pointer submissions use ready().
   // The timer only updates the message. It never submits or resets the form.
@@ -23,20 +53,54 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
     }, delay);
   }
 
-  function renew(clockChanged = false) {
-    startedAt = Date.now();
+  function renew(response, clockChanged = false) {
+    start(sample(response));
     wait(clockChanged ? "Seadme kellaaeg muutus." : "Vorm oli liiga kaua avatud.", MIN_FILL_MS);
   }
 
   if (form && button && status) {
+    // If the submit handler never loads, keep the fallback link and disabled button.
+    const onEdit = () => { if (unconfirmed.size > 0) sync(); };
+    form.addEventListener("input", onEdit);
+    form.addEventListener("change", onEdit);
     form.teekaartTiming = {
       get startedAt() { return startedAt; },
       renew,
+      begin() {
+        sending = true;
+        button.disabled = true;
+      },
+      finish() {
+        sending = false;
+        sync();
+      },
+      // A silent reply can have the same body as a successful request.
+      // Measure a fresh interval from receipt, never from dispatch.
+      timeValid(response, submitted) {
+        const checkedAt = sample(response);
+        if (checkedAt === null || checkedAt - startedAt > MAX_FILL_MS) {
+          unconfirmed.add(answers(submitted));
+          status.textContent = uncertain;
+          status.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+          return false;
+        }
+        if (checkedAt - startedAt < MIN_FILL_MS) {
+          start(checkedAt);
+          wait("Seadme kell näitab teist aega.", MIN_FILL_MS);
+          return false;
+        }
+        start();
+        return true;
+      },
       ready() {
-        if (waiting) return false;
-        const elapsed = Date.now() - startedAt;
+        if (waiting || sending) return false;
+        if (unconfirmed.size > 0) {
+          sync();
+          if (button.disabled) return false;
+        }
+        const elapsed = retryTick === null ? Date.now() - localStart : window.performance.now() - retryTick;
         if (elapsed < 0 || elapsed > MAX_FILL_MS) {
-          renew(elapsed < 0);
+          renew(null, elapsed < 0);
           window.turnstile?.reset();
           return false;
         }
