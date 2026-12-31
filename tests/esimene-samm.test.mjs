@@ -19,7 +19,7 @@ for (const [slug, label] of [['nis2', 'nis2_eelkontroll_hero'], ['kuts', 'kuts_e
     assert.match(hero, /vastus ühe tööpäeva jooksul/);
     assert.match(hero, /kolme järgmist sammu/);
     assert.match(hero, /Vastused jäävad teie brauserisse/);
-    assert.match(hero, /Meie spetsialist/);
+    assert.match(hero, /Inimene vaatab üle/);
     assert.match(hero, /esmast vastust kohe/);
     assert.match(hero, /enesehindamine 02ai\.ee lehel/);
     assert.match(hero, /E-posti aadressi pole vaja/);
