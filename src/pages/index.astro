@@ -1,6 +1,7 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Turnstile from "../components/Turnstile.astro";
+import InquiryTiming from "../components/InquiryTiming.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
 import { websiteNode } from "../data/website";
@@ -132,9 +133,9 @@ const schema = {
             <a class="btn btn-secondary" href="tel:+37258180435" data-track-event="phone_click" data-track-label="hero_phone">Helista +372 5818 0435</a>
           </div>
           <div class="route-signs" aria-label="Võimalikud järgmised teed">
-            <a href="https://digiteekaart.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_digiteekaart">Toetus ja digiteekaart</a>
-            <a href="https://digitaliseerimine.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_digitaliseerimine">Paber, Excel, vana tarkvara</a>
-            <a href="https://automatiseerimine.ee/" data-track-event="partner_site_click" data-track-label="hero_sign_automatiseerimine">Korduv töö automaatseks</a>
+            <a href="https://digiteekaart.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_digiteekaart" data-track-event="partner_site_click" data-track-label="hero_sign_digiteekaart">Toetus ja digiteekaart</a>
+            <a href="https://digitaliseerimine.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_digitaliseerimine" data-track-event="partner_site_click" data-track-label="hero_sign_digitaliseerimine">Paber, Excel, vana tarkvara</a>
+            <a href="https://automatiseerimine.ee/?utm_source=teekaart.ee&amp;utm_medium=ristviide&amp;utm_campaign=suunamine&amp;utm_content=hero_automatiseerimine" data-track-event="partner_site_click" data-track-label="hero_sign_automatiseerimine">Korduv töö automaatseks</a>
             <a href="#kontakt" data-track-event="cta_click" data-track-label="hero_sign_unknown">Ei tea, kust alustada</a>
           </div>
           <div class="proof">
@@ -420,7 +421,7 @@ const schema = {
           </div>
 
           <div class="lead-card">
-            <form id="lead-form" data-site-lead-form data-source-site="teekaart.ee">
+            <form id="lead-form" method="post" data-site-lead-form data-source-site="teekaart.ee">
               <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
               <Turnstile />
               <div class="form-grid">
@@ -474,10 +475,13 @@ const schema = {
                 <input type="checkbox" name="consent" required />
                 <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks.</span>
               </label>
-              <button class="btn btn-primary" type="submit">Saada päring</button>
+              <button class="btn btn-primary" aria-describedby="form-status" type="submit" disabled>Saada päring</button>
+              <p class="status-text" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
               <p class="form-note">Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.</p>
-              <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
+            <p class="form-note" id="form-email-option">
+              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -485,9 +489,10 @@ const schema = {
 
     <Footer />
 
+    <InquiryTiming />
     <script is:inline define:vars={{ emailHref }}>
       const form = document.querySelector("#lead-form");
-      let formLoadedAt = Date.now();
+      const timing = form?.teekaartTiming;
       const statusEl = document.querySelector("#form-status");
 
       const getAttribution = () => {
@@ -526,15 +531,15 @@ const schema = {
           payload.problem,
           "",
           "Attribution:",
-          `Landing: ${payload.attribution?.landingPage || "-"}`,
+          `Landing: ${payload.attribution?.landingPath || "-"}`,
           `UTM source: ${payload.attribution?.utm_source || "-"}`,
           `UTM campaign: ${payload.attribution?.utm_campaign || "-"}`,
           `Last CTA: ${payload.lastCta?.cta_label || "-"}`
         ].join("\n");
       };
 
-      const mailFallback = (payload) => {
-        const body = encodeURIComponent(toPlainText(payload));
+      const mailFallback = (payload, receiptNote = "") => {
+        const body = encodeURIComponent([receiptNote, toPlainText(payload)].filter(Boolean).join("\n"));
         window.location.href = `${emailHref}&body=${body}`;
       };
 
@@ -655,12 +660,8 @@ const schema = {
         payload.goal ? `Soovitud seis 3 kuu pärast: ${payload.goal}` : null
       ].filter(Boolean);
 
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const formData = new FormData(form);
-        if (formData.get("website")) return;
-
-        const payload = {
+      const answersFor = (formData) => {
+        return {
           source_site: "teekaart.ee",
           submitted_at: new Date().toISOString(),
           company: String(formData.get("company") || "").trim(),
@@ -675,6 +676,20 @@ const schema = {
           attribution: getAttribution(),
           lastCta: getLastCta()
         };
+      };
+
+      document.querySelector("#form-email-option a")?.addEventListener("click", event => {
+        timing?.checkReceipt(event, (current, note) => mailFallback(answersFor(current), note));
+      });
+
+      const submitButton = form?.querySelector('button[type="submit"]');
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!submitButton || submitButton.disabled || !timing?.ready()) return;
+        const formData = new FormData(form);
+        if (formData.get("website")) return;
+
+        const payload = answersFor(formData);
 
         track("lead_form_submit_attempt", {
           form_name: "teekaart_suunav_paring",
@@ -682,6 +697,7 @@ const schema = {
           company_size: payload.size
         });
 
+        timing.begin();
         statusEl.textContent = "Saadan...";
 
         try {
@@ -705,28 +721,20 @@ const schema = {
               ].filter(Boolean).join(" · ").slice(0, 600),
               source_site: "funnel_teekaart",
               website: String(formData.get("website") || ""),
-              form_ts: formLoadedAt,
+              form_ts: timing.startedAt,
               cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
             })
-          });
+          }).finally(() => window.turnstile?.reset()); // A lost receipt may also consume the token.
           const responseBody = await response.json().catch(() => null);
-          window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
           if (response.status === 400 && responseBody?.code === "form_stale") {
-            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
-            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
-            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
-            formLoadedAt = Date.now() - 4000;
+            timing.renew(response);
             return;
           }
           if (response.status === 429) {
-            // The rate limiter working as designed, not a failure - do not
-            // fall into the catch/mailto path below (that would tell the
-            // visitor "automatic sending failed" for something retrying
-            // shortly would fix on its own).
             statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
-          if (!response.ok || !responseBody?.ok) throw new Error(`AMOS capture failed: ${response.status}`);
+          if (!timing.accepted(response, responseBody, formData, () => mailFallback(payload))) return;
 
           track("lead_form_submit", {
             form_name: "teekaart_suunav_paring",
@@ -736,15 +744,15 @@ const schema = {
           form.reset();
           statusEl.textContent = "Aitäh. Päring on käes. Vastame ühe tööpäeva jooksul.";
         } catch {
-          // No lead_form_submit here: mailto is a fallback for a failed AMOS
-          // capture, not a confirmed submission - the person still has to
-          // press Send themselves. lead_form_submit_attempt (above) already
-          // marks the attempt, so the gap reads as "capture failed, fell
-          // back to mailto" instead of a false conversion.
-          statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
-          mailFallback(payload);
+          timing.hold(formData);
+        } finally {
+          timing.finish();
         }
       });
+      if (submitButton && timing) {
+        submitButton.disabled = false;
+        document.getElementById("form-email-option").hidden = true;
+      }
     </script>
   </body>
 </html>

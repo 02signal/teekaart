@@ -164,6 +164,10 @@ h1 {
   cursor: pointer;
 }
 
+.btn[aria-disabled="true"] {
+  cursor: wait;
+}
+
 .btn-primary {
   background: var(--green);
   color: var(--white);
@@ -652,6 +656,11 @@ section {
   margin-top: 4px;
 }
 
+.status-text:not(:empty) {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .form-note,
 .status-text {
   color: var(--muted);
@@ -709,6 +718,15 @@ section {
 }
 
 @media (max-width: 840px) {
+  /* Let the two-row navigation scroll away instead of covering invalid fields. */
+  html:has(.eelkontroll-nav) {
+    scroll-behavior: auto;
+  }
+
+  .eelkontroll-nav {
+    position: static;
+  }
+
   .nav {
     align-items: flex-start;
     flex-direction: column;
@@ -814,6 +832,11 @@ section {
   .sticky-cta .btn {
     width: 100%;
   }
+}
+
+/* With no observer the anchored form must still leave the email link clear. */
+#vorm:target ~ .sticky-cta:not([data-observed]) {
+  display: none;
 }
 
 [hidden] {

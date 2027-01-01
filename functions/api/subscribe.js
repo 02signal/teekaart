@@ -5,8 +5,9 @@ import { handleSubscribe, safeParse, MAX_BODY_BYTES } from '../../lib/subscribe-
 
 const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 
-function reply({ status, json }) {
-  return new Response(JSON.stringify(json), { status, headers: HEADERS });
+function reply({ status, json }, checkedAt) {
+  const headers = checkedAt === undefined ? HEADERS : { ...HEADERS, 'x-form-time': String(checkedAt) };
+  return new Response(JSON.stringify(json), { status, headers });
 }
 
 function clientIp(request) {
@@ -16,20 +17,26 @@ function clientIp(request) {
   return xff.split(',')[0].trim();
 }
 
-export async function onRequestPost(context) {
+export function onRequestPost(context) {
+  return submit(context);
+}
+
+export async function submit(context, sourcePage) {
   const { request, env } = context;
   let raw = '';
   try { raw = await request.text(); } catch { raw = ''; }
   const tooBig = new TextEncoder().encode(raw).length > MAX_BODY_BYTES;
   const body = tooBig ? null : safeParse(raw);
+  const checkedAt = Date.now();
   return reply(await handleSubscribe({
     method: 'POST',
     body,
+    sourcePage,
     env: env || {},
     fetchImpl: (...a) => fetch(...a),
     log: console,
     ip: clientIp(request),
-  }));
+  }, checkedAt), checkedAt);
 }
 
 export async function onRequestOptions() {

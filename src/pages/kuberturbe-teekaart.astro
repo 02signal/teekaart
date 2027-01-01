@@ -1,12 +1,15 @@
 ---
 import Analytics from "../components/Analytics.astro";
 import Turnstile from "../components/Turnstile.astro";
+import InquiryTiming from "../components/InquiryTiming.astro";
 import KyberAbi from "../components/KyberAbi.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode, siteContactChannel } from "../data/organization";
 import { websiteId, websiteNode } from "../data/website";
 import "../styles/global.css";
 
+const page = "kuberturbe-teekaart";
+const submitUrl = import.meta.env.PUBLIC_TEEKAART_SOURCE_PAGE === "1" ? `/api/kyber/${page}` : "/api/subscribe";
 const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCberturbe%20teekaart";
 const pageUrl = "https://teekaart.ee/kuberturbe-teekaart/";
 const eisUrl = "https://eis.ee/teenused/kuberturbe-tostmine-nis2/";
@@ -238,7 +241,7 @@ const schema = {
           </div>
 
           <div class="lead-card">
-            <form id="lead-form" data-site-lead-form data-form-name="teekaart_kyber_teekaart" data-source-site="teekaart.ee">
+            <form id="lead-form" method="post" data-site-lead-form data-form-name="teekaart_kyber_teekaart" data-source-site="teekaart.ee">
               <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px" aria-hidden="true" />
               <Turnstile />
               <div class="form-grid">
@@ -308,13 +311,16 @@ const schema = {
                 <input type="checkbox" name="consent" required />
                 <span>Nõustun, et Ettevõtluskeskus OÜ kasutab neid andmeid minu päringule vastamiseks ja pakkumise tegemiseks.</span>
               </label>
-              <button class="btn btn-primary" type="submit">Saada pakkumise päring</button>
+              <button class="btn btn-primary" aria-describedby="form-status" type="submit" disabled>Saada pakkumise päring</button>
+              <p class="status-text" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
               <p class="form-note">
                 Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.
                 Vaadake ka <a href="/privaatsus/">privaatsust</a>.
               </p>
-              <p class="status-text" id="form-status" aria-live="polite"></p>
             </form>
+            <p class="form-note" id="form-email-option">
+              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -324,12 +330,13 @@ const schema = {
 
     <Footer label="küberturbe teekaart" />
 
-    <script is:inline define:vars={{ emailHref }}>
+    <InquiryTiming />
+    <script is:inline define:vars={{ emailHref, page, submitUrl }}>
       const form = document.querySelector("#lead-form");
-      let formLoadedAt = Date.now();
+      const timing = form?.teekaartTiming;
       const statusEl = document.querySelector("#form-status");
       const FORM_NAME = "teekaart_kyber_teekaart";
-      const PAGE_TAG = "kuberturbe-teekaart";
+      const PAGE_TAG = page;
 
       const track = (eventName, params = {}) => {
         if (typeof window.teekaartTrack === "function") {
@@ -363,11 +370,12 @@ const schema = {
         return `${head.slice(0, 600 - tail.length - 3)} · ${tail}`;
       };
 
-      const mailFallback = (data) => {
+      const mailFallback = (data, receiptNote = "") => {
+        const campaign = campaignTag();
         const body = encodeURIComponent(
           [
             "Teekaart.ee küberturbe teekaart",
-            "",
+            receiptNote,
             `Ettevõte: ${data.company}`,
             `Registrikood: ${data.regcode}`,
             `Töötajaid: ${data.employees}`,
@@ -376,19 +384,16 @@ const schema = {
             `E-post: ${data.email}`,
             `Telefon: ${data.phone || "-"}`,
             `Teatis esitatud: ${data.notified || "-"}`,
-            `Leht: ${PAGE_TAG}`
+            `Leht: ${PAGE_TAG}`,
+            ...(campaign ? [`Kampaania: ${campaign}`] : [])
           ].join("\n")
         );
         window.location.href = `${emailHref}&body=${body}`;
       };
 
-      form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const formData = new FormData(form);
-        if (formData.get("website")) return;
-
+      const answersFor = (formData) => {
         const get = (key) => String(formData.get(key) || "").trim();
-        const data = {
+        return {
           company: get("company"),
           regcode: get("regcode"),
           employees: get("employees"),
@@ -398,12 +403,27 @@ const schema = {
           phone: get("phone"),
           notified: get("notified")
         };
+      };
+
+      document.querySelector("#form-email-option a")?.addEventListener("click", event => {
+        timing?.checkReceipt(event, (current, note) => mailFallback(answersFor(current), note));
+      });
+
+      const submitButton = form?.querySelector('button[type="submit"]');
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!submitButton || submitButton.disabled || !timing?.ready()) return;
+        const formData = new FormData(form);
+        if (formData.get("website")) return;
+
+        const data = answersFor(formData);
 
         track("lead_form_submit_attempt", { company_size: data.employees });
+        timing.begin();
         statusEl.textContent = "Saadan...";
 
         try {
-          const response = await fetch("/api/subscribe", {
+          const response = await fetch(submitUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -414,34 +434,34 @@ const schema = {
               request_summary: buildSummary(data),
               source_site: "funnel_teekaart",
               website: String(formData.get("website") || ""),
-              form_ts: formLoadedAt,
+              form_ts: timing.startedAt,
               cf_turnstile_response: String(formData.get("cf-turnstile-response") || "")
             })
-          });
+          }).finally(() => window.turnstile?.reset()); // A lost receipt may also consume the token.
           const responseBody = await response.json().catch(() => null);
-          window.turnstile?.reset(); // token is single-use; fetch a fresh one for any retry
           if (response.status === 400 && responseBody?.code === "form_stale") {
-            // Form was open over 24 h: show the server text, keep the typed data, fresh timestamp.
-            statusEl.textContent = responseBody.message || "Vorm oli liiga kaua lahti. Vajutage uuesti „Saada“, teie andmed on alles.";
-            // Typed data stays. 4 s back, so an immediate second press is not taken for a robot (< 3 s).
-            formLoadedAt = Date.now() - 4000;
+            timing.renew(response);
             return;
           }
           if (response.status === 429) {
             statusEl.textContent = "Korraga tuli liiga palju päringuid. Palun proovige mõne minuti pärast uuesti.";
             return;
           }
-          if (!response.ok || !responseBody?.ok) throw new Error(`capture failed: ${response.status}`);
+          if (!timing.accepted(response, responseBody, formData, () => mailFallback(data))) return;
 
           track("lead_form_submit", { submit_mode: "amos", company_size: data.employees });
           form.reset();
           statusEl.textContent = "Aitäh. Päring on käes. Vastame ühe tööpäeva jooksul.";
         } catch {
-          // No lead_form_submit here: mailto is only a fallback, not a confirmed submission.
-          statusEl.textContent = "Automaatne saatmine ei õnnestunud. Avan e-maili varuvariandi.";
-          mailFallback(data);
+          timing.hold(formData);
+        } finally {
+          timing.finish();
         }
       });
+      if (submitButton && timing) {
+        submitButton.disabled = false;
+        document.getElementById("form-email-option").hidden = true;
+      }
     </script>
   </body>
 </html>
