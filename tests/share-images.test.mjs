@@ -45,6 +45,10 @@ for (const {file, html} of built) {
     })) assert.equal(meta(head, key), value, key);
     const alt = meta(head, "og:image:alt");
     assert.equal(meta(head, "twitter:image:alt"), alt);
+    if (url === origin + "/omaniku-teekaart/") {
+      assert.match(alt, /näidist koos hinnaraamiga\./);
+      assert.match(html, />Hinnaraam</);
+    }
     assert.doesNotMatch(alt, /https?:|\.png|utm_/);
     const graph = JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const page = graph["@graph"]?.find(n => n["@type"] === "WebPage") ?? graph;
