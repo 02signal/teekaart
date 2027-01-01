@@ -87,6 +87,23 @@ for (const slug of ['kuts', 'nis2']) {
   });
 }
 
+for (const [slug, topic] of [['kuts', 'Küsimus KüTS-i kohta'], ['nis2', 'Küsimus NIS2 kohta']]) {
+  test(slug + ': a short question needs no form and the IT discussion has a concrete starting point', () => {
+    const html = page(slug);
+    const hero = html.split('</h1>')[1].split('class="check-box"')[0];
+    const mail = [...hero.matchAll(/<a\b[^>]*href="(mailto:[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(mail.length, 1);
+    assert.equal(mail[0][1], 'mailto:info@02signal.ai?subject=' + encodeURIComponent(topic));
+    assert.equal(mail[0][2], 'Küsige e-postiga');
+    assert.doesNotMatch(mail[0][0], /data-track-|onclick=/);
+    assert.match(hero, /Vormi pole vaja täita/);
+    assert.match(hero, /<summary\b[^>]*>Mida küsida IT-juhilt või IT-partnerilt\?<\/summary>/);
+    assert.match(hero, /Millal te seda viimati proovisite/);
+    assert.match(hero, /kas ettevõte talub nii pikka pausi/);
+    assert.equal((html.match(/>info@02signal\.ai<\/a>/g) || []).length, 2);
+  });
+}
+
 test('assessment links on inquiry pages open separately and leave the form in place', () => {
   for (const [slug, count] of [
     ['kuts', 2], ['nis2', 2], ['kuberturvalisuse-seadus', 1],
