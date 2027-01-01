@@ -40,7 +40,7 @@ test('inquiry promise is one working day everywhere on the form pages', () => {
   for (const page of FORM_PAGES) assert.doesNotMatch(read(page), /(?<!\d)2 tööpäev/, page);
 });
 
-test('POST fallback and a working email link until the handler is attached, then one request at a time', async () => {
+test('POST fallback and a working email link before and after the handler is attached, then one request at a time', async () => {
   for (const page of FORM_PAGES) {
     const src = read(page);
     assert.match(src, /<form id="lead-form" method="post"/, page);
@@ -72,7 +72,7 @@ test('POST fallback and a working email link until the handler is attached, then
       }
     });
     assert.equal(button.disabled, false);
-    assert.equal(fallback.hidden, true);
+    assert.equal(fallback.hidden, false);
     let stopped = 0;
     const event = { preventDefault() { stopped++; } };
     const first = submit(event);

@@ -107,7 +107,7 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
         </p>
       </form>
       <p class="form-note" id="form-email-option">
-        Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+        Kui saatmisnupp ei tööta või kinnitust ei tule, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
       </p>
     </div>
   </div>
@@ -252,6 +252,5 @@ const emailHref = "mailto:info@02signal.ai?subject=Teekaart.ee%20-%20k%C3%BCbert
   });
   if (submitButton && timing) {
     submitButton.disabled = false;
-    document.getElementById("form-email-option").hidden = true;
   }
 </script>
