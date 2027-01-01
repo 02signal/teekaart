@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
 import { organizationId, organizationNode } from "../data/organization";
@@ -78,17 +79,12 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Küberturbe toetus 5 000 €: kes saab, mis järjekorras | Teekaart.ee</title>
-    <meta
-      name="description"
-      content="Küberturbe teekaardi toetus: kes saab, kuus sammu õiges järjekorras ja mida ei tohi enne taotlust teha. Tasuta 30-minutiline kõne."
+    <PageMeta
+      url={pageUrl}
+      title="Küberturbe toetus 5 000 €: kes saab, mis järjekorras | Teekaart.ee"
+      description="Küberturbe teekaardi toetus: kes saab, kuus sammu õiges järjekorras ja mida ei tohi enne taotlust teha. Tasuta 30-minutiline kõne."
+      schema={schema}
     />
-    <link rel="canonical" href={pageUrl} />
-    <meta property="og:title" content="Küberturbe toetus 5 000 €: kes saab, mis järjekorras" />
-    <meta property="og:description" content="Kuus sammu õiges järjekorras: alates seaduse kehtimise kontrollist kuni töö alguseni pärast toetuse otsust." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
   <body data-leht-kood="kyber_toetus">

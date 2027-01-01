@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -9,12 +10,11 @@ import "../styles/global.css";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Omaniku teekaardi näidis | Teekaart.ee</title>
-    <meta
-      name="description"
-      content="Vaadake, milline võib olla ühe lehe omaniku teekaart: probleem, esimene mõistlik samm, riskid, hinnaraam ja toetuse kontroll."
+    <PageMeta
+      url="https://teekaart.ee/omaniku-teekaart/"
+      title="Omaniku teekaardi näidis | Teekaart.ee"
+      description="Vaadake, milline võib olla ühe lehe omaniku teekaart: probleem, esimene mõistlik samm, riskid, hinnaraam ja toetuse kontroll."
     />
-    <link rel="canonical" href="https://teekaart.ee/omaniku-teekaart/" />
     <Analytics />
   </head>
   <body>

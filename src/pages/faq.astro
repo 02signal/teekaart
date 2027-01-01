@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -57,10 +58,12 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Korduvad küsimused | Teekaart.ee</title>
-    <meta name="description" content="Lühivastused ettevõtte omanikule: mis vahe on teekaardil, digiteekaardil, digitaliseerimisel ja automatiseerimisel." />
-    <link rel="canonical" href="https://teekaart.ee/faq/" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <PageMeta
+      url="https://teekaart.ee/faq/"
+      title="Korduvad küsimused | Teekaart.ee"
+      description="Lühivastused ettevõtte omanikule: mis vahe on teekaardil, digiteekaardil, digitaliseerimisel ja automatiseerimisel."
+      schema={schema}
+    />
     <Analytics />
   </head>
   <body>

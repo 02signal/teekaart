@@ -21,7 +21,7 @@ function load(page, stale = false, { skew = 0, header, delay = 0, bothUncertain 
   const events = [], requests = [], timers = [], status = {};
   const values = { company: 'Test', consent: 'on', email: 'test@example.invalid' };
   let submit, edit, checkMail, now = opened;
-  const emailLink = {};
+  const emailLink = { hidden: false };
   const form = {
     querySelector: () => button,
     addEventListener(type, fn) { if (type === 'submit') submit = fn; if (type === 'input') edit = fn; },
@@ -232,7 +232,7 @@ for (const page of pages) {
       assert.equal(t.events.filter(e => e === 'turnstile').length, 1);
       assert.equal(t.emailLink.hidden, false);
       assert.equal(t.button.disabled, true);
-      assert.match(t.status.textContent, /Saatmist ei saanud kinnitada/);
+      assert.match(t.status.textContent, /Saatmist ei saanud kinnitada.*info@02signal\.ai/);
       t.edit('email', 'TEST@example.invalid');
       await t.press();
       assert.equal(t.requests.length, 1);
@@ -254,6 +254,21 @@ for (const page of pages) {
     }
   });
 
+  test('/' + page + ' keeps the same static contact with or without scripts and after a rate limit', async () => {
+    const html = readFileSync(new URL('../dist/' + page + '/index.html', import.meta.url), 'utf8');
+    const note = html.match(/<\/form>\s*<p class="form-note" id="form-email-option">([^]*?)<\/p>/)?.[1];
+    assert.match(note, /Kui saatmisnupp ei tööta või kinnitust ei tule, kirjutage <a href="mailto:info@02signal\.ai\?subject=[^"&]+"[^>]+>info@02signal\.ai<\/a>\./);
+    assert.equal(html.match(/id="form-email-option"/g).length, 1);
+    const t = load(page, false, { fault: 429 });
+    assert.equal(t.emailLink.hidden, false);
+    t.advance(6000);
+    await t.press();
+    assert.equal(t.emailLink.hidden, false);
+    assert.equal(t.mail(), undefined);
+    assert.equal(t.requests.length, 1);
+    assert.equal(t.button.disabled, false);
+  });
+
   test('/' + page + ' pre-capture rejection still offers an email draft', async () => {
     for (const fault of [400, 503]) {
       const t = load(page, false, { fault });
@@ -261,7 +276,9 @@ for (const page of pages) {
       await t.press();
       assert.equal(t.button.disabled, false);
       assert.equal(t.requests.length, 1);
-      assert.match(t.mail(), /^mailto:/);
+      assert.match(t.mail(), /^mailto:info@02signal\.ai/);
+      assert.match(t.status.textContent, /Päring jäi saatmata.*info@02signal\.ai/);
+      assert.equal(t.emailLink.hidden, false);
       assert.ok(!t.events.includes('lead_form_submit') && !t.events.includes('reset'));
     }
   });

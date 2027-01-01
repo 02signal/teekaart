@@ -5,6 +5,8 @@ interface Props {
 
 const { leht } = Astro.props;
 const vormiSilt = leht === "nis2" ? "nis2_eelkontroll_hero" : "kuts_eelkontroll";
+const teema = leht === "nis2" ? "Küsimus NIS2 kohta" : "Küsimus KüTS-i kohta";
+const kiri = `mailto:info@02signal.ai?subject=${encodeURIComponent(teema)}`;
 const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=ristviide&utm_campaign=kuberturve&utm_content=${leht}_algus`;
 ---
 
@@ -14,9 +16,10 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
     <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label={vormiSilt}>Küsige tasuta eelkontrolli</a>
   </div>
   <p class="btn-note">Umbes 5 minutit · vastus ühe tööpäeva jooksul</p>
+  <p class="text-link-row"><a href={kiri}>Küsige e-postiga</a>. Vormi pole vaja täita.</p>
   <p class="text-link-row">
     Soovite esmast vastust kohe?
-    <a href={enesehindamine} rel="noopener" data-track-event="partner_site_click" data-track-label={`${leht}_algus_enesehindamine`}>Tehke enesehindamine 02ai.ee lehel</a>.
+    <a href={enesehindamine} target="_blank" rel="noopener noreferrer" data-track-event="partner_site_click" data-track-label={`${leht}_algus_enesehindamine`}>Tehke enesehindamine 02ai.ee lehel (avaneb uuel vahelehel)</a>.
     E-posti aadressi pole vaja.
     Vastused jäävad teie brauserisse.
   </p>
@@ -24,7 +27,16 @@ const enesehindamine = `https://02ai.ee/nis2/?utm_source=teekaart.ee&utm_medium=
     Teatis on juba esitatud?
     <a href="/kuberturbe-toetus/" data-track-event="cta_click" data-track-label={`${leht}_algus_toetus`}>Vaadake küberturbe toetuse tingimusi ja taotlemise järjekorda</a>.
   </p>
+  <details>
+    <summary>Mida küsida IT-juhilt või IT-partnerilt?</summary>
+    <p>„Kui kiiresti saame pärast riket tööd jätkata? Millal te seda viimati proovisite?”</p>
+    <p>Juhina hinnake, kas ettevõte talub nii pikka pausi.</p>
+  </details>
 </div>
+
+<style>
+  summary { margin-top: 12px; padding-block: 10px; cursor: pointer; font-weight: 700; }
+</style>
 
 <script is:inline>
   // Keep the mobile shortcut only where neither the form nor a primary link is in view.

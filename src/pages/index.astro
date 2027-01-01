@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Turnstile from "../components/Turnstile.astro";
 import InquiryTiming from "../components/InquiryTiming.astro";
@@ -85,22 +86,12 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teekaart.ee | Leidke ettevõtte järgmine praktiline samm</title>
-    <meta
-      name="description"
-      content="Teekaart.ee aitab ettevõtte omanikul aru saada, kas järgmine samm on digiteekaart, digitaliseerimine, automatiseerimine või väiksem praktiline töö."
+    <PageMeta
+      url="https://teekaart.ee/"
+      title="Teekaart.ee | Leidke ettevõtte järgmine praktiline samm"
+      description="Teekaart.ee aitab ettevõtte omanikul aru saada, kas järgmine samm on digiteekaart, digitaliseerimine, automatiseerimine või väiksem praktiline töö."
+      schema={schema}
     />
-    <link rel="canonical" href="https://teekaart.ee/" />
-    <meta property="og:title" content="Teekaart.ee | Milline tee sobib teie ettevõttele?" />
-    <meta
-      property="og:description"
-      content="Kirjeldage, mis ettevõttes praegu segab. Saate lihtsa omaniku vastuse: kas alustada toetuse kontrollist, digitaliseerimisest, automatiseerimisest või väiksemast praktilisest tööst."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://teekaart.ee/" />
-    <meta property="og:image" content="https://teekaart.ee/hero-teekaart.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
   <body>
@@ -480,7 +471,7 @@ const schema = {
               <p class="form-note">Vastame ühe tööpäeva jooksul. Kontaktandmeid ei müüda ega anta kolmandatele osapooltele.</p>
             </form>
             <p class="form-note" id="form-email-option">
-              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+              Kui saatmisnupp ei tööta või kinnitust ei tule, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
             </p>
           </div>
         </div>
@@ -751,7 +742,6 @@ const schema = {
       });
       if (submitButton && timing) {
         submitButton.disabled = false;
-        document.getElementById("form-email-option").hidden = true;
       }
     </script>
   </body>

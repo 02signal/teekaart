@@ -48,7 +48,7 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
     if (held) status.textContent = uncertain;
     else if (status.textContent === uncertain) status.textContent = "";
     const email = document.getElementById("form-email-option");
-    if (email) email.hidden = !held;
+    if (email) email.hidden = Boolean(form.hidden);
   }
 
   // Keep the button focusable. Both keyboard and pointer submissions use ready().
@@ -87,7 +87,7 @@ import { MIN_FILL_MS, MAX_FILL_MS } from "../../lib/subscribe-core.mjs";
       },
       accepted(response, body, submitted, onRejection) {
         if ([400, 503].includes(response.status) && body?.message) {
-          status.textContent = "Päring jäi saatmata. Avan e-kirja mustandi.";
+          status.textContent = "Päring jäi saatmata. Avan e-kirja mustandi. Kui see ei avane, kirjutage info@02signal.ai.";
           onRejection();
           return false;
         }

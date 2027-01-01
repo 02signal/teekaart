@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import Turnstile from "../components/Turnstile.astro";
 import InquiryTiming from "../components/InquiryTiming.astro";
@@ -103,17 +104,12 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Küberturbe teekaart kindla hinnaga | Teekaart.ee</title>
-    <meta
-      name="description"
-      content="Küberturbe teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Ajakava lepime teiega kokku."
+    <PageMeta
+      url={pageUrl}
+      title="Küberturbe teekaart kindla hinnaga | Teekaart.ee"
+      description="Küberturbe teekaart hinnaga 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud. Ajakava lepime teiega kokku."
+      schema={schema}
     />
-    <link rel="canonical" href={pageUrl} />
-    <meta property="og:title" content="Küberturbe teekaart kindla hinnaga" />
-    <meta property="og:description" content="Hind 5 000 € + käibemaks. Riigi toetus võib katta 5 000 €, kui tingimused on täidetud." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
   <body data-leht-kood="kyber_teekaart">
@@ -319,7 +315,7 @@ const schema = {
               </p>
             </form>
             <p class="form-note" id="form-email-option">
-              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+              Kui saatmisnupp ei tööta või kinnitust ei tule, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
             </p>
           </div>
         </div>
@@ -460,7 +456,6 @@ const schema = {
       });
       if (submitButton && timing) {
         submitButton.disabled = false;
-        document.getElementById("form-email-option").hidden = true;
       }
     </script>
   </body>

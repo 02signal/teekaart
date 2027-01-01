@@ -87,6 +87,44 @@ for (const slug of ['kuts', 'nis2']) {
   });
 }
 
+for (const [slug, topic] of [['kuts', 'Küsimus KüTS-i kohta'], ['nis2', 'Küsimus NIS2 kohta']]) {
+  test(slug + ': a short question needs no form and the IT discussion has a concrete starting point', () => {
+    const html = page(slug);
+    const hero = html.split('</h1>')[1].split('class="check-box"')[0];
+    const mail = [...hero.matchAll(/<a\b[^>]*href="(mailto:[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(mail.length, 1);
+    assert.equal(mail[0][1], 'mailto:info@02signal.ai?subject=' + encodeURIComponent(topic));
+    assert.equal(mail[0][2], 'Küsige e-postiga');
+    assert.doesNotMatch(mail[0][0], /data-track-|onclick=/);
+    assert.match(hero, /Vormi pole vaja täita/);
+    assert.match(hero, /<summary\b[^>]*>Mida küsida IT-juhilt või IT-partnerilt\?<\/summary>/);
+    assert.match(hero, /Millal te seda viimati proovisite/);
+    assert.match(hero, /kas ettevõte talub nii pikka pausi/);
+    assert.equal((html.match(/>info@02signal\.ai<\/a>/g) || []).length, 2);
+  });
+}
+
+test('assessment links on inquiry pages open separately and leave the form in place', () => {
+  for (const [slug, count] of [
+    ['kuts', 2], ['nis2', 2], ['kuberturvalisuse-seadus', 1],
+    ['kuberturbe-teekaart', 1], ['kuberturvalisuse-seadus/perearstikeskus', 1]
+  ]) {
+    const html = page(slug);
+    assert.match(html, /<form\b[^>]*id="lead-form"/);
+    const links = [...html.matchAll(/<a\b([^>]*href="https:\/\/02ai\.ee\/nis2\/\?[^>]*)>(.*?)<\/a>/gs)];
+    assert.equal(links.length, count, slug);
+    for (const [, attrs, text] of links) {
+      assert.match(attrs, /target="_blank"/);
+      assert.match(attrs, /rel="noopener noreferrer"/);
+      assert.match(attrs, /data-track-event="partner_site_click"/);
+      assert.match(text, /avaneb uuel vahelehel/);
+    }
+    const pricing = html.match(/<a\b[^>]*data-track-label="[^"]+_abi_teenus"[^>]*>/);
+    assert.ok(pricing, slug);
+    assert.doesNotMatch(pricing[0], /target="_blank"/);
+  }
+});
+
 test('the notification comes before the funding step and the application before work', () => {
   const section = page('kuts').split('<h2>Järgmine samm</h2>')[1].split('</p>')[0];
   assert.match(section, /teatis.*Riigi Infosüsteemi Ametile[\s\S]*EIS-i lehelt[\s\S]*Otsuse teeb EIS\. Enne taotluse esitamist ärge alustage tööd ega sõlmige siduvat lepingut/);

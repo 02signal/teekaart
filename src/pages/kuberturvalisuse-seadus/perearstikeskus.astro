@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../../components/PageMeta.astro";
 import Analytics from "../../components/Analytics.astro";
 import Turnstile from "../../components/Turnstile.astro";
 import InquiryTiming from "../../components/InquiryTiming.astro";
@@ -98,17 +99,12 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Küberturvalisuse seadus perearstile: mida teha</title>
-    <meta
-      name="description"
-      content="Perearstiabi osutaja on küberturvalisuse seaduse alusel oluline üksus, suuruse piirita. Teatis Riigi Infosüsteemi Ametile, esmased turvameetmed, olulise intsidendi teade 24 tunniga."
+    <PageMeta
+      url={pageUrl}
+      title="Küberturvalisuse seadus perearstile: mida teha"
+      description="Perearstiabi osutaja on küberturvalisuse seaduse alusel oluline üksus, suuruse piirita. Teatis Riigi Infosüsteemi Ametile, esmased turvameetmed, olulise intsidendi teade 24 tunniga."
+      schema={schema}
     />
-    <link rel="canonical" href={pageUrl} />
-    <meta property="og:title" content="Perearstikeskus: küberturvalisuse seadus" />
-    <meta property="og:description" content="Esmased turvameetmed perearstikeskusele kindla hinnaga. Tasuta 30-minutiline kõne." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Analytics />
   </head>
   <body data-leht-kood="kyber_perearst">
@@ -325,7 +321,7 @@ const schema = {
               </p>
             </form>
             <p class="form-note" id="form-email-option">
-              Kui kinnitus puudub, kontrollige päringu kohalejõudmist e-posti teel. Kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
+              Kui saatmisnupp ei tööta või kinnitust ei tule, kirjutage <a href={emailHref} data-track-event="email_click" data-track-label="form_email_option">info@02signal.ai</a>.
             </p>
           </div>
         </div>
@@ -464,7 +460,6 @@ const schema = {
       });
       if (submitButton && timing) {
         submitButton.disabled = false;
-        document.getElementById("form-email-option").hidden = true;
       }
     </script>
   </body>

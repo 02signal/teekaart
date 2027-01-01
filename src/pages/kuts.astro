@@ -1,4 +1,5 @@
 ---
+import PageMeta from "../components/PageMeta.astro";
 import Analytics from "../components/Analytics.astro";
 import KyberAbi from "../components/KyberAbi.astro";
 import KyberEelkontroll from "../components/KyberEelkontroll.astro";
@@ -123,14 +124,7 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={pageUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={pageUrl} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <PageMeta url={pageUrl} title={title} description={description} schema={schema} />
     <Analytics />
   </head>
   <body class="has-sticky-cta" data-leht-kood="kyber_kuts">
@@ -191,8 +185,8 @@ const schema = {
           <h2>Mida eelkontroll annab</h2>
           <ul class="check">
             <li>tegevusala ja suuruse kontroll;</li>
-            <li>esmane vastus, kas teatis Riigi Infosüsteemi Ametile võib olla vajalik;</li>
-            <li>esmane vastus, kas riigi toetus küberturbe teekaardile (5000 €) võib sobida;</li>
+            <li>teatise vajaduse esmane hinnang;</li>
+            <li>hinnang küberturbe teekaardi toetuse (5000 €) sobivusele;</li>
             <li>kolm järgmist sammu.</li>
           </ul>
           <p>Eelkontroll on esmane hinnang. Õigusnõu küsige juristilt.</p>
@@ -207,13 +201,12 @@ const schema = {
             Otsuse teeb EIS. Enne taotluse esitamist ärge alustage tööd ega sõlmige siduvat lepingut.
           </p>
           <p>
-            Kui te ei ole kindel, kas KüTS teid puudutab, alustage tasuta eelkontrollist. Kui küsimus on kiireloomuline,
-            helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
+            Kiire küsimusega helistage <a href="tel:+37258180435" data-track-event="phone_click" data-track-label="kuts_telefon">+372 5818 0435</a>.
           </p>
           <div class="inline-actions">
             <a class="btn btn-primary" href="#vorm" data-track-event="cta_click" data-track-label="kuts_eelkontroll_lopp">Küsige tasuta eelkontrolli</a>
           </div>
-          <p>Euroopa Liidu direktiivi (NIS2) kohta vaadake lehte <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
+          <p>Vaadake ka <a href="/nis2/" data-track-event="cta_click" data-track-label="kuts_nis2">NIS2 Eestis</a>.</p>
           <p>Kontrollitud: 18.12.2026. See on üldine info, mitte õigusnõu.</p>
         </div>
       </section>
